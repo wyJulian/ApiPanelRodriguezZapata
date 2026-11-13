@@ -15,14 +15,16 @@ namespace Application.Users.ChangePassword
         private readonly IUserRoleRepository _userRoleRepository;
         private readonly IPasswordHasher<User> _hasher;
         private readonly ITokenService _tokens;
+        private readonly IAccountEmails _emails;
         private readonly IValidator<ChangePasswordCommand> _validator;
 
-        public ChangePasswordHandler(IUserRepository repository, IUserRoleRepository userRoleRepository, IPasswordHasher<User> hasher, ITokenService tokens, IValidator<ChangePasswordCommand> validator)
+        public ChangePasswordHandler(IUserRepository repository, IUserRoleRepository userRoleRepository, IPasswordHasher<User> hasher, ITokenService tokens, IAccountEmails emails, IValidator<ChangePasswordCommand> validator)
         {
             _repository = repository;
             _userRoleRepository = userRoleRepository;
             _hasher = hasher;
             _tokens = tokens;
+            _emails = emails;
             _validator = validator;
         }
 
@@ -62,6 +64,7 @@ namespace Application.Users.ChangePassword
             AccountLock.Reset(user);
             user.ModifiedDate = DateTime.UtcNow;
             await _repository.UpdateUserAsync(user);
+            await _emails.SendPasswordChangedAsync(user);
 
             var roles = await _userRoleRepository.GetAllUserRolesAsync(user.Id);
             var sessionStart = DateTime.UtcNow;
@@ -77,6 +80,7 @@ namespace Application.Users.ChangePassword
                     Email = user.Email,
                     FullName = user.FullName,
                     PhoneNumber = user.PhoneNumber,
+                    EmailConfirmed = user.EmailConfirmed,
                     Roles = roles.Select(x => x.RoleName).ToList()
                 }
             };

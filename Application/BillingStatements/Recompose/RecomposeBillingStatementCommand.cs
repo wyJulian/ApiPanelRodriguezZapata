@@ -7,8 +7,6 @@ namespace Application.BillingStatements.Recompose
     {
         public int Id { get; set; }
         public DateOnly Date { get; set; }
-        public DateOnly? FromDate { get; set; }
-        public DateOnly? ToDate { get; set; }
         public List<RecomposeBillingStatementTrip> Trips { get; set; } = new();
     }
 

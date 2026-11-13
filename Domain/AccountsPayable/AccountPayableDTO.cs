@@ -10,6 +10,7 @@ namespace Domain.AccountsPayable
         public required string Supplier { get; set; }
         public string? SupplierInvoice { get; set; }
         public decimal Amount { get; set; }
+        public decimal PaidAmount { get; set; }
         public int? TermDays { get; set; }
         public required string Status { get; set; }
         public DateOnly? PaidDate { get; set; }

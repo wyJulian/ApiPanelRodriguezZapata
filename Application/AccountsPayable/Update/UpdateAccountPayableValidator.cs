@@ -1,3 +1,4 @@
+using Domain.AccountPayablePayments;
 using Domain.AccountsPayable;
 using Domain.Expenses;
 using Domain.Trucks;
@@ -11,14 +12,32 @@ namespace Application.AccountsPayable.Update
         private readonly ITruckRepository _truckRepository;
         private readonly IExpenseRepository _expenseRepository;
         private readonly IWorksiteRepository _worksiteRepository;
+        private readonly IAccountPayableRepository _repository;
+        private readonly IAccountPayablePaymentRepository _paymentRepository;
 
-        public UpdateAccountPayableValidator(ITruckRepository truckRepository, IExpenseRepository expenseRepository, IWorksiteRepository worksiteRepository)
+        public UpdateAccountPayableValidator(ITruckRepository truckRepository, IExpenseRepository expenseRepository, IWorksiteRepository worksiteRepository, IAccountPayableRepository repository, IAccountPayablePaymentRepository paymentRepository)
         {
+            _repository = repository;
+            _paymentRepository = paymentRepository;
             _truckRepository = truckRepository;
             _expenseRepository = expenseRepository;
             _worksiteRepository = worksiteRepository;
 
             RuleFor(x => x.Id).GreaterThan(0).WithMessage("AccountPayable ID must be greater than 0.");
+
+            RuleFor(x => x).CustomAsync(async (command, context, ct) =>
+            {
+                var current = await _repository.GetAccountPayableByIdAsync(command.Id);
+                if (current == null || current.Amount == command.Amount)
+                {
+                    return;
+                }
+
+                if (await _paymentRepository.SumByAccountPayableIdAsync(current.Id) > 0)
+                {
+                    context.AddFailure("Amount", "Cannot change the Amount: the AccountPayable already has payments.");
+                }
+            });
 
             RuleFor(x => x.TruckId)
                 .MustAsync(async (id, ct) => await _truckRepository.GetTruckByIdAsync(id!.Value) != null)

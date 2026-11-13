@@ -1,3 +1,4 @@
+using Domain.AccountPayablePayments;
 using Domain.AccountsPayable;
 using Domain.Clients;
 using Domain.Reports;
@@ -14,10 +15,12 @@ namespace Application.Dashboard.Get
         private readonly ITruckRepository _truckRepository;
         private readonly IClientRepository _clientRepository;
         private readonly IAccountPayableRepository _accountPayableRepository;
+        private readonly IAccountPayablePaymentRepository _paymentRepository;
         private readonly IValidator<GetDashboardQuery> _validator;
 
-        public GetDashboardHandler(IReportRepository reportRepository, ITruckRepository truckRepository, IClientRepository clientRepository, IAccountPayableRepository accountPayableRepository, IValidator<GetDashboardQuery> validator)
+        public GetDashboardHandler(IReportRepository reportRepository, ITruckRepository truckRepository, IClientRepository clientRepository, IAccountPayableRepository accountPayableRepository, IAccountPayablePaymentRepository paymentRepository, IValidator<GetDashboardQuery> validator)
         {
+            _paymentRepository = paymentRepository;
             _reportRepository = reportRepository;
             _truckRepository = truckRepository;
             _clientRepository = clientRepository;
@@ -54,6 +57,9 @@ namespace Application.Dashboard.Get
 
             var pending = (await _reportRepository.GetInvoiceBalancesAsync()).Where(x => x.Status != "paid").ToList();
             var payables = (await _accountPayableRepository.GetAllAccountPayablesAsync()).Where(x => x.Status != "paid").ToList();
+            var paidByPayable = (await _paymentRepository.GetAllAccountPayablePaymentsAsync())
+                .GroupBy(p => p.AccountPayableId)
+                .ToDictionary(g => g.Key, g => g.Sum(p => p.Amount));
 
             var currentIncome = IncomeOf(month);
             var currentExpense = ExpenseOf(month);
@@ -72,7 +78,7 @@ namespace Application.Dashboard.Get
                 ReceivableTotal = pending.Sum(x => Math.Max(0, x.Amount - x.PaidAmount)),
                 ReceivableInvoiceCount = pending.Count,
                 OverdueInvoiceCount = pending.Count(x => x.IssueDate.AddDays(30) < today),
-                PayableTotal = payables.Sum(x => x.Amount),
+                PayableTotal = payables.Sum(x => x.Amount - paidByPayable.GetValueOrDefault(x.Id)),
                 PayableCount = payables.Count,
                 LastMonths = Enumerable.Range(0, 6).Select(i => firstMonth.AddMonths(i)).Select(m => new MonthSummaryDTO
                 {

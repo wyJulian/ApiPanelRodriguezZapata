@@ -32,8 +32,6 @@ namespace Application.BillingStatements.Update
             entity.Number = request.Number;
             entity.ClientId = request.ClientId;
             entity.Date = request.Date;
-            entity.FromDate = request.FromDate;
-            entity.ToDate = request.ToDate;
             entity.InvoiceId = request.InvoiceId;
             entity.ModifiedDate = DateTime.UtcNow;
 
@@ -44,8 +42,6 @@ namespace Application.BillingStatements.Update
                 Number = updated.Number,
                 ClientId = updated.ClientId,
                 Date = updated.Date,
-                FromDate = updated.FromDate,
-                ToDate = updated.ToDate,
                 InvoiceId = updated.InvoiceId,
                 CreatedDate = updated.CreatedDate,
                 ModifiedDate = updated.ModifiedDate,

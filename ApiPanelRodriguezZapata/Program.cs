@@ -29,6 +29,7 @@ using Microsoft.OpenApi;
 using System.Text;
 using System.Threading.RateLimiting;
 using Domain.BillingStatementWorksites;
+using Domain.AccountPayablePayments;
 using Domain.InvoicePayments;
 using Domain.TruckScheduledMaintenances;
 using Domain.TruckTires;
@@ -60,6 +61,7 @@ builder.Services.AddScoped<IInvoiceRepository, InvoiceRepository>();
 builder.Services.AddScoped<IInvoicePaymentRepository, InvoicePaymentRepository>();
 builder.Services.AddScoped<IExpenseRepository, ExpenseRepository>();
 builder.Services.AddScoped<IAccountPayableRepository, AccountPayableRepository>();
+builder.Services.AddScoped<IAccountPayablePaymentRepository, AccountPayablePaymentRepository>();
 builder.Services.AddScoped<IReportRepository, ReportRepository>();
 
 builder.Services.AddValidatorsFromAssembly(typeof(AssemblyReference).Assembly);
@@ -73,8 +75,52 @@ builder.Services.AddScoped<IUserRoleRepository, UserRoleRepository>();
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.Configure<PdfSetting>(builder.Configuration.GetSection("Pdfs"));
+
+var pdfRoot = builder.Configuration.GetSection("Pdfs").Get<PdfSetting>()?.RootPath;
+if (string.IsNullOrWhiteSpace(pdfRoot))
+{
+    throw new InvalidOperationException("Pdfs:RootPath is missing. Set it in appsettings.Development.json, user-secrets (an empty value there overrides the other files) or an environment variable.");
+}
+
+try
+{
+    Directory.CreateDirectory(pdfRoot);
+}
+catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException)
+{
+    throw new InvalidOperationException($"Pdfs:RootPath '{pdfRoot}' cannot be created or used: {ex.Message}", ex);
+}
+
 builder.Services.AddScoped<IPdfStorage, PdfStorage>();
 builder.Services.Configure<JwtSetting>(builder.Configuration.GetSection("Jwt"));
+builder.Services.Configure<EmailSetting>(builder.Configuration.GetSection("Email"));
+
+var email = builder.Configuration.GetSection("Email").Get<EmailSetting>() ?? new EmailSetting();
+if (string.IsNullOrWhiteSpace(email.Password))
+{
+    if (!builder.Environment.IsDevelopment())
+    {
+        throw new InvalidOperationException("Email:Password is missing. Set it with user-secrets or an environment variable.");
+    }
+
+    builder.Services.AddScoped<IEmailSender, ConsoleEmailSender>();
+}
+else
+{
+    builder.Services.AddScoped<IEmailSender, GmailEmailSender>();
+}
+
+builder.Services.AddScoped<IEmailService, EmailService>();
+
+builder.Services.Configure<FrontendSetting>(builder.Configuration.GetSection("Frontend"));
+
+var frontend = builder.Configuration.GetSection("Frontend").Get<FrontendSetting>() ?? new FrontendSetting();
+if (!Uri.TryCreate(frontend.BaseUrl, UriKind.Absolute, out var frontendUrl) || (frontendUrl.Scheme != Uri.UriSchemeHttps && !builder.Environment.IsDevelopment()))
+{
+    throw new InvalidOperationException("Frontend:BaseUrl must be an absolute URL (https outside development). Set it in appsettings or an environment variable.");
+}
+
+builder.Services.AddScoped<IAccountEmails, AccountEmails>();
 
 var jwt = builder.Configuration.GetSection("Jwt").Get<JwtSetting>() ?? new JwtSetting();
 if (string.IsNullOrWhiteSpace(jwt.Key) || jwt.Key.Length < 32)
@@ -184,6 +230,12 @@ if (args.Length > 0 && args[0] == "--create-user")
     return;
 }
 
+if (args.Length > 0 && args[0] == "--send-test-email")
+{
+    await EmailBootstrap.RunAsync(app.Services, args);
+    return;
+}
+
 if (args.Length > 0 && args[0] == "--import-panel")
 {
     await PanelImporter.RunAsync(app.Services, args);
@@ -196,6 +248,24 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseCors();
+
+app.Use(async (context, next) =>
+{
+    try
+    {
+        await next();
+    }
+    catch (Exception ex) when (ex is not OperationCanceledException)
+    {
+        app.Logger.LogError(ex, "Unhandled error in {Method} {Path}", context.Request.Method, context.Request.Path);
+        if (!context.Response.HasStarted)
+        {
+            context.Response.Clear();
+            context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+            await context.Response.WriteAsJsonAsync(new { error = "An unexpected error occurred. Try again.", traceId = context.TraceIdentifier });
+        }
+    }
+});
 
 app.UseAuthentication();
 
@@ -216,6 +286,12 @@ app.Use(async (context, next) =>
         await context.Response.WriteAsJsonAsync(new[] { new { propertyName = "Unique", errorMessage = "A record with the same unique value already exists." } });
     }
 });
+
+app.MapGet("/health", async (ApplicationDbContext db, CancellationToken ct) =>
+    await db.Database.CanConnectAsync(ct)
+        ? Results.Ok(new { status = "ok" })
+        : Results.Json(new { status = "database_unavailable" }, statusCode: StatusCodes.Status503ServiceUnavailable))
+    .AllowAnonymous();
 
 app.MapControllers();
 

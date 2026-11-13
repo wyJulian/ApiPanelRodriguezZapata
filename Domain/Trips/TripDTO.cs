@@ -9,6 +9,8 @@ namespace Domain.Trips
         public int? WorksiteId { get; set; }
         public int? BillingStatementId { get; set; }
         public int? InvoiceId { get; set; }
+        public int? BillingStatementNumber { get; set; }
+        public string? InvoiceNumber { get; set; }
         public required string Type { get; set; }
         public string? ReceiptNumber { get; set; }
         public string? DispatchNote { get; set; }

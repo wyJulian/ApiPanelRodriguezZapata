@@ -39,8 +39,6 @@ namespace Application.BillingStatements.Compose
                 Number = number,
                 ClientId = request.ClientId,
                 Date = request.Date,
-                FromDate = request.FromDate,
-                ToDate = request.ToDate,
                 CreatedDate = DateTime.UtcNow
             });
 
@@ -81,8 +79,6 @@ namespace Application.BillingStatements.Compose
                 Number = created.Number,
                 ClientId = created.ClientId,
                 Date = created.Date,
-                FromDate = created.FromDate,
-                ToDate = created.ToDate,
                 InvoiceId = created.InvoiceId,
                 CreatedDate = created.CreatedDate,
                 ModifiedDate = created.ModifiedDate,

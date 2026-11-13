@@ -1,3 +1,4 @@
+using Domain.AccountPayablePayments;
 using Domain.AccountsPayable;
 using Domain.Expenses;
 using FluentValidation;
@@ -10,12 +11,14 @@ namespace Application.AccountsPayable.Update
     {
         private readonly IAccountPayableRepository _repository;
         private readonly IExpenseRepository _expenseRepository;
+        private readonly IAccountPayablePaymentRepository _paymentRepository;
         private readonly IValidator<UpdateAccountPayableCommand> _validator;
 
-        public UpdateAccountPayableHandler(IAccountPayableRepository repository, IExpenseRepository expenseRepository, IValidator<UpdateAccountPayableCommand> validator)
+        public UpdateAccountPayableHandler(IAccountPayableRepository repository, IExpenseRepository expenseRepository, IAccountPayablePaymentRepository paymentRepository, IValidator<UpdateAccountPayableCommand> validator)
         {
             _repository = repository;
             _expenseRepository = expenseRepository;
+            _paymentRepository = paymentRepository;
             _validator = validator;
         }
 
@@ -35,6 +38,7 @@ namespace Application.AccountsPayable.Update
 
             using var scope = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled);
 
+            var payments = await _paymentRepository.GetAllAccountPayablePaymentsAsync(entity.Id);
             var linkedExpense = entity.ExpenseId.HasValue ? await _expenseRepository.GetExpenseByIdAsync(entity.ExpenseId.Value) : null;
 
             entity.Date = request.Date;
@@ -48,7 +52,26 @@ namespace Application.AccountsPayable.Update
             entity.WorksiteId = request.WorksiteId;
             entity.ModifiedDate = DateTime.UtcNow;
 
-            if (linkedExpense == null)
+            if (payments.Count > 0)
+            {
+                foreach (var payment in payments)
+                {
+                    var expense = await _expenseRepository.GetExpenseByIdAsync(payment.ExpenseId);
+                    if (expense == null)
+                    {
+                        continue;
+                    }
+
+                    expense.TruckId = entity.TruckId;
+                    expense.Category = entity.Category;
+                    expense.Description = entity.Description;
+                    expense.Supplier = entity.Supplier;
+                    expense.WorksiteId = entity.WorksiteId;
+                    expense.ModifiedDate = DateTime.UtcNow;
+                    await _expenseRepository.UpdateExpenseAsync(expense);
+                }
+            }
+            else if (linkedExpense == null)
             {
                 entity.Status = request.Status;
                 entity.PaidDate = request.PaidDate;
@@ -83,6 +106,7 @@ namespace Application.AccountsPayable.Update
                 Supplier = updated.Supplier,
                 SupplierInvoice = updated.SupplierInvoice,
                 Amount = updated.Amount,
+                PaidAmount = payments.Count > 0 ? payments.Sum(p => p.Amount) : (updated.Status == "paid" ? updated.Amount : 0m),
                 TermDays = updated.TermDays,
                 Status = updated.Status,
                 PaidDate = updated.PaidDate,

@@ -1,4 +1,9 @@
+using Application.IServices;
 using Application.Users.ChangePassword;
+using Application.Users.ConfirmEmail;
+using Application.Users.ForgotPassword;
+using Application.Users.RecoverPassword;
+using Application.Users.RequestEmailConfirmation;
 using Application.Users.GetById;
 using Application.Users.LogoutAll;
 using Application.Users.Login;
@@ -101,6 +106,91 @@ namespace ApiPanelRodriguezZapata.Controllers
                 }
 
                 return result.Token == null ? BadRequest(new { error = result.Error }) : Ok(result);
+            }
+            catch (ValidationException ex)
+            {
+                return BadRequest(ex.Errors.Select(e => new { e.PropertyName, e.ErrorMessage, e.ErrorCode }));
+            }
+        }
+
+        [HttpPost("request-email-confirmation", Name = "RequestEmailConfirmationAsync")]
+        [EnableRateLimiting("auth")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status429TooManyRequests)]
+        [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
+        public async Task<ActionResult> RequestEmailConfirmationAsync()
+        {
+            try
+            {
+                var result = await _sender.Send(new RequestEmailConfirmationCommand { CurrentUserId = CurrentUserId });
+                return result switch
+                {
+                    null => Unauthorized(),
+                    EmailSendResult.Sent => NoContent(),
+                    EmailSendResult.Cooldown => StatusCode(StatusCodes.Status429TooManyRequests, new { error = "Wait a minute before requesting another email." }),
+                    _ => StatusCode(StatusCodes.Status503ServiceUnavailable, new { error = "The email could not be sent. Try again later." })
+                };
+            }
+            catch (ValidationException ex)
+            {
+                return BadRequest(ex.Errors.Select(e => new { e.PropertyName, e.ErrorMessage, e.ErrorCode }));
+            }
+        }
+
+        [HttpPost("confirm-email", Name = "ConfirmEmailAsync")]
+        [EnableRateLimiting("auth")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status429TooManyRequests)]
+        public async Task<ActionResult> ConfirmEmailAsync([FromBody] ConfirmEmailCommand command)
+        {
+            command.CurrentUserId = CurrentUserId;
+
+            try
+            {
+                await _sender.Send(command);
+                return NoContent();
+            }
+            catch (ValidationException ex)
+            {
+                return BadRequest(ex.Errors.Select(e => new { e.PropertyName, e.ErrorMessage, e.ErrorCode }));
+            }
+        }
+
+        [AllowAnonymous]
+        [EnableRateLimiting("auth")]
+        [HttpPost("forgot-password", Name = "ForgotPasswordAsync")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status429TooManyRequests)]
+        public async Task<ActionResult> ForgotPasswordAsync([FromBody] ForgotPasswordCommand command)
+        {
+            try
+            {
+                await _sender.Send(command);
+                return NoContent();
+            }
+            catch (ValidationException ex)
+            {
+                return BadRequest(ex.Errors.Select(e => new { e.PropertyName, e.ErrorMessage, e.ErrorCode }));
+            }
+        }
+
+        [AllowAnonymous]
+        [EnableRateLimiting("auth")]
+        [HttpPost("recover-password", Name = "RecoverPasswordAsync")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status429TooManyRequests)]
+        public async Task<ActionResult> RecoverPasswordAsync([FromBody] RecoverPasswordCommand command)
+        {
+            try
+            {
+                await _sender.Send(command);
+                return NoContent();
             }
             catch (ValidationException ex)
             {

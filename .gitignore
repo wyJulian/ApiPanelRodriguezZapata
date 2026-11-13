@@ -361,3 +361,9 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Herramientas de IA y archivos generados (no van al repositorio)
+.claude/
+.claude-flow/
+.swarm/
+graphify-out/
+CLAUDE.md

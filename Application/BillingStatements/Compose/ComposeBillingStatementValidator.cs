@@ -23,10 +23,6 @@ namespace Application.BillingStatements.Compose
                 .MustAsync(async (id, ct) => await _clientRepository.GetClientByIdAsync(id) != null)
                 .WithMessage(x => $"The Client record {x.ClientId} does not exist.");
 
-            RuleFor(x => x.ToDate)
-                .GreaterThanOrEqualTo(x => x.FromDate)
-                .When(x => x.FromDate.HasValue && x.ToDate.HasValue);
-
             RuleFor(x => x.Trips)
                 .NotEmpty()
                 .WithMessage("The BillingStatement must have at least one Trip.");

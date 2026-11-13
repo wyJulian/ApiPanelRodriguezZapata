@@ -30,7 +30,9 @@ namespace Application.Companies.Update
                 .MaximumLength(100);
 
             RuleFor(x => x.Email)
-                .MaximumLength(150);
+                .MaximumLength(150)
+                .EmailAddress().WithMessage("The email is not valid.")
+                .When(x => !string.IsNullOrWhiteSpace(x.Email));
 
             RuleFor(x => x.Logo);
         }

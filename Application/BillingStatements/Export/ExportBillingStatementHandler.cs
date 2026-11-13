@@ -133,9 +133,6 @@ namespace Application.BillingStatements.Export
             dateCell.Value = statement.Date.ToDateTime(TimeOnly.MinValue);
             dateCell.Style.DateFormat.Format = "dd/mm/yyyy";
             dateCell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Left;
-            sheet.Cell(row, 6).Value = "Período:";
-            sheet.Cell(row, 6).Style.Font.Bold = true;
-            sheet.Range(row, 7, row, 8).Merge().FirstCell().Value = string.Join(" al ", new[] { statement.FromDate, statement.ToDate }.Where(x => x.HasValue).Select(x => x!.Value.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)));
             row += 2;
 
             var subtotalRows = new List<int>();
