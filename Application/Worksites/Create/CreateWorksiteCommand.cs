@@ -1,0 +1,16 @@
+using Domain.Worksites;
+using MediatR;
+
+namespace Application.Worksites.Create
+{
+    public class CreateWorksiteCommand : IRequest<WorksiteDTO>
+    {
+        public int ClientId { get; set; }
+        public required string Name { get; set; }
+        public string? Location { get; set; }
+        public string? Contact { get; set; }
+        public string? Phone { get; set; }
+        public string? Email { get; set; }
+        public required string Status { get; set; }
+    }
+}

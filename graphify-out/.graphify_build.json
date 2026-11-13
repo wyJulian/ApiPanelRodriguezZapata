@@ -1,0 +1,1 @@
+{"excludes": [".claude-flow/**", ".swarm/**", ".vs/**", ".claude-flow", ".swarm", ".vs", "CLAUDE.md", ".claude/**", ".claude", "tools/**", "tools"]}

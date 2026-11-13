@@ -1,0 +1,3434 @@
+{
+  "ApiPanelRodriguezZapata.slnx": {
+    "mtime": 1793920800.4468303,
+    "seen": 1794460416.3059864,
+    "ast_hash": "c6c3ddf102d90b6a859acd5777fab4e5",
+    "semantic_hash": "c6c3ddf102d90b6a859acd5777fab4e5"
+  },
+  "ApiPanelRodriguezZapata/ApiPanelRodriguezZapata.csproj": {
+    "mtime": 1794414764.2750297,
+    "seen": 1794460416.3059921,
+    "ast_hash": "3b16881c2c71df16742c7cb76b85b018",
+    "semantic_hash": "3b16881c2c71df16742c7cb76b85b018"
+  },
+  "ApiPanelRodriguezZapata/Controllers/AccountPayableController.cs": {
+    "mtime": 1794507747.5151505,
+    "seen": 1794508142.449908,
+    "ast_hash": "a48dd706192c3aa03d6f07123489cf8f",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/AlertController.cs": {
+    "mtime": 1794507747.5162199,
+    "seen": 1794508142.4499094,
+    "ast_hash": "53491e872cd8a654e7ed910842aa6810",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/AuthController.cs": {
+    "mtime": 1794530995.7114494,
+    "seen": 1794531260.6072245,
+    "ast_hash": "fee256048b4d0409587bc26f2529c287",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/BillingStatementController.cs": {
+    "mtime": 1794547056.634742,
+    "seen": 1794548129.65593,
+    "ast_hash": "cd111096533cffa7a94e8f494504f3aa",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/BillingStatementWorksiteController.cs": {
+    "mtime": 1794507747.5173087,
+    "seen": 1794508142.4499137,
+    "ast_hash": "c93d0530449c44792de28c9f2ca0b013",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/CalendarController.cs": {
+    "mtime": 1794507747.5173087,
+    "seen": 1794508142.449915,
+    "ast_hash": "1b73363411ea4cbbc16fe0b22cff550c",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/ClientController.cs": {
+    "mtime": 1794507747.5173087,
+    "seen": 1794508142.449916,
+    "ast_hash": "b06ab78745c8bafc5db634eba93960d3",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/CompanyController.cs": {
+    "mtime": 1794507747.5173087,
+    "seen": 1794508142.4499168,
+    "ast_hash": "7dfe67ed2cbd23216d3571d206711575",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/DashboardController.cs": {
+    "mtime": 1794507747.5184186,
+    "seen": 1794508142.4499183,
+    "ast_hash": "78f02c88ecaa448195643646c5e877d7",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/DocumentExpirationController.cs": {
+    "mtime": 1794507747.5184186,
+    "seen": 1794508142.4499192,
+    "ast_hash": "f6ac281b2830dba91b1c09859458ffba",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/ExpenseController.cs": {
+    "mtime": 1794507747.5184186,
+    "seen": 1794508142.4499204,
+    "ast_hash": "c9639f7951d99e4031f5a2964689eca0",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/IncidentController.cs": {
+    "mtime": 1794507747.519427,
+    "seen": 1794508142.4499216,
+    "ast_hash": "3709b9b0783c48e8b33cd115bf644bc8",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/InvoiceController.cs": {
+    "mtime": 1794507747.5200331,
+    "seen": 1794508142.4499226,
+    "ast_hash": "ba7cce1951092371a4ddbdc9d3db79da",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/InvoicePaymentController.cs": {
+    "mtime": 1794507747.5200331,
+    "seen": 1794508142.4499235,
+    "ast_hash": "9c3485e148fe8f629212a3cbab6e4672",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/MaintenanceController.cs": {
+    "mtime": 1794507747.5210445,
+    "seen": 1794508142.4499245,
+    "ast_hash": "1e00f813f35d5195efdaea0d380a5762",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/MonthlyOperationController.cs": {
+    "mtime": 1794507747.522042,
+    "seen": 1794508142.4499254,
+    "ast_hash": "0cebb5ea6b7efbb8b46c8dbaff996688",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/PortfolioController.cs": {
+    "mtime": 1794507747.522042,
+    "seen": 1794508142.4499276,
+    "ast_hash": "4e4d6f6a5c50c6636680a37f2e504ee4",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/ResultController.cs": {
+    "mtime": 1794507747.522042,
+    "seen": 1794508142.449929,
+    "ast_hash": "699eed7c8e513f103a90f4eed06643e4",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/SearchController.cs": {
+    "mtime": 1794548309.4949067,
+    "seen": 1794548839.2026112,
+    "ast_hash": "d23447d4bb4236dc96e99cfb140ec8a8",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/TripController.cs": {
+    "mtime": 1794507747.523178,
+    "seen": 1794508142.449932,
+    "ast_hash": "0f429f312702083f6bdd4d9aeba02d59",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/TruckController.cs": {
+    "mtime": 1794507747.523178,
+    "seen": 1794508142.449933,
+    "ast_hash": "0eb0e27c2589c8fe9bb3b085e4f7cf2d",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/TruckScheduledMaintenanceController.cs": {
+    "mtime": 1794507747.523178,
+    "seen": 1794508142.449934,
+    "ast_hash": "1a3fa3bc8270589d2503b8edba1bfc79",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/TruckTireController.cs": {
+    "mtime": 1794507747.5241857,
+    "seen": 1794508142.449935,
+    "ast_hash": "ac8b3a26ffc4abb544b6919feea2c12f",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/UsersController.cs": {
+    "mtime": 1794507747.5257747,
+    "seen": 1794508142.449936,
+    "ast_hash": "9d0fbef817aa0bbe31b686516bd7e067",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/WorksiteController.cs": {
+    "mtime": 1794507747.5241857,
+    "seen": 1794508142.4499369,
+    "ast_hash": "906d04165a2082e4e1226da333f34a0f",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/WorksitePriceController.cs": {
+    "mtime": 1794507747.5257747,
+    "seen": 1794508142.449938,
+    "ast_hash": "ceb57eb25956b80542380c7ad4f7e4e7",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Program.cs": {
+    "mtime": 1794547416.4970393,
+    "seen": 1794548129.6559741,
+    "ast_hash": "b30d9524ae4cd4914db2b372fbd6f619",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Properties/launchSettings.json": {
+    "mtime": 1794411477.913932,
+    "seen": 1794460416.30602,
+    "ast_hash": "0cc81920503a9730cb8f661d76679fb7",
+    "semantic_hash": "0cc81920503a9730cb8f661d76679fb7"
+  },
+  "ApiPanelRodriguezZapata/Services/PanelImporter.cs": {
+    "mtime": 1794503240.779935,
+    "seen": 1794503734.778062,
+    "ast_hash": "68098f282838a97822d08e009d125c0c",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Services/TokenService.cs": {
+    "mtime": 1794530818.559067,
+    "seen": 1794531260.6073353,
+    "ast_hash": "3fcbba9e24ff6c0a8d3d7fdab413e9a0",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Services/UserBootstrap.cs": {
+    "mtime": 1794507747.5141394,
+    "seen": 1794508142.4499438,
+    "ast_hash": "0889f126359dca0327abe33efdd232d0",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Settings/JwtSetting.cs": {
+    "mtime": 1794530818.5600672,
+    "seen": 1794531260.6073432,
+    "ast_hash": "5bddcf55e1b8ea656c9c0524e15a9262",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/appsettings.Development.json": {
+    "mtime": 1794547430.1887953,
+    "seen": 1794548129.6559856,
+    "ast_hash": "62abfe15a744c95d9b400c0d19e90631",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/appsettings.json": {
+    "mtime": 1794547428.2079885,
+    "seen": 1794548129.655987,
+    "ast_hash": "f62dafd9cdd2e0238a681c1b95eb05c2",
+    "semantic_hash": ""
+  },
+  "Application/AccountsPayable/Create/CreateAccountPayableCommand.cs": {
+    "mtime": 1794372066.8013923,
+    "seen": 1794460416.306026,
+    "ast_hash": "3c7dc5f31a1f2ccf95cad84fece3ae75",
+    "semantic_hash": "3c7dc5f31a1f2ccf95cad84fece3ae75"
+  },
+  "Application/AccountsPayable/Create/CreateAccountPayableHandler.cs": {
+    "mtime": 1794372066.8023956,
+    "seen": 1794460416.306027,
+    "ast_hash": "5fa41a0f2ea506ece76d4ad9906af509",
+    "semantic_hash": "5fa41a0f2ea506ece76d4ad9906af509"
+  },
+  "Application/AccountsPayable/Create/CreateAccountPayableValidator.cs": {
+    "mtime": 1794372066.8013923,
+    "seen": 1794460416.306028,
+    "ast_hash": "b94a077061d446fe1d0a7b1c46a316ea",
+    "semantic_hash": "b94a077061d446fe1d0a7b1c46a316ea"
+  },
+  "Application/AccountsPayable/Delete/DeleteAccountPayableCommand.cs": {
+    "mtime": 1794372066.803507,
+    "seen": 1794460416.3060288,
+    "ast_hash": "bdb4e0b7efba9ef4be7ce907cb2682da",
+    "semantic_hash": "bdb4e0b7efba9ef4be7ce907cb2682da"
+  },
+  "Application/AccountsPayable/Delete/DeleteAccountPayableHandler.cs": {
+    "mtime": 1794372066.8045096,
+    "seen": 1794460416.3060296,
+    "ast_hash": "e7af85fe9c5833d1ee4f9f2e90b1618a",
+    "semantic_hash": "e7af85fe9c5833d1ee4f9f2e90b1618a"
+  },
+  "Application/AccountsPayable/Delete/DeleteAccountPayableValidator.cs": {
+    "mtime": 1794372066.803507,
+    "seen": 1794460416.3060303,
+    "ast_hash": "60a7445830cc6defebce34c64c3edffb",
+    "semantic_hash": "60a7445830cc6defebce34c64c3edffb"
+  },
+  "Application/AccountsPayable/GetAll/GetAllAccountPayableHandler.cs": {
+    "mtime": 1794372066.8055093,
+    "seen": 1794460416.306031,
+    "ast_hash": "12840231407342d293dd537328404cee",
+    "semantic_hash": "12840231407342d293dd537328404cee"
+  },
+  "Application/AccountsPayable/GetAll/GetAllAccountPayableQuery.cs": {
+    "mtime": 1794372066.8055093,
+    "seen": 1794460416.3060324,
+    "ast_hash": "37498264184f065da33b0f96a1bd71da",
+    "semantic_hash": "37498264184f065da33b0f96a1bd71da"
+  },
+  "Application/AccountsPayable/GetById/GetAccountPayableByIdHandler.cs": {
+    "mtime": 1794372066.8065088,
+    "seen": 1794460416.3060331,
+    "ast_hash": "c2b9399942914021acf44a07cbe284cb",
+    "semantic_hash": "c2b9399942914021acf44a07cbe284cb"
+  },
+  "Application/AccountsPayable/GetById/GetAccountPayableByIdQuery.cs": {
+    "mtime": 1794372066.8055093,
+    "seen": 1794460416.306034,
+    "ast_hash": "eab9c39437479583fd039ebe6fb9173b",
+    "semantic_hash": "eab9c39437479583fd039ebe6fb9173b"
+  },
+  "Application/AccountsPayable/GetById/GetAccountPayableByIdValidator.cs": {
+    "mtime": 1794372066.8065088,
+    "seen": 1794460416.306035,
+    "ast_hash": "e9bed6eb3cb785cf18b76accfeb393cd",
+    "semantic_hash": "e9bed6eb3cb785cf18b76accfeb393cd"
+  },
+  "Application/AccountsPayable/Pay/PayAccountPayableCommand.cs": {
+    "mtime": 1794443681.514102,
+    "seen": 1794460416.306036,
+    "ast_hash": "8963601637688140d89ec4520235ec27",
+    "semantic_hash": "8963601637688140d89ec4520235ec27"
+  },
+  "Application/AccountsPayable/Pay/PayAccountPayableHandler.cs": {
+    "mtime": 1794443688.7292428,
+    "seen": 1794460416.306037,
+    "ast_hash": "1952f47cf1cb91660627b542afb32af1",
+    "semantic_hash": "1952f47cf1cb91660627b542afb32af1"
+  },
+  "Application/AccountsPayable/Pay/PayAccountPayableValidator.cs": {
+    "mtime": 1794443684.1215277,
+    "seen": 1794460416.3060377,
+    "ast_hash": "b490380a644bccbea8264f19093baa83",
+    "semantic_hash": "b490380a644bccbea8264f19093baa83"
+  },
+  "Application/AccountsPayable/Update/UpdateAccountPayableCommand.cs": {
+    "mtime": 1794372066.8013923,
+    "seen": 1794460416.3060386,
+    "ast_hash": "d3950e4b1b9ef45e584d66bf57d02293",
+    "semantic_hash": "d3950e4b1b9ef45e584d66bf57d02293"
+  },
+  "Application/AccountsPayable/Update/UpdateAccountPayableHandler.cs": {
+    "mtime": 1794544517.6005468,
+    "seen": 1794544637.3695414,
+    "ast_hash": "8f20ac0a84a35268a3bb2599a2d6163e",
+    "semantic_hash": ""
+  },
+  "Application/AccountsPayable/Update/UpdateAccountPayableValidator.cs": {
+    "mtime": 1794372066.8023956,
+    "seen": 1794460416.3060403,
+    "ast_hash": "ebb31d18d0358b443e0d2cf2f6a175e5",
+    "semantic_hash": "ebb31d18d0358b443e0d2cf2f6a175e5"
+  },
+  "Application/Alerts/Get/GetAlertsHandler.cs": {
+    "mtime": 1794503240.780941,
+    "seen": 1794503734.7781088,
+    "ast_hash": "2f41d05e9ce828fe72f4fb65fe75794a",
+    "semantic_hash": ""
+  },
+  "Application/Alerts/Get/GetAlertsQuery.cs": {
+    "mtime": 1794413335.8892481,
+    "seen": 1794460416.306042,
+    "ast_hash": "b9ad2a66f2df35aa2fdd10677c2c6dd7",
+    "semantic_hash": "b9ad2a66f2df35aa2fdd10677c2c6dd7"
+  },
+  "Application/Application.csproj": {
+    "mtime": 1794546955.1539388,
+    "seen": 1794548129.6560156,
+    "ast_hash": "5785168658479f35290f0925323f3e7d",
+    "semantic_hash": ""
+  },
+  "Application/AssemblyReference.cs": {
+    "mtime": 1794029664.526987,
+    "seen": 1794460416.3060434,
+    "ast_hash": "1f73bad895ded6440fac2c8c3b46c432",
+    "semantic_hash": "1f73bad895ded6440fac2c8c3b46c432"
+  },
+  "Application/BillingStatements/Create/CreateBillingStatementCommand.cs": {
+    "mtime": 1794372066.753315,
+    "seen": 1794460416.3060443,
+    "ast_hash": "c01ece2e576db9a350a09af1e059f013",
+    "semantic_hash": "c01ece2e576db9a350a09af1e059f013"
+  },
+  "Application/BillingStatements/Create/CreateBillingStatementHandler.cs": {
+    "mtime": 1794547360.481924,
+    "seen": 1794548129.6560507,
+    "ast_hash": "1a7da3302483edc5e8f52e06fea3257a",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatements/Create/CreateBillingStatementValidator.cs": {
+    "mtime": 1794372066.75482,
+    "seen": 1794460416.306046,
+    "ast_hash": "a61eb29dcb38828a362bceb6d0c0a05a",
+    "semantic_hash": "a61eb29dcb38828a362bceb6d0c0a05a"
+  },
+  "Application/BillingStatements/Delete/DeleteBillingStatementCommand.cs": {
+    "mtime": 1794372066.7578416,
+    "seen": 1794460416.3060493,
+    "ast_hash": "185175c89c6793d797fd3826f1de202d",
+    "semantic_hash": "185175c89c6793d797fd3826f1de202d"
+  },
+  "Application/BillingStatements/Delete/DeleteBillingStatementHandler.cs": {
+    "mtime": 1794547612.089729,
+    "seen": 1794548129.656055,
+    "ast_hash": "f7d1226b2f450adef4e62dee79e2b78b",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatements/Delete/DeleteBillingStatementValidator.cs": {
+    "mtime": 1794503405.4582596,
+    "seen": 1794503734.7781584,
+    "ast_hash": "8561d344556f602a9521cd99f04eb1a7",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatements/GetAll/GetAllBillingStatementHandler.cs": {
+    "mtime": 1794547360.4869368,
+    "seen": 1794548129.656062,
+    "ast_hash": "7adfcb5a27544282d7a29b41e4e5c97d",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatements/GetAll/GetAllBillingStatementQuery.cs": {
+    "mtime": 1794372066.7588413,
+    "seen": 1794460416.306055,
+    "ast_hash": "d227450aa171cda952636c5059fedea6",
+    "semantic_hash": "d227450aa171cda952636c5059fedea6"
+  },
+  "Application/BillingStatements/GetById/GetBillingStatementByIdHandler.cs": {
+    "mtime": 1794547360.488937,
+    "seen": 1794548129.656065,
+    "ast_hash": "a9a2b76c2e375ddcee3a36f7bbf89797",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatements/GetById/GetBillingStatementByIdQuery.cs": {
+    "mtime": 1794372066.7598412,
+    "seen": 1794460416.3060582,
+    "ast_hash": "f4f93ae1c3dbf413b6fd883a57f9d135",
+    "semantic_hash": "f4f93ae1c3dbf413b6fd883a57f9d135"
+  },
+  "Application/BillingStatements/GetById/GetBillingStatementByIdValidator.cs": {
+    "mtime": 1794503240.7830064,
+    "seen": 1794503734.7781682,
+    "ast_hash": "3dd8f280df7dab8d4eb1374bb6b8fab3",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatements/Update/UpdateBillingStatementCommand.cs": {
+    "mtime": 1794372066.753315,
+    "seen": 1794460416.3060627,
+    "ast_hash": "3225f1e6c69910c93e33af782a542163",
+    "semantic_hash": "3225f1e6c69910c93e33af782a542163"
+  },
+  "Application/BillingStatements/Update/UpdateBillingStatementHandler.cs": {
+    "mtime": 1794547360.493008,
+    "seen": 1794548129.6560843,
+    "ast_hash": "0c0cdb5b267b7b6b48a7773a63153d61",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatements/Update/UpdateBillingStatementValidator.cs": {
+    "mtime": 1794372066.755839,
+    "seen": 1794460416.3060644,
+    "ast_hash": "3ffc3671c99d2cb8e5044b7976f82e37",
+    "semantic_hash": "3ffc3671c99d2cb8e5044b7976f82e37"
+  },
+  "Application/Calendar/Get/GetCalendarHandler.cs": {
+    "mtime": 1794413335.888247,
+    "seen": 1794460416.3060677,
+    "ast_hash": "657950dcfa3f43fbad060097e879bbca",
+    "semantic_hash": "657950dcfa3f43fbad060097e879bbca"
+  },
+  "Application/Calendar/Get/GetCalendarQuery.cs": {
+    "mtime": 1794413335.887247,
+    "seen": 1794460416.3060691,
+    "ast_hash": "ba69185473de35966b426106926b9e19",
+    "semantic_hash": "ba69185473de35966b426106926b9e19"
+  },
+  "Application/Calendar/Get/GetCalendarValidator.cs": {
+    "mtime": 1794413335.888247,
+    "seen": 1794460416.3060706,
+    "ast_hash": "4ed84b897937ed918b09409277786229",
+    "semantic_hash": "4ed84b897937ed918b09409277786229"
+  },
+  "Application/Clients/Create/CreateClientCommand.cs": {
+    "mtime": 1794372066.6553288,
+    "seen": 1794460416.3060713,
+    "ast_hash": "a06bed0742769ffd4aade39426c10b78",
+    "semantic_hash": "a06bed0742769ffd4aade39426c10b78"
+  },
+  "Application/Clients/Create/CreateClientHandler.cs": {
+    "mtime": 1794372066.6573477,
+    "seen": 1794460416.3060722,
+    "ast_hash": "7fdc549ab9a867b43a80532a1dad951d",
+    "semantic_hash": "7fdc549ab9a867b43a80532a1dad951d"
+  },
+  "Application/Clients/Create/CreateClientValidator.cs": {
+    "mtime": 1794372066.6563387,
+    "seen": 1794460416.3060732,
+    "ast_hash": "655039b5d9a5bea8c51352ad5c2b6fd8",
+    "semantic_hash": "655039b5d9a5bea8c51352ad5c2b6fd8"
+  },
+  "Application/Clients/Delete/DeleteClientCommand.cs": {
+    "mtime": 1794372066.658714,
+    "seen": 1794460416.306074,
+    "ast_hash": "c00d7a0cdff64cfe87cebacf511d4bd0",
+    "semantic_hash": "c00d7a0cdff64cfe87cebacf511d4bd0"
+  },
+  "Application/Clients/Delete/DeleteClientHandler.cs": {
+    "mtime": 1794372066.6597166,
+    "seen": 1794460416.3060746,
+    "ast_hash": "1021f01e157be7e19eb5c961cede66ba",
+    "semantic_hash": "1021f01e157be7e19eb5c961cede66ba"
+  },
+  "Application/Clients/Delete/DeleteClientValidator.cs": {
+    "mtime": 1794503405.4592595,
+    "seen": 1794503734.7781913,
+    "ast_hash": "71947d9e6a5cba071fcf9dc1f1814afb",
+    "semantic_hash": ""
+  },
+  "Application/Clients/GetAll/GetAllClientHandler.cs": {
+    "mtime": 1794372066.660769,
+    "seen": 1794460416.3060765,
+    "ast_hash": "1aefff82be7bd0c356461ce1483e1823",
+    "semantic_hash": "1aefff82be7bd0c356461ce1483e1823"
+  },
+  "Application/Clients/GetAll/GetAllClientQuery.cs": {
+    "mtime": 1794372066.6597166,
+    "seen": 1794460416.3060772,
+    "ast_hash": "87bf958fa1e840ead3a38f031734908f",
+    "semantic_hash": "87bf958fa1e840ead3a38f031734908f"
+  },
+  "Application/Clients/GetById/GetClientByIdHandler.cs": {
+    "mtime": 1794372066.661771,
+    "seen": 1794460416.3060782,
+    "ast_hash": "434f375017274fec8813a495f1e925e1",
+    "semantic_hash": "434f375017274fec8813a495f1e925e1"
+  },
+  "Application/Clients/GetById/GetClientByIdQuery.cs": {
+    "mtime": 1794372066.660769,
+    "seen": 1794460416.306079,
+    "ast_hash": "011e5a8ff7c8e8b3b87fb319515797b1",
+    "semantic_hash": "011e5a8ff7c8e8b3b87fb319515797b1"
+  },
+  "Application/Clients/GetById/GetClientByIdValidator.cs": {
+    "mtime": 1794372066.661771,
+    "seen": 1794460416.3060796,
+    "ast_hash": "8aad488b6b02a33288ff9138f4e46f5a",
+    "semantic_hash": "8aad488b6b02a33288ff9138f4e46f5a"
+  },
+  "Application/Clients/Update/UpdateClientCommand.cs": {
+    "mtime": 1794372066.6553288,
+    "seen": 1794460416.3060806,
+    "ast_hash": "1625cf260c88551b0775408baf11b591",
+    "semantic_hash": "1625cf260c88551b0775408baf11b591"
+  },
+  "Application/Clients/Update/UpdateClientHandler.cs": {
+    "mtime": 1794372066.6573477,
+    "seen": 1794460416.3060815,
+    "ast_hash": "5cd9ec9f175628c62f8feefdd1105b5d",
+    "semantic_hash": "5cd9ec9f175628c62f8feefdd1105b5d"
+  },
+  "Application/Clients/Update/UpdateClientValidator.cs": {
+    "mtime": 1794372066.6563387,
+    "seen": 1794460416.3060822,
+    "ast_hash": "65457782e158baabe83f3283b74ee3ac",
+    "semantic_hash": "65457782e158baabe83f3283b74ee3ac"
+  },
+  "Application/Companies/Create/CreateCompanyCommand.cs": {
+    "mtime": 1794372066.6447463,
+    "seen": 1794460416.306083,
+    "ast_hash": "7afd4d6b3c625d19c16680b6da70251e",
+    "semantic_hash": "7afd4d6b3c625d19c16680b6da70251e"
+  },
+  "Application/Companies/Create/CreateCompanyHandler.cs": {
+    "mtime": 1794372066.647337,
+    "seen": 1794460416.3060842,
+    "ast_hash": "4456e30b0e499eb04f9b5bfbe50625ec",
+    "semantic_hash": "4456e30b0e499eb04f9b5bfbe50625ec"
+  },
+  "Application/Companies/Create/CreateCompanyValidator.cs": {
+    "mtime": 1794372066.6461565,
+    "seen": 1794460416.3060849,
+    "ast_hash": "203c1753e4f02f38cb9f02c4d956545c",
+    "semantic_hash": "203c1753e4f02f38cb9f02c4d956545c"
+  },
+  "Application/Companies/Delete/DeleteCompanyCommand.cs": {
+    "mtime": 1794372066.6484377,
+    "seen": 1794460416.3060853,
+    "ast_hash": "5dbbac1b9bb020b3355037ca067d2ab9",
+    "semantic_hash": "5dbbac1b9bb020b3355037ca067d2ab9"
+  },
+  "Application/Companies/Delete/DeleteCompanyHandler.cs": {
+    "mtime": 1794372066.6497924,
+    "seen": 1794460416.3060863,
+    "ast_hash": "f838ba33f6b5d2097932dbb535dc291f",
+    "semantic_hash": "f838ba33f6b5d2097932dbb535dc291f"
+  },
+  "Application/Companies/Delete/DeleteCompanyValidator.cs": {
+    "mtime": 1794372066.6484377,
+    "seen": 1794460416.3060873,
+    "ast_hash": "9607b2210d661d2f093c09b7f2e767dc",
+    "semantic_hash": "9607b2210d661d2f093c09b7f2e767dc"
+  },
+  "Application/Companies/GetAll/GetAllCompanyHandler.cs": {
+    "mtime": 1794372066.6507957,
+    "seen": 1794460416.306088,
+    "ast_hash": "5a6124d6beec713a2351786e961ecbf7",
+    "semantic_hash": "5a6124d6beec713a2351786e961ecbf7"
+  },
+  "Application/Companies/GetAll/GetAllCompanyQuery.cs": {
+    "mtime": 1794372066.6497924,
+    "seen": 1794460416.306089,
+    "ast_hash": "45e884c74391cb63552684ea0b5bd659",
+    "semantic_hash": "45e884c74391cb63552684ea0b5bd659"
+  },
+  "Application/Companies/GetById/GetCompanyByIdHandler.cs": {
+    "mtime": 1794372066.6517987,
+    "seen": 1794460416.3060896,
+    "ast_hash": "8d841344d96008df3d8b5cad461c8890",
+    "semantic_hash": "8d841344d96008df3d8b5cad461c8890"
+  },
+  "Application/Companies/GetById/GetCompanyByIdQuery.cs": {
+    "mtime": 1794372066.6507957,
+    "seen": 1794460416.3060906,
+    "ast_hash": "4b7758cbb7f9affcad3bdcfafcd48df0",
+    "semantic_hash": "4b7758cbb7f9affcad3bdcfafcd48df0"
+  },
+  "Application/Companies/GetById/GetCompanyByIdValidator.cs": {
+    "mtime": 1794372066.6517987,
+    "seen": 1794460416.3060915,
+    "ast_hash": "b44b68d5fe87639fb18f2eb2800ce7a7",
+    "semantic_hash": "b44b68d5fe87639fb18f2eb2800ce7a7"
+  },
+  "Application/Companies/Update/UpdateCompanyCommand.cs": {
+    "mtime": 1794372066.6447463,
+    "seen": 1794460416.306092,
+    "ast_hash": "34cc81e5fb037297871ca4024752df5c",
+    "semantic_hash": "34cc81e5fb037297871ca4024752df5c"
+  },
+  "Application/Companies/Update/UpdateCompanyHandler.cs": {
+    "mtime": 1794372066.6484377,
+    "seen": 1794460416.3060927,
+    "ast_hash": "841b46d0c35fd1dc80214733635b16ba",
+    "semantic_hash": "841b46d0c35fd1dc80214733635b16ba"
+  },
+  "Application/Companies/Update/UpdateCompanyValidator.cs": {
+    "mtime": 1794372066.6461565,
+    "seen": 1794460416.306094,
+    "ast_hash": "d89df58082cce14032d42a14be0fa438",
+    "semantic_hash": "d89df58082cce14032d42a14be0fa438"
+  },
+  "Application/Dashboard/Get/GetDashboardHandler.cs": {
+    "mtime": 1794413335.882238,
+    "seen": 1794460416.3060946,
+    "ast_hash": "3a31227a8c86b956f7f7b5261b303de1",
+    "semantic_hash": "3a31227a8c86b956f7f7b5261b303de1"
+  },
+  "Application/Dashboard/Get/GetDashboardQuery.cs": {
+    "mtime": 1794413335.8795178,
+    "seen": 1794460416.3060954,
+    "ast_hash": "9b5fc800435998227e4ffe0fe22eee08",
+    "semantic_hash": "9b5fc800435998227e4ffe0fe22eee08"
+  },
+  "Application/Dashboard/Get/GetDashboardValidator.cs": {
+    "mtime": 1794413335.8795178,
+    "seen": 1794460416.306096,
+    "ast_hash": "b134c3618d4222e880c021291974ca3b",
+    "semantic_hash": "b134c3618d4222e880c021291974ca3b"
+  },
+  "Application/DocumentExpirations/Create/CreateDocumentExpirationCommand.cs": {
+    "mtime": 1794372066.7366524,
+    "seen": 1794460416.3060968,
+    "ast_hash": "0971636a11c168ffce0bb166c27a1be0",
+    "semantic_hash": "0971636a11c168ffce0bb166c27a1be0"
+  },
+  "Application/DocumentExpirations/Create/CreateDocumentExpirationHandler.cs": {
+    "mtime": 1794372066.7376628,
+    "seen": 1794460416.306098,
+    "ast_hash": "330e20ed145ad1b78e2c37616287f9f5",
+    "semantic_hash": "330e20ed145ad1b78e2c37616287f9f5"
+  },
+  "Application/DocumentExpirations/Create/CreateDocumentExpirationValidator.cs": {
+    "mtime": 1794372066.7376628,
+    "seen": 1794460416.3060987,
+    "ast_hash": "6befc07d9ff02ddad0a18029f719998b",
+    "semantic_hash": "6befc07d9ff02ddad0a18029f719998b"
+  },
+  "Application/DocumentExpirations/Delete/DeleteDocumentExpirationCommand.cs": {
+    "mtime": 1794372066.7386694,
+    "seen": 1794460416.3060994,
+    "ast_hash": "76778caf7fe1d82c8b1be759c2d2f011",
+    "semantic_hash": "76778caf7fe1d82c8b1be759c2d2f011"
+  },
+  "Application/DocumentExpirations/Delete/DeleteDocumentExpirationHandler.cs": {
+    "mtime": 1794372066.739683,
+    "seen": 1794460416.3061001,
+    "ast_hash": "6d0708777e2c1f4337809538f9b731de",
+    "semantic_hash": "6d0708777e2c1f4337809538f9b731de"
+  },
+  "Application/DocumentExpirations/Delete/DeleteDocumentExpirationValidator.cs": {
+    "mtime": 1794372066.7386694,
+    "seen": 1794460416.3061047,
+    "ast_hash": "17a84469affe73c73dd9bc2d1270e8ac",
+    "semantic_hash": "17a84469affe73c73dd9bc2d1270e8ac"
+  },
+  "Application/DocumentExpirations/GetAll/GetAllDocumentExpirationHandler.cs": {
+    "mtime": 1794372066.740689,
+    "seen": 1794460416.3061054,
+    "ast_hash": "f41c81c29928ce4aafa0127dff3a4142",
+    "semantic_hash": "f41c81c29928ce4aafa0127dff3a4142"
+  },
+  "Application/DocumentExpirations/GetAll/GetAllDocumentExpirationQuery.cs": {
+    "mtime": 1794372066.739683,
+    "seen": 1794460416.3061063,
+    "ast_hash": "7217cb07d2e20dbdb3a3d8082bd296c3",
+    "semantic_hash": "7217cb07d2e20dbdb3a3d8082bd296c3"
+  },
+  "Application/DocumentExpirations/GetById/GetDocumentExpirationByIdHandler.cs": {
+    "mtime": 1794372066.7417684,
+    "seen": 1794460416.306107,
+    "ast_hash": "fcbe5e5bae8f0bf8ed236f3fd9144e4f",
+    "semantic_hash": "fcbe5e5bae8f0bf8ed236f3fd9144e4f"
+  },
+  "Application/DocumentExpirations/GetById/GetDocumentExpirationByIdQuery.cs": {
+    "mtime": 1794372066.740689,
+    "seen": 1794460416.306108,
+    "ast_hash": "c92184df227ff75d1b7dd793870431eb",
+    "semantic_hash": "c92184df227ff75d1b7dd793870431eb"
+  },
+  "Application/DocumentExpirations/GetById/GetDocumentExpirationByIdValidator.cs": {
+    "mtime": 1794372066.7417684,
+    "seen": 1794460416.3061087,
+    "ast_hash": "a9edb5c98c5de1f2539b3832ec747399",
+    "semantic_hash": "a9edb5c98c5de1f2539b3832ec747399"
+  },
+  "Application/DocumentExpirations/Update/UpdateDocumentExpirationCommand.cs": {
+    "mtime": 1794372066.7366524,
+    "seen": 1794460416.3061094,
+    "ast_hash": "c494332ad516eb96aff5ef8a804ca188",
+    "semantic_hash": "c494332ad516eb96aff5ef8a804ca188"
+  },
+  "Application/DocumentExpirations/Update/UpdateDocumentExpirationHandler.cs": {
+    "mtime": 1794372066.7386694,
+    "seen": 1794460416.3061101,
+    "ast_hash": "396c682207c8aa038802152b94c6d812",
+    "semantic_hash": "396c682207c8aa038802152b94c6d812"
+  },
+  "Application/DocumentExpirations/Update/UpdateDocumentExpirationValidator.cs": {
+    "mtime": 1794372066.7376628,
+    "seen": 1794460416.3061109,
+    "ast_hash": "f5aa9f35c446f0027ff9bcb165d937c4",
+    "semantic_hash": "f5aa9f35c446f0027ff9bcb165d937c4"
+  },
+  "Application/Expenses/Create/CreateExpenseCommand.cs": {
+    "mtime": 1794372066.791365,
+    "seen": 1794460416.306112,
+    "ast_hash": "d588959f2cec27aaebe11c8f431c6b8f",
+    "semantic_hash": "d588959f2cec27aaebe11c8f431c6b8f"
+  },
+  "Application/Expenses/Create/CreateExpenseHandler.cs": {
+    "mtime": 1794372066.7933645,
+    "seen": 1794460416.3061128,
+    "ast_hash": "971c94434484c5d103c4e7de34f4e226",
+    "semantic_hash": "971c94434484c5d103c4e7de34f4e226"
+  },
+  "Application/Expenses/Create/CreateExpenseValidator.cs": {
+    "mtime": 1794372066.7923644,
+    "seen": 1794460416.3061135,
+    "ast_hash": "6533b2d5da5e15a1be977f4a6dee3472",
+    "semantic_hash": "6533b2d5da5e15a1be977f4a6dee3472"
+  },
+  "Application/Expenses/Delete/DeleteExpenseCommand.cs": {
+    "mtime": 1794372066.7943645,
+    "seen": 1794460416.3061147,
+    "ast_hash": "962926554ad8e1563b50b8edd353f3cd",
+    "semantic_hash": "962926554ad8e1563b50b8edd353f3cd"
+  },
+  "Application/Expenses/Delete/DeleteExpenseHandler.cs": {
+    "mtime": 1794412834.3427403,
+    "seen": 1794460416.3061154,
+    "ast_hash": "77f511a06482a9726ccdee7478a50ec8",
+    "semantic_hash": "77f511a06482a9726ccdee7478a50ec8"
+  },
+  "Application/Expenses/Delete/DeleteExpenseValidator.cs": {
+    "mtime": 1794372066.7943645,
+    "seen": 1794460416.3061163,
+    "ast_hash": "3073d993e1380099a980299ea9d4300b",
+    "semantic_hash": "3073d993e1380099a980299ea9d4300b"
+  },
+  "Application/Expenses/GetAll/GetAllExpenseHandler.cs": {
+    "mtime": 1794372066.7958694,
+    "seen": 1794460416.306117,
+    "ast_hash": "780ace6bd7a48c464d6af7362db4d123",
+    "semantic_hash": "780ace6bd7a48c464d6af7362db4d123"
+  },
+  "Application/Expenses/GetAll/GetAllExpenseQuery.cs": {
+    "mtime": 1794372066.7958694,
+    "seen": 1794460416.3061182,
+    "ast_hash": "a31199bd2e7c43d95343b4f6881c3060",
+    "semantic_hash": "a31199bd2e7c43d95343b4f6881c3060"
+  },
+  "Application/Expenses/GetById/GetExpenseByIdHandler.cs": {
+    "mtime": 1794372066.7973769,
+    "seen": 1794460416.3061192,
+    "ast_hash": "67455ab63cd3056c8cd8467da5335799",
+    "semantic_hash": "67455ab63cd3056c8cd8467da5335799"
+  },
+  "Application/Expenses/GetById/GetExpenseByIdQuery.cs": {
+    "mtime": 1794372066.7958694,
+    "seen": 1794460416.30612,
+    "ast_hash": "f4f6bd5a96c39a6e675a1586d12c35d8",
+    "semantic_hash": "f4f6bd5a96c39a6e675a1586d12c35d8"
+  },
+  "Application/Expenses/GetById/GetExpenseByIdValidator.cs": {
+    "mtime": 1794372066.7968702,
+    "seen": 1794460416.3061209,
+    "ast_hash": "743f6f0853462d2ab4304c4a26b5539d",
+    "semantic_hash": "743f6f0853462d2ab4304c4a26b5539d"
+  },
+  "Application/Expenses/Update/UpdateExpenseCommand.cs": {
+    "mtime": 1794372066.791365,
+    "seen": 1794460416.306122,
+    "ast_hash": "11bceeb244ea0b7885058a47e3246f1b",
+    "semantic_hash": "11bceeb244ea0b7885058a47e3246f1b"
+  },
+  "Application/Expenses/Update/UpdateExpenseHandler.cs": {
+    "mtime": 1794372066.7933645,
+    "seen": 1794460416.3061228,
+    "ast_hash": "40fa3b694722323b0e7d791fc9e92e31",
+    "semantic_hash": "40fa3b694722323b0e7d791fc9e92e31"
+  },
+  "Application/Expenses/Update/UpdateExpenseValidator.cs": {
+    "mtime": 1794372066.7923644,
+    "seen": 1794460416.3061235,
+    "ast_hash": "1429dd8ca71d090e7d51222ef802df4d",
+    "semantic_hash": "1429dd8ca71d090e7d51222ef802df4d"
+  },
+  "Application/IServices/ITokenService.cs": {
+    "mtime": 1794530818.559067,
+    "seen": 1794531260.6077595,
+    "ast_hash": "42efccfaba18e1060432014bce25e896",
+    "semantic_hash": ""
+  },
+  "Application/Incidents/Create/CreateIncidentCommand.cs": {
+    "mtime": 1794372066.7268395,
+    "seen": 1794460416.3061256,
+    "ast_hash": "9e52cb535d5ae94feb231dc9e47ec97b",
+    "semantic_hash": "9e52cb535d5ae94feb231dc9e47ec97b"
+  },
+  "Application/Incidents/Create/CreateIncidentHandler.cs": {
+    "mtime": 1794372066.7290857,
+    "seen": 1794460416.3061264,
+    "ast_hash": "ba8ac914960ea801bb712e22edd245e4",
+    "semantic_hash": "ba8ac914960ea801bb712e22edd245e4"
+  },
+  "Application/Incidents/Create/CreateIncidentValidator.cs": {
+    "mtime": 1794372066.7280788,
+    "seen": 1794460416.3061273,
+    "ast_hash": "597fff0fef0c40d3b253edad60c6dfe5",
+    "semantic_hash": "597fff0fef0c40d3b253edad60c6dfe5"
+  },
+  "Application/Incidents/Delete/DeleteIncidentCommand.cs": {
+    "mtime": 1794372066.7300885,
+    "seen": 1794460416.3061285,
+    "ast_hash": "2008ae34e165a7ae628cbb9d8c5d8cb7",
+    "semantic_hash": "2008ae34e165a7ae628cbb9d8c5d8cb7"
+  },
+  "Application/Incidents/Delete/DeleteIncidentHandler.cs": {
+    "mtime": 1794372066.7311077,
+    "seen": 1794460416.3061292,
+    "ast_hash": "127e360dd4fbf11c7c4648982cd0ad80",
+    "semantic_hash": "127e360dd4fbf11c7c4648982cd0ad80"
+  },
+  "Application/Incidents/Delete/DeleteIncidentValidator.cs": {
+    "mtime": 1794372066.7311077,
+    "seen": 1794460416.30613,
+    "ast_hash": "ceca1e55247d80fbdf2301fed8f8a4ad",
+    "semantic_hash": "ceca1e55247d80fbdf2301fed8f8a4ad"
+  },
+  "Application/Incidents/GetAll/GetAllIncidentHandler.cs": {
+    "mtime": 1794372066.7321079,
+    "seen": 1794460416.3061306,
+    "ast_hash": "1bdb9db640d5ea9dc41d92fd4de29e9d",
+    "semantic_hash": "1bdb9db640d5ea9dc41d92fd4de29e9d"
+  },
+  "Application/Incidents/GetAll/GetAllIncidentQuery.cs": {
+    "mtime": 1794372066.7311077,
+    "seen": 1794460416.3061314,
+    "ast_hash": "15af1ef207b28516d24ac81a37ba9260",
+    "semantic_hash": "15af1ef207b28516d24ac81a37ba9260"
+  },
+  "Application/Incidents/GetById/GetIncidentByIdHandler.cs": {
+    "mtime": 1794372066.733108,
+    "seen": 1794460416.3061323,
+    "ast_hash": "02689955d0fe49c02869de242a6282f7",
+    "semantic_hash": "02689955d0fe49c02869de242a6282f7"
+  },
+  "Application/Incidents/GetById/GetIncidentByIdQuery.cs": {
+    "mtime": 1794372066.7321079,
+    "seen": 1794460416.3061333,
+    "ast_hash": "aeeb671764a08b01c57eb70b33336383",
+    "semantic_hash": "aeeb671764a08b01c57eb70b33336383"
+  },
+  "Application/Incidents/GetById/GetIncidentByIdValidator.cs": {
+    "mtime": 1794372066.7321079,
+    "seen": 1794460416.306134,
+    "ast_hash": "38200e09acc35e9a15115734b8ae7ee1",
+    "semantic_hash": "38200e09acc35e9a15115734b8ae7ee1"
+  },
+  "Application/Incidents/Update/UpdateIncidentCommand.cs": {
+    "mtime": 1794372066.7280788,
+    "seen": 1794460416.3061347,
+    "ast_hash": "0fc148c35a959973424eaa451dcfa598",
+    "semantic_hash": "0fc148c35a959973424eaa451dcfa598"
+  },
+  "Application/Incidents/Update/UpdateIncidentHandler.cs": {
+    "mtime": 1794372066.7300885,
+    "seen": 1794460416.3061357,
+    "ast_hash": "94eb3ba938641df1ed558d9cc1ba4511",
+    "semantic_hash": "94eb3ba938641df1ed558d9cc1ba4511"
+  },
+  "Application/Incidents/Update/UpdateIncidentValidator.cs": {
+    "mtime": 1794372066.7290857,
+    "seen": 1794460416.3061364,
+    "ast_hash": "c37a6e873effebb658302bc886b1e00e",
+    "semantic_hash": "c37a6e873effebb658302bc886b1e00e"
+  },
+  "Application/Invoices/Create/CreateInvoiceCommand.cs": {
+    "mtime": 1794372066.7723565,
+    "seen": 1794460416.306137,
+    "ast_hash": "857c44f23313d12816b619eff1b732d5",
+    "semantic_hash": "857c44f23313d12816b619eff1b732d5"
+  },
+  "Application/Invoices/Create/CreateInvoiceHandler.cs": {
+    "mtime": 1794547360.4960191,
+    "seen": 1794548129.6562228,
+    "ast_hash": "a6d15abad7eefe61a4ba1848bf18b130",
+    "semantic_hash": ""
+  },
+  "Application/Invoices/Create/CreateInvoiceValidator.cs": {
+    "mtime": 1794372066.7733595,
+    "seen": 1794460416.3061414,
+    "ast_hash": "48ca830f0cae3ff41d95cb1c6a5a173e",
+    "semantic_hash": "48ca830f0cae3ff41d95cb1c6a5a173e"
+  },
+  "Application/Invoices/Delete/DeleteInvoiceCommand.cs": {
+    "mtime": 1794372066.7743618,
+    "seen": 1794460416.306142,
+    "ast_hash": "adc9e1ee564a24656a0ab28215e43865",
+    "semantic_hash": "adc9e1ee564a24656a0ab28215e43865"
+  },
+  "Application/Invoices/Delete/DeleteInvoiceHandler.cs": {
+    "mtime": 1794547612.091239,
+    "seen": 1794548129.6562269,
+    "ast_hash": "ea10df86ac84f15477b6f1634bc1b342",
+    "semantic_hash": ""
+  },
+  "Application/Invoices/Delete/DeleteInvoiceValidator.cs": {
+    "mtime": 1794503240.7963254,
+    "seen": 1794503734.778357,
+    "ast_hash": "51fb93a79fb4f8f733c6f7f68a2706d9",
+    "semantic_hash": ""
+  },
+  "Application/Invoices/GetAll/GetAllInvoiceHandler.cs": {
+    "mtime": 1794547360.4980187,
+    "seen": 1794548129.6562293,
+    "ast_hash": "6dc99a0e43f05693d8e9efc6b7575e66",
+    "semantic_hash": ""
+  },
+  "Application/Invoices/GetAll/GetAllInvoiceQuery.cs": {
+    "mtime": 1794372066.7768798,
+    "seen": 1794460416.3061514,
+    "ast_hash": "92f949087225d6b08023956c20884a99",
+    "semantic_hash": "92f949087225d6b08023956c20884a99"
+  },
+  "Application/Invoices/GetById/GetInvoiceByIdHandler.cs": {
+    "mtime": 1794547360.5010438,
+    "seen": 1794548129.6562319,
+    "ast_hash": "852962e53770833ed8ff95b2b0d60eb2",
+    "semantic_hash": ""
+  },
+  "Application/Invoices/GetById/GetInvoiceByIdQuery.cs": {
+    "mtime": 1794372066.7778797,
+    "seen": 1794460416.306153,
+    "ast_hash": "051c1779f1babff8441d4227b8d3f8fc",
+    "semantic_hash": "051c1779f1babff8441d4227b8d3f8fc"
+  },
+  "Application/Invoices/GetById/GetInvoiceByIdValidator.cs": {
+    "mtime": 1794503240.7963254,
+    "seen": 1794503734.7783659,
+    "ast_hash": "669821f4a7e043e5873746862c506542",
+    "semantic_hash": ""
+  },
+  "Application/Invoices/Update/UpdateInvoiceCommand.cs": {
+    "mtime": 1794372066.7733595,
+    "seen": 1794460416.306157,
+    "ast_hash": "b7120d68db10cfe6c40729a18da47ccb",
+    "semantic_hash": "b7120d68db10cfe6c40729a18da47ccb"
+  },
+  "Application/Invoices/Update/UpdateInvoiceHandler.cs": {
+    "mtime": 1794547360.5096052,
+    "seen": 1794548129.6562543,
+    "ast_hash": "c3b79ddeb74c37a86031e21bdc6aa550",
+    "semantic_hash": ""
+  },
+  "Application/Invoices/Update/UpdateInvoiceValidator.cs": {
+    "mtime": 1794372066.7733595,
+    "seen": 1794460416.3061614,
+    "ast_hash": "5766ebb069fe29af131b1d6c020424b9",
+    "semantic_hash": "5766ebb069fe29af131b1d6c020424b9"
+  },
+  "Application/Maintenances/Create/CreateMaintenanceCommand.cs": {
+    "mtime": 1794462876.1642716,
+    "seen": 1794463153.04836,
+    "ast_hash": "41bbb047ffd77d2106bfe91203b55f12",
+    "semantic_hash": ""
+  },
+  "Application/Maintenances/Create/CreateMaintenanceHandler.cs": {
+    "mtime": 1794503240.7973337,
+    "seen": 1794503734.778386,
+    "ast_hash": "d5c2aa84ad07cdebff807cdb05060165",
+    "semantic_hash": ""
+  },
+  "Application/Maintenances/Create/CreateMaintenanceValidator.cs": {
+    "mtime": 1794462876.1642716,
+    "seen": 1794463153.0483634,
+    "ast_hash": "e898a6b879fbc4ffc5198e8ef7363a10",
+    "semantic_hash": ""
+  },
+  "Application/Maintenances/Delete/DeleteMaintenanceCommand.cs": {
+    "mtime": 1794372066.7218392,
+    "seen": 1794460416.3061647,
+    "ast_hash": "ca2fd628bf3f0204176cc48599367ade",
+    "semantic_hash": "ca2fd628bf3f0204176cc48599367ade"
+  },
+  "Application/Maintenances/Delete/DeleteMaintenanceHandler.cs": {
+    "mtime": 1794462876.1663444,
+    "seen": 1794463153.048366,
+    "ast_hash": "b7b846c16ae4aa3bbc6fdcb3453cf35f",
+    "semantic_hash": ""
+  },
+  "Application/Maintenances/Delete/DeleteMaintenanceValidator.cs": {
+    "mtime": 1794372066.7218392,
+    "seen": 1794460416.3061662,
+    "ast_hash": "e683c12054c86d8557f9a3dc6c3bfe9f",
+    "semantic_hash": "e683c12054c86d8557f9a3dc6c3bfe9f"
+  },
+  "Application/Maintenances/GetAll/GetAllMaintenanceHandler.cs": {
+    "mtime": 1794372066.7228394,
+    "seen": 1794460416.3061674,
+    "ast_hash": "a154eab9ee819c74b02fcfd892c5535c",
+    "semantic_hash": "a154eab9ee819c74b02fcfd892c5535c"
+  },
+  "Application/Maintenances/GetAll/GetAllMaintenanceQuery.cs": {
+    "mtime": 1794372066.7228394,
+    "seen": 1794460416.3061678,
+    "ast_hash": "6799b7db886004bdf60ecffca7283c5b",
+    "semantic_hash": "6799b7db886004bdf60ecffca7283c5b"
+  },
+  "Application/Maintenances/GetById/GetMaintenanceByIdHandler.cs": {
+    "mtime": 1794372066.72384,
+    "seen": 1794460416.3061686,
+    "ast_hash": "c982bc674a4ba9cc67cc3ace10c33be4",
+    "semantic_hash": "c982bc674a4ba9cc67cc3ace10c33be4"
+  },
+  "Application/Maintenances/GetById/GetMaintenanceByIdQuery.cs": {
+    "mtime": 1794372066.72384,
+    "seen": 1794460416.3061695,
+    "ast_hash": "df984a8300cb431a5fd7e7764795f35a",
+    "semantic_hash": "df984a8300cb431a5fd7e7764795f35a"
+  },
+  "Application/Maintenances/GetById/GetMaintenanceByIdValidator.cs": {
+    "mtime": 1794372066.72384,
+    "seen": 1794460416.3061705,
+    "ast_hash": "de3e927903241286a4c36080c16ec5aa",
+    "semantic_hash": "de3e927903241286a4c36080c16ec5aa"
+  },
+  "Application/Maintenances/Update/UpdateMaintenanceCommand.cs": {
+    "mtime": 1794372066.7188032,
+    "seen": 1794460416.3061712,
+    "ast_hash": "7c16f3964eeb651a935a86efe6b8d54e",
+    "semantic_hash": "7c16f3964eeb651a935a86efe6b8d54e"
+  },
+  "Application/Maintenances/Update/UpdateMaintenanceHandler.cs": {
+    "mtime": 1794503240.798358,
+    "seen": 1794503734.7784057,
+    "ast_hash": "f1859668641b6330f24260b82bf0b08a",
+    "semantic_hash": ""
+  },
+  "Application/Maintenances/Update/UpdateMaintenanceValidator.cs": {
+    "mtime": 1794372066.7198086,
+    "seen": 1794460416.3061728,
+    "ast_hash": "1318089492bb3757393b813ff0c17e2d",
+    "semantic_hash": "1318089492bb3757393b813ff0c17e2d"
+  },
+  "Application/MonthlyOperations/Create/CreateMonthlyOperationCommand.cs": {
+    "mtime": 1794372066.7109413,
+    "seen": 1794460416.3061738,
+    "ast_hash": "be2975d558aea51fe300c0ddafc478a3",
+    "semantic_hash": "be2975d558aea51fe300c0ddafc478a3"
+  },
+  "Application/MonthlyOperations/Create/CreateMonthlyOperationHandler.cs": {
+    "mtime": 1794372066.7130005,
+    "seen": 1794460416.3061743,
+    "ast_hash": "378b4d294a4448af3afb5695fffc3127",
+    "semantic_hash": "378b4d294a4448af3afb5695fffc3127"
+  },
+  "Application/MonthlyOperations/Create/CreateMonthlyOperationValidator.cs": {
+    "mtime": 1794372066.7119808,
+    "seen": 1794460416.306175,
+    "ast_hash": "db64ac00d1909d437fab2d3abe8a2297",
+    "semantic_hash": "db64ac00d1909d437fab2d3abe8a2297"
+  },
+  "Application/MonthlyOperations/Delete/DeleteMonthlyOperationCommand.cs": {
+    "mtime": 1794372066.7130005,
+    "seen": 1794460416.306176,
+    "ast_hash": "bdb81eca7d944e2b2764ac3553d30155",
+    "semantic_hash": "bdb81eca7d944e2b2764ac3553d30155"
+  },
+  "Application/MonthlyOperations/Delete/DeleteMonthlyOperationHandler.cs": {
+    "mtime": 1794372066.7145095,
+    "seen": 1794460416.3061767,
+    "ast_hash": "2b6479c5e87b034e3e88d7759ff328ba",
+    "semantic_hash": "2b6479c5e87b034e3e88d7759ff328ba"
+  },
+  "Application/MonthlyOperations/Delete/DeleteMonthlyOperationValidator.cs": {
+    "mtime": 1794372066.7130005,
+    "seen": 1794460416.3061776,
+    "ast_hash": "499198e4b3e617fd1c43a93eae56fd7d",
+    "semantic_hash": "499198e4b3e617fd1c43a93eae56fd7d"
+  },
+  "Application/MonthlyOperations/GetAll/GetAllMonthlyOperationHandler.cs": {
+    "mtime": 1794372066.7145095,
+    "seen": 1794460416.3061783,
+    "ast_hash": "edd2c5f6c138554d11b33b28b4749a21",
+    "semantic_hash": "edd2c5f6c138554d11b33b28b4749a21"
+  },
+  "Application/MonthlyOperations/GetAll/GetAllMonthlyOperationQuery.cs": {
+    "mtime": 1794372066.7145095,
+    "seen": 1794460416.306179,
+    "ast_hash": "adc00f431852b6fea6873f17bd5dde80",
+    "semantic_hash": "adc00f431852b6fea6873f17bd5dde80"
+  },
+  "Application/MonthlyOperations/GetById/GetMonthlyOperationByIdHandler.cs": {
+    "mtime": 1794372066.7157772,
+    "seen": 1794460416.30618,
+    "ast_hash": "5e53a29c468fc210045ab04d2dfbe59f",
+    "semantic_hash": "5e53a29c468fc210045ab04d2dfbe59f"
+  },
+  "Application/MonthlyOperations/GetById/GetMonthlyOperationByIdQuery.cs": {
+    "mtime": 1794372066.7157772,
+    "seen": 1794460416.306181,
+    "ast_hash": "1515d8b51524e903c58fbe742e16e0d7",
+    "semantic_hash": "1515d8b51524e903c58fbe742e16e0d7"
+  },
+  "Application/MonthlyOperations/GetById/GetMonthlyOperationByIdValidator.cs": {
+    "mtime": 1794372066.7157772,
+    "seen": 1794460416.3061817,
+    "ast_hash": "bdfbade5d69ce9f1e78c59325acf7baf",
+    "semantic_hash": "bdfbade5d69ce9f1e78c59325acf7baf"
+  },
+  "Application/MonthlyOperations/Update/UpdateMonthlyOperationCommand.cs": {
+    "mtime": 1794372066.7119808,
+    "seen": 1794460416.3061824,
+    "ast_hash": "cc82a406bbcabba9e9e223d7f938a0a0",
+    "semantic_hash": "cc82a406bbcabba9e9e223d7f938a0a0"
+  },
+  "Application/MonthlyOperations/Update/UpdateMonthlyOperationHandler.cs": {
+    "mtime": 1794372066.7130005,
+    "seen": 1794460416.3061833,
+    "ast_hash": "1c82676f630d452dc2327c10412dee4e",
+    "semantic_hash": "1c82676f630d452dc2327c10412dee4e"
+  },
+  "Application/MonthlyOperations/Update/UpdateMonthlyOperationValidator.cs": {
+    "mtime": 1794372066.7119808,
+    "seen": 1794460416.306184,
+    "ast_hash": "700326e98259b6b1f7a05efd3b1af697",
+    "semantic_hash": "700326e98259b6b1f7a05efd3b1af697"
+  },
+  "Application/Portfolio/Get/GetPortfolioHandler.cs": {
+    "mtime": 1794547371.761528,
+    "seen": 1794548129.6563153,
+    "ast_hash": "54dd0206fa841f0074aa9466ecfb0f7e",
+    "semantic_hash": ""
+  },
+  "Application/Portfolio/Get/GetPortfolioQuery.cs": {
+    "mtime": 1794413335.8862457,
+    "seen": 1794460416.3061857,
+    "ast_hash": "5e22d45adb97cef43bf24e4aa3960b49",
+    "semantic_hash": "5e22d45adb97cef43bf24e4aa3960b49"
+  },
+  "Application/Results/Get/GetResultsHandler.cs": {
+    "mtime": 1794413335.8842432,
+    "seen": 1794460416.3061864,
+    "ast_hash": "ae1d4d3c63ac4eaf67540892612553fe",
+    "semantic_hash": "ae1d4d3c63ac4eaf67540892612553fe"
+  },
+  "Application/Results/Get/GetResultsQuery.cs": {
+    "mtime": 1794413335.8832428,
+    "seen": 1794460416.3061872,
+    "ast_hash": "e407f8a4dae0a5b6837715a85b3e7bff",
+    "semantic_hash": "e407f8a4dae0a5b6837715a85b3e7bff"
+  },
+  "Application/Results/Get/GetResultsValidator.cs": {
+    "mtime": 1794413335.8842432,
+    "seen": 1794460416.306188,
+    "ast_hash": "7ff7a19029303eb1423f88c2a20a6bcd",
+    "semantic_hash": "7ff7a19029303eb1423f88c2a20a6bcd"
+  },
+  "Application/Search/Get/SearchHandler.cs": {
+    "mtime": 1794548306.7263892,
+    "seen": 1794548839.2033308,
+    "ast_hash": "6ae67816d3129f26653e000b76b92813",
+    "semantic_hash": ""
+  },
+  "Application/Search/Get/SearchQuery.cs": {
+    "mtime": 1794548304.7931783,
+    "seen": 1794548839.2033336,
+    "ast_hash": "98ff1fd323609d939a06f8211a699d94",
+    "semantic_hash": ""
+  },
+  "Application/Search/Get/SearchValidator.cs": {
+    "mtime": 1794413335.8930452,
+    "seen": 1794460416.3061905,
+    "ast_hash": "ab2e2afec3018a56ac30ee698a8c05a5",
+    "semantic_hash": "ab2e2afec3018a56ac30ee698a8c05a5"
+  },
+  "Application/Trips/Create/CreateTripCommand.cs": {
+    "mtime": 1794372066.7450936,
+    "seen": 1794460416.3061914,
+    "ast_hash": "b9a3cb8cead61d7dabdb4a226cf890fb",
+    "semantic_hash": "b9a3cb8cead61d7dabdb4a226cf890fb"
+  },
+  "Application/Trips/Create/CreateTripHandler.cs": {
+    "mtime": 1794372066.7471545,
+    "seen": 1794460416.3061922,
+    "ast_hash": "40de979661d6548c1c5eb9317d9ff585",
+    "semantic_hash": "40de979661d6548c1c5eb9317d9ff585"
+  },
+  "Application/Trips/Create/CreateTripValidator.cs": {
+    "mtime": 1794372066.7461174,
+    "seen": 1794460416.3061929,
+    "ast_hash": "cb69990e6530baa0394f434b37b011c1",
+    "semantic_hash": "cb69990e6530baa0394f434b37b011c1"
+  },
+  "Application/Trips/Delete/DeleteTripCommand.cs": {
+    "mtime": 1794372066.7471545,
+    "seen": 1794460416.3061936,
+    "ast_hash": "1c81b9a19f6ab66790e1290c4ba2786e",
+    "semantic_hash": "1c81b9a19f6ab66790e1290c4ba2786e"
+  },
+  "Application/Trips/Delete/DeleteTripHandler.cs": {
+    "mtime": 1794372066.7481627,
+    "seen": 1794460416.3061945,
+    "ast_hash": "21033fc093d4957995dbbbfe305af60e",
+    "semantic_hash": "21033fc093d4957995dbbbfe305af60e"
+  },
+  "Application/Trips/Delete/DeleteTripValidator.cs": {
+    "mtime": 1794503405.4607673,
+    "seen": 1794503734.778457,
+    "ast_hash": "f8e5d001f224aedeb7277c6f3a3c441a",
+    "semantic_hash": ""
+  },
+  "Application/Trips/GetAll/GetAllTripHandler.cs": {
+    "mtime": 1794372066.7491739,
+    "seen": 1794460416.306196,
+    "ast_hash": "29e3c8c89d9c9c8c033017c9feea8e4d",
+    "semantic_hash": "29e3c8c89d9c9c8c033017c9feea8e4d"
+  },
+  "Application/Trips/GetAll/GetAllTripQuery.cs": {
+    "mtime": 1794372066.7491739,
+    "seen": 1794460416.3061967,
+    "ast_hash": "9393f8a19fedd934bce52de94b5790e6",
+    "semantic_hash": "9393f8a19fedd934bce52de94b5790e6"
+  },
+  "Application/Trips/GetById/GetTripByIdHandler.cs": {
+    "mtime": 1794372066.7503152,
+    "seen": 1794460416.3061974,
+    "ast_hash": "d333e7f3dba523c8becef4b61e3c7e30",
+    "semantic_hash": "d333e7f3dba523c8becef4b61e3c7e30"
+  },
+  "Application/Trips/GetById/GetTripByIdQuery.cs": {
+    "mtime": 1794372066.7503152,
+    "seen": 1794460416.3061986,
+    "ast_hash": "2d2ddb719185900c1d35a61cf74d700e",
+    "semantic_hash": "2d2ddb719185900c1d35a61cf74d700e"
+  },
+  "Application/Trips/GetById/GetTripByIdValidator.cs": {
+    "mtime": 1794372066.7503152,
+    "seen": 1794460416.3061993,
+    "ast_hash": "324afc816a66d412e7bb37d8ed20e8d3",
+    "semantic_hash": "324afc816a66d412e7bb37d8ed20e8d3"
+  },
+  "Application/Trips/Update/UpdateTripCommand.cs": {
+    "mtime": 1794372066.7450936,
+    "seen": 1794460416.3062003,
+    "ast_hash": "10f42f2fe74444e8ea803799390c75e2",
+    "semantic_hash": "10f42f2fe74444e8ea803799390c75e2"
+  },
+  "Application/Trips/Update/UpdateTripHandler.cs": {
+    "mtime": 1794372066.7471545,
+    "seen": 1794460416.306201,
+    "ast_hash": "d49e73db52c6863f8df655907feadfb0",
+    "semantic_hash": "d49e73db52c6863f8df655907feadfb0"
+  },
+  "Application/Trips/Update/UpdateTripValidator.cs": {
+    "mtime": 1794372066.7461174,
+    "seen": 1794460416.306202,
+    "ast_hash": "75dc790774605342a11ff06c3d8bb459",
+    "semantic_hash": "75dc790774605342a11ff06c3d8bb459"
+  },
+  "Application/Trucks/Create/CreateTruckCommand.cs": {
+    "mtime": 1794372066.683608,
+    "seen": 1794460416.3062027,
+    "ast_hash": "3b307c714d688ed44cb76f77490a754e",
+    "semantic_hash": "3b307c714d688ed44cb76f77490a754e"
+  },
+  "Application/Trucks/Create/CreateTruckHandler.cs": {
+    "mtime": 1794503240.798358,
+    "seen": 1794503734.7785134,
+    "ast_hash": "2f2df8d671f28db0f39572bcaf18fe6c",
+    "semantic_hash": ""
+  },
+  "Application/Trucks/Create/CreateTruckValidator.cs": {
+    "mtime": 1794372066.68461,
+    "seen": 1794460416.3062093,
+    "ast_hash": "740f5b97f4a3a41c4046fdcbcf49c2cb",
+    "semantic_hash": "740f5b97f4a3a41c4046fdcbcf49c2cb"
+  },
+  "Application/Trucks/Delete/DeleteTruckCommand.cs": {
+    "mtime": 1794372066.6876323,
+    "seen": 1794460416.3062103,
+    "ast_hash": "a8fd47887873d5b7e806cbc1b55fb803",
+    "semantic_hash": "a8fd47887873d5b7e806cbc1b55fb803"
+  },
+  "Application/Trucks/Delete/DeleteTruckHandler.cs": {
+    "mtime": 1794503240.7993777,
+    "seen": 1794503734.7785192,
+    "ast_hash": "69f6e50058417d736ca1f5aa6fdf0c0e",
+    "semantic_hash": ""
+  },
+  "Application/Trucks/Delete/DeleteTruckValidator.cs": {
+    "mtime": 1794503405.4617732,
+    "seen": 1794503734.7785206,
+    "ast_hash": "5538fe8db973c72266053ca8dda21894",
+    "semantic_hash": ""
+  },
+  "Application/Trucks/GetAll/GetAllTruckHandler.cs": {
+    "mtime": 1794372066.6890187,
+    "seen": 1794460416.306219,
+    "ast_hash": "0de60e9315700a4f218097dfd021efa9",
+    "semantic_hash": "0de60e9315700a4f218097dfd021efa9"
+  },
+  "Application/Trucks/GetAll/GetAllTruckQuery.cs": {
+    "mtime": 1794372066.6890187,
+    "seen": 1794460416.3062198,
+    "ast_hash": "15ee2427831a78c8f045b79a71a510bf",
+    "semantic_hash": "15ee2427831a78c8f045b79a71a510bf"
+  },
+  "Application/Trucks/GetById/GetTruckByIdHandler.cs": {
+    "mtime": 1794372066.6900218,
+    "seen": 1794460416.306224,
+    "ast_hash": "a9cee5add613b0879da3fa5ebdd7923d",
+    "semantic_hash": "a9cee5add613b0879da3fa5ebdd7923d"
+  },
+  "Application/Trucks/GetById/GetTruckByIdQuery.cs": {
+    "mtime": 1794372066.6900218,
+    "seen": 1794460416.3062248,
+    "ast_hash": "fa18daebe4e2f21b9ccdc4f6519fdf88",
+    "semantic_hash": "fa18daebe4e2f21b9ccdc4f6519fdf88"
+  },
+  "Application/Trucks/GetById/GetTruckByIdValidator.cs": {
+    "mtime": 1794503240.7993777,
+    "seen": 1794503734.77853,
+    "ast_hash": "838f135a2ee6b2c171da5081258505a3",
+    "semantic_hash": ""
+  },
+  "Application/Trucks/Update/UpdateTruckCommand.cs": {
+    "mtime": 1794372066.68461,
+    "seen": 1794460416.3062322,
+    "ast_hash": "78607b082069d3d5710771d20fb02d59",
+    "semantic_hash": "78607b082069d3d5710771d20fb02d59"
+  },
+  "Application/Trucks/Update/UpdateTruckHandler.cs": {
+    "mtime": 1794372066.6866333,
+    "seen": 1794460416.3062332,
+    "ast_hash": "696cac1c06519ca41830eb885c9ac75c",
+    "semantic_hash": "696cac1c06519ca41830eb885c9ac75c"
+  },
+  "Application/Trucks/Update/UpdateTruckValidator.cs": {
+    "mtime": 1794372066.6856294,
+    "seen": 1794460416.306239,
+    "ast_hash": "58f326cb73474a1deb399577d74d9d29",
+    "semantic_hash": "58f326cb73474a1deb399577d74d9d29"
+  },
+  "Application/Users/AccountLock.cs": {
+    "mtime": 1794024411.965216,
+    "seen": 1794460416.3062398,
+    "ast_hash": "1db4da7b7e1ecc04aa3fc168e231d477",
+    "semantic_hash": "1db4da7b7e1ecc04aa3fc168e231d477"
+  },
+  "Application/Users/ChangePassword/ChangePasswordCommand.cs": {
+    "mtime": 1794024411.9736142,
+    "seen": 1794460416.3062406,
+    "ast_hash": "56c099671e2b64b6b06bce381e9e5b3c",
+    "semantic_hash": "56c099671e2b64b6b06bce381e9e5b3c"
+  },
+  "Application/Users/ChangePassword/ChangePasswordHandler.cs": {
+    "mtime": 1794534792.5730863,
+    "seen": 1794535885.758333,
+    "ast_hash": "f0672421f40163b46efdba887209e034",
+    "semantic_hash": ""
+  },
+  "Application/Users/ChangePassword/ChangePasswordValidator.cs": {
+    "mtime": 1794028227.024586,
+    "seen": 1794460416.3062422,
+    "ast_hash": "61d2991f7fce483f0eb095efa901ed11",
+    "semantic_hash": "61d2991f7fce483f0eb095efa901ed11"
+  },
+  "Application/Users/Create/CreateUserCommand.cs": {
+    "mtime": 1794507747.50921,
+    "seen": 1794508142.4502707,
+    "ast_hash": "f1c508dd9dccb468d0d7ca54c36d14be",
+    "semantic_hash": ""
+  },
+  "Application/Users/Create/CreateUserHandler.cs": {
+    "mtime": 1794530818.5540516,
+    "seen": 1794531260.6083179,
+    "ast_hash": "fb9d4565e81e0cebd440317a7a4fb800",
+    "semantic_hash": ""
+  },
+  "Application/Users/Create/CreateUserValidator.cs": {
+    "mtime": 1794507747.50921,
+    "seen": 1794508142.4502728,
+    "ast_hash": "3462d12d640db8b235019a84c021b08a",
+    "semantic_hash": ""
+  },
+  "Application/Users/GetAll/GetAllUserHandler.cs": {
+    "mtime": 1794530818.5550516,
+    "seen": 1794531260.6083243,
+    "ast_hash": "56c3a6ffde52716a84eb172dd5cab976",
+    "semantic_hash": ""
+  },
+  "Application/Users/GetAll/GetAllUserQuery.cs": {
+    "mtime": 1794024411.9703035,
+    "seen": 1794460416.3062465,
+    "ast_hash": "2c74f8320f90566b885d6db4a0ec0055",
+    "semantic_hash": "2c74f8320f90566b885d6db4a0ec0055"
+  },
+  "Application/Users/GetById/GetUserByIdHandler.cs": {
+    "mtime": 1794530818.5560553,
+    "seen": 1794531260.608331,
+    "ast_hash": "328d3e3186f1546a2142d592a1e02aa1",
+    "semantic_hash": ""
+  },
+  "Application/Users/GetById/GetUserByIdQuery.cs": {
+    "mtime": 1794024411.9703035,
+    "seen": 1794460416.3062482,
+    "ast_hash": "71d6f30292ce4dff2479616a82a0f830",
+    "semantic_hash": "71d6f30292ce4dff2479616a82a0f830"
+  },
+  "Application/Users/GetById/GetUserByIdValidator.cs": {
+    "mtime": 1794024411.971573,
+    "seen": 1794460416.306249,
+    "ast_hash": "33f042da66a6efee2f26933752a38ad6",
+    "semantic_hash": "33f042da66a6efee2f26933752a38ad6"
+  },
+  "Application/Users/Login/LoginCommand.cs": {
+    "mtime": 1794026150.2373905,
+    "seen": 1794460416.3062496,
+    "ast_hash": "45bfdc00231fee861c95587c12d6e867",
+    "semantic_hash": "45bfdc00231fee861c95587c12d6e867"
+  },
+  "Application/Users/Login/LoginHandler.cs": {
+    "mtime": 1794534792.5725791,
+    "seen": 1794535885.7583718,
+    "ast_hash": "fe7547cd6f9524093a1742a8704e3339",
+    "semantic_hash": ""
+  },
+  "Application/Users/Login/LoginResultDTO.cs": {
+    "mtime": 1794534792.5715756,
+    "seen": 1794535885.7583747,
+    "ast_hash": "aaf0b4b5790256544567bb9d05a575f5",
+    "semantic_hash": ""
+  },
+  "Application/Users/Login/LoginValidator.cs": {
+    "mtime": 1794026150.2384732,
+    "seen": 1794460416.3062518,
+    "ast_hash": "7aac68e97299d0d440490c9b79a24625",
+    "semantic_hash": "7aac68e97299d0d440490c9b79a24625"
+  },
+  "Application/Users/LogoutAll/LogoutAllCommand.cs": {
+    "mtime": 1794024411.9751155,
+    "seen": 1794460416.3062527,
+    "ast_hash": "d7725aeb2fd87fbfe7779340e44cd707",
+    "semantic_hash": "d7725aeb2fd87fbfe7779340e44cd707"
+  },
+  "Application/Users/LogoutAll/LogoutAllHandler.cs": {
+    "mtime": 1794024411.9756215,
+    "seen": 1794460416.3062537,
+    "ast_hash": "a28f7badf2dfa00b8bd211e59ec54cc0",
+    "semantic_hash": "a28f7badf2dfa00b8bd211e59ec54cc0"
+  },
+  "Application/Users/ResetPassword/ResetPasswordCommand.cs": {
+    "mtime": 1794024411.971573,
+    "seen": 1794460416.306257,
+    "ast_hash": "58bc4c4595b7cc079f5ae9a4d6403119",
+    "semantic_hash": "58bc4c4595b7cc079f5ae9a4d6403119"
+  },
+  "Application/Users/ResetPassword/ResetPasswordHandler.cs": {
+    "mtime": 1794029664.5535498,
+    "seen": 1794460416.3062577,
+    "ast_hash": "f3e00f5f778b129f8d45fc935178fc42",
+    "semantic_hash": "f3e00f5f778b129f8d45fc935178fc42"
+  },
+  "Application/Users/ResetPassword/ResetPasswordValidator.cs": {
+    "mtime": 1794028227.025773,
+    "seen": 1794460416.3062584,
+    "ast_hash": "e77423627eead0931882681d1ac0bbcf",
+    "semantic_hash": "e77423627eead0931882681d1ac0bbcf"
+  },
+  "Application/Users/Update/UpdateUserCommand.cs": {
+    "mtime": 1794507747.5107164,
+    "seen": 1794508142.4502883,
+    "ast_hash": "94a3461e02679a817063ffa1e028eee4",
+    "semantic_hash": ""
+  },
+  "Application/Users/Update/UpdateUserHandler.cs": {
+    "mtime": 1794530818.5550516,
+    "seen": 1794531260.6083913,
+    "ast_hash": "09456309cf4d6c9187c964d30089cfa1",
+    "semantic_hash": ""
+  },
+  "Application/Users/Update/UpdateUserValidator.cs": {
+    "mtime": 1794507747.5107164,
+    "seen": 1794508142.4502904,
+    "ast_hash": "4bc6380309f7ee21c6c5749f369cfd87",
+    "semantic_hash": ""
+  },
+  "Application/Worksites/Create/CreateWorksiteCommand.cs": {
+    "mtime": 1794372066.6659174,
+    "seen": 1794460416.3062618,
+    "ast_hash": "50412cca4afc91d61adab87bb1bd574d",
+    "semantic_hash": "50412cca4afc91d61adab87bb1bd574d"
+  },
+  "Application/Worksites/Create/CreateWorksiteHandler.cs": {
+    "mtime": 1794372066.6669178,
+    "seen": 1794460416.3062625,
+    "ast_hash": "824e30098a0a62a6c2f4d2d98b26c5af",
+    "semantic_hash": "824e30098a0a62a6c2f4d2d98b26c5af"
+  },
+  "Application/Worksites/Create/CreateWorksiteValidator.cs": {
+    "mtime": 1794372066.6669178,
+    "seen": 1794460416.3062658,
+    "ast_hash": "43c40d58d012a41296b36008fc5d1a3b",
+    "semantic_hash": "43c40d58d012a41296b36008fc5d1a3b"
+  },
+  "Application/Worksites/Delete/DeleteWorksiteCommand.cs": {
+    "mtime": 1794372066.6679177,
+    "seen": 1794460416.3062668,
+    "ast_hash": "2f852f3af979675a65116779566cd12e",
+    "semantic_hash": "2f852f3af979675a65116779566cd12e"
+  },
+  "Application/Worksites/Delete/DeleteWorksiteHandler.cs": {
+    "mtime": 1794503240.8146389,
+    "seen": 1794503734.7786067,
+    "ast_hash": "9f81eeff2e0c4f6ac3c1bbf8213d69d8",
+    "semantic_hash": ""
+  },
+  "Application/Worksites/Delete/DeleteWorksiteValidator.cs": {
+    "mtime": 1794503405.462773,
+    "seen": 1794503734.7786083,
+    "ast_hash": "21ed1835f400a7e0dd6bd670280fa593",
+    "semantic_hash": ""
+  },
+  "Application/Worksites/GetAll/GetAllWorksiteHandler.cs": {
+    "mtime": 1794372066.6693265,
+    "seen": 1794460416.3062718,
+    "ast_hash": "93913194805f585eabb78294974e9931",
+    "semantic_hash": "93913194805f585eabb78294974e9931"
+  },
+  "Application/Worksites/GetAll/GetAllWorksiteQuery.cs": {
+    "mtime": 1794372066.6693265,
+    "seen": 1794460416.3062744,
+    "ast_hash": "f0a81c05abfb40f70813ac081a69e841",
+    "semantic_hash": "f0a81c05abfb40f70813ac081a69e841"
+  },
+  "Application/Worksites/GetById/GetWorksiteByIdHandler.cs": {
+    "mtime": 1794372066.6706657,
+    "seen": 1794460416.3062754,
+    "ast_hash": "d540334d5e7ce5b5caf3e95565a5f9b1",
+    "semantic_hash": "d540334d5e7ce5b5caf3e95565a5f9b1"
+  },
+  "Application/Worksites/GetById/GetWorksiteByIdQuery.cs": {
+    "mtime": 1794372066.6693265,
+    "seen": 1794460416.306276,
+    "ast_hash": "ccf6c6e8ed941c1fcecbe5f5ccbf17b4",
+    "semantic_hash": "ccf6c6e8ed941c1fcecbe5f5ccbf17b4"
+  },
+  "Application/Worksites/GetById/GetWorksiteByIdValidator.cs": {
+    "mtime": 1794503240.8146389,
+    "seen": 1794503734.778617,
+    "ast_hash": "53ce9120a9a4fc4fa5a14fb1c3645c77",
+    "semantic_hash": ""
+  },
+  "Application/Worksites/Update/UpdateWorksiteCommand.cs": {
+    "mtime": 1794372066.6659174,
+    "seen": 1794460416.3062801,
+    "ast_hash": "70406072c627df9a72ba11f01e042404",
+    "semantic_hash": "70406072c627df9a72ba11f01e042404"
+  },
+  "Application/Worksites/Update/UpdateWorksiteHandler.cs": {
+    "mtime": 1794372066.6679177,
+    "seen": 1794460416.3062813,
+    "ast_hash": "db785254440c06b5002b2551ebf7df9f",
+    "semantic_hash": "db785254440c06b5002b2551ebf7df9f"
+  },
+  "Application/Worksites/Update/UpdateWorksiteValidator.cs": {
+    "mtime": 1794372066.6669178,
+    "seen": 1794460416.3062844,
+    "ast_hash": "007fb15c7a14180c743c39592c5fcbfb",
+    "semantic_hash": "007fb15c7a14180c743c39592c5fcbfb"
+  },
+  "DAL/ApplicationDbContext.cs": {
+    "mtime": 1794507747.5060434,
+    "seen": 1794508142.4503238,
+    "ast_hash": "23cab5c8109e174ed8fd61a0f8a863a8",
+    "semantic_hash": ""
+  },
+  "DAL/Configuration/AccountPayableConfiguration.cs": {
+    "mtime": 1794372066.8003898,
+    "seen": 1794460416.306286,
+    "ast_hash": "221e4f8466938790dd71f8b03445130e",
+    "semantic_hash": "221e4f8466938790dd71f8b03445130e"
+  },
+  "DAL/Configuration/BillingStatementConfiguration.cs": {
+    "mtime": 1794547360.5286918,
+    "seen": 1794548129.656515,
+    "ast_hash": "4fc76b870aec97eff9bc345c8cae361a",
+    "semantic_hash": ""
+  },
+  "DAL/Configuration/BillingStatementWorksiteConfiguration.cs": {
+    "mtime": 1794503240.8156383,
+    "seen": 1794503734.778629,
+    "ast_hash": "2e9289738a2d2cb24721113608f188b3",
+    "semantic_hash": ""
+  },
+  "DAL/Configuration/ClientConfiguration.cs": {
+    "mtime": 1794372066.6543114,
+    "seen": 1794460416.306289,
+    "ast_hash": "75b53f8d51e1cefc91879b05fe5cb60b",
+    "semantic_hash": "75b53f8d51e1cefc91879b05fe5cb60b"
+  },
+  "DAL/Configuration/CompanyConfiguration.cs": {
+    "mtime": 1794372066.6437416,
+    "seen": 1794460416.3062925,
+    "ast_hash": "5161ff5ac20a82af8e49145b87d4760e",
+    "semantic_hash": "5161ff5ac20a82af8e49145b87d4760e"
+  },
+  "DAL/Configuration/DocumentExpirationConfiguration.cs": {
+    "mtime": 1794372066.735646,
+    "seen": 1794460416.3062942,
+    "ast_hash": "4fe38606727d2b87b48098eb9210fc71",
+    "semantic_hash": "4fe38606727d2b87b48098eb9210fc71"
+  },
+  "DAL/Configuration/ExpenseConfiguration.cs": {
+    "mtime": 1794372066.7903607,
+    "seen": 1794460416.3062954,
+    "ast_hash": "cb8cd540755a5db5eb2455e6f4e226ed",
+    "semantic_hash": "cb8cd540755a5db5eb2455e6f4e226ed"
+  },
+  "DAL/Configuration/IncidentConfiguration.cs": {
+    "mtime": 1794372066.7258408,
+    "seen": 1794460416.3062963,
+    "ast_hash": "ce8fe7a96c4c5e8b2a6a09787b14a0c9",
+    "semantic_hash": "ce8fe7a96c4c5e8b2a6a09787b14a0c9"
+  },
+  "DAL/Configuration/InvoiceConfiguration.cs": {
+    "mtime": 1794547360.5296922,
+    "seen": 1794548129.656525,
+    "ast_hash": "c0ffb8983b182e7848b14fa7c8135eb9",
+    "semantic_hash": ""
+  },
+  "DAL/Configuration/InvoicePaymentConfiguration.cs": {
+    "mtime": 1794503240.8156383,
+    "seen": 1794503734.778641,
+    "ast_hash": "c989bed114b5f02044f6cfec1941767f",
+    "semantic_hash": ""
+  },
+  "DAL/Configuration/MaintenanceConfiguration.cs": {
+    "mtime": 1794372066.7177925,
+    "seen": 1794460416.306299,
+    "ast_hash": "e9d8c1dcd7d050ac0de36270a859985f",
+    "semantic_hash": "e9d8c1dcd7d050ac0de36270a859985f"
+  },
+  "DAL/Configuration/MonthlyOperationConfiguration.cs": {
+    "mtime": 1794372066.7099383,
+    "seen": 1794460416.3062997,
+    "ast_hash": "eb97e59b8e304a210e68d494ac44dd9e",
+    "semantic_hash": "eb97e59b8e304a210e68d494ac44dd9e"
+  },
+  "DAL/Configuration/TripConfiguration.cs": {
+    "mtime": 1794372066.7440915,
+    "seen": 1794460416.3063004,
+    "ast_hash": "aacb8a3b3fde587b80eb7c4bd2131ebc",
+    "semantic_hash": "aacb8a3b3fde587b80eb7c4bd2131ebc"
+  },
+  "DAL/Configuration/TruckConfiguration.cs": {
+    "mtime": 1794372066.683608,
+    "seen": 1794460416.306301,
+    "ast_hash": "e0a69b4c2f61daf2c8421b9a11c23e69",
+    "semantic_hash": "e0a69b4c2f61daf2c8421b9a11c23e69"
+  },
+  "DAL/Configuration/TruckScheduledMaintenanceConfiguration.cs": {
+    "mtime": 1794503240.816805,
+    "seen": 1794503734.7786496,
+    "ast_hash": "be857847a9cd191ae997da74e0a10bb3",
+    "semantic_hash": ""
+  },
+  "DAL/Configuration/TruckTireConfiguration.cs": {
+    "mtime": 1794503240.816805,
+    "seen": 1794503734.7786512,
+    "ast_hash": "30c0c497994bbff93dbd7c4fb8bfabfe",
+    "semantic_hash": ""
+  },
+  "DAL/Configuration/UserConfiguration.cs": {
+    "mtime": 1794507747.5070665,
+    "seen": 1794508142.450346,
+    "ast_hash": "8b56ccc4b277e2d05dbcbbe87aa512d0",
+    "semantic_hash": ""
+  },
+  "DAL/Configuration/WorksiteConfiguration.cs": {
+    "mtime": 1794372066.663912,
+    "seen": 1794460416.3063045,
+    "ast_hash": "fbfdf01df1fc5055d65d14412bc62b10",
+    "semantic_hash": "fbfdf01df1fc5055d65d14412bc62b10"
+  },
+  "DAL/Configuration/WorksitePriceConfiguration.cs": {
+    "mtime": 1794503240.817827,
+    "seen": 1794503734.7786565,
+    "ast_hash": "2281023641504cf4c2a0cc2603640772",
+    "semantic_hash": ""
+  },
+  "DAL/DAL.csproj": {
+    "mtime": 1794371824.3229742,
+    "seen": 1794460416.3063064,
+    "ast_hash": "d888fe110c4f08500f2398849fe2265e",
+    "semantic_hash": "d888fe110c4f08500f2398849fe2265e"
+  },
+  "DAL/Repositories/AccountPayableRepository.cs": {
+    "mtime": 1794372066.8003898,
+    "seen": 1794460416.306307,
+    "ast_hash": "eddabaae7e930c078bdc6f2cadde2133",
+    "semantic_hash": "eddabaae7e930c078bdc6f2cadde2133"
+  },
+  "DAL/Repositories/BillingStatementRepository.cs": {
+    "mtime": 1794372066.753315,
+    "seen": 1794460416.306308,
+    "ast_hash": "4e8e1a7b533d983076dc86ec00a4a644",
+    "semantic_hash": "4e8e1a7b533d983076dc86ec00a4a644"
+  },
+  "DAL/Repositories/BillingStatementWorksiteRepository.cs": {
+    "mtime": 1794503240.817827,
+    "seen": 1794503734.7786632,
+    "ast_hash": "356662b91d6fc91153be2685b862939e",
+    "semantic_hash": ""
+  },
+  "DAL/Repositories/ClientRepository.cs": {
+    "mtime": 1794372066.6543114,
+    "seen": 1794460416.3063097,
+    "ast_hash": "d5e51797aec1da51668c841bf6d8a214",
+    "semantic_hash": "d5e51797aec1da51668c841bf6d8a214"
+  },
+  "DAL/Repositories/CompanyRepository.cs": {
+    "mtime": 1794372066.6437416,
+    "seen": 1794460416.3063107,
+    "ast_hash": "b637b0894ca2cd60974fdeb7a8617643",
+    "semantic_hash": "b637b0894ca2cd60974fdeb7a8617643"
+  },
+  "DAL/Repositories/DocumentExpirationRepository.cs": {
+    "mtime": 1794372066.7366524,
+    "seen": 1794460416.3063114,
+    "ast_hash": "c9574ed5a16419cfea2727a2e55139eb",
+    "semantic_hash": "c9574ed5a16419cfea2727a2e55139eb"
+  },
+  "DAL/Repositories/ExpenseRepository.cs": {
+    "mtime": 1794372066.791365,
+    "seen": 1794460416.306312,
+    "ast_hash": "fcc189a95278bfe7dd24759e72b99783",
+    "semantic_hash": "fcc189a95278bfe7dd24759e72b99783"
+  },
+  "DAL/Repositories/IncidentRepository.cs": {
+    "mtime": 1794372066.7268395,
+    "seen": 1794460416.3063133,
+    "ast_hash": "c92d6e34c02ad5aa7fd76a570eb3610f",
+    "semantic_hash": "c92d6e34c02ad5aa7fd76a570eb3610f"
+  },
+  "DAL/Repositories/InvoicePaymentRepository.cs": {
+    "mtime": 1794503240.8192933,
+    "seen": 1794503734.778673,
+    "ast_hash": "0bd490bc9d845348b77fac749d9432e4",
+    "semantic_hash": ""
+  },
+  "DAL/Repositories/InvoiceRepository.cs": {
+    "mtime": 1794372066.7723565,
+    "seen": 1794460416.3063147,
+    "ast_hash": "85a6caa37cc3bd30f40d5801f8f7c183",
+    "semantic_hash": "85a6caa37cc3bd30f40d5801f8f7c183"
+  },
+  "DAL/Repositories/MaintenanceRepository.cs": {
+    "mtime": 1794372066.7188032,
+    "seen": 1794460416.3063154,
+    "ast_hash": "1516d9bc740f389cc643f58ca819c4e3",
+    "semantic_hash": "1516d9bc740f389cc643f58ca819c4e3"
+  },
+  "DAL/Repositories/MonthlyOperationRepository.cs": {
+    "mtime": 1794372066.7109413,
+    "seen": 1794460416.3063164,
+    "ast_hash": "d21de19baf08ced9bbd0c6a479d5a189",
+    "semantic_hash": "d21de19baf08ced9bbd0c6a479d5a189"
+  },
+  "DAL/Repositories/ReportRepository.cs": {
+    "mtime": 1794547371.7604973,
+    "seen": 1794548129.656565,
+    "ast_hash": "83598841693d043a70d0056e814bc83d",
+    "semantic_hash": ""
+  },
+  "DAL/Repositories/TripRepository.cs": {
+    "mtime": 1794372066.7450936,
+    "seen": 1794460416.306318,
+    "ast_hash": "697df8039e0b077f100de0deac2c4947",
+    "semantic_hash": "697df8039e0b077f100de0deac2c4947"
+  },
+  "DAL/Repositories/TruckRepository.cs": {
+    "mtime": 1794372066.683608,
+    "seen": 1794460416.3063188,
+    "ast_hash": "35530543f2c12b031384dd96831652c9",
+    "semantic_hash": "35530543f2c12b031384dd96831652c9"
+  },
+  "DAL/Repositories/TruckScheduledMaintenanceRepository.cs": {
+    "mtime": 1794503240.8207753,
+    "seen": 1794503734.778685,
+    "ast_hash": "3394c3002d6733c028a02c2287a5bbb3",
+    "semantic_hash": ""
+  },
+  "DAL/Repositories/TruckTireRepository.cs": {
+    "mtime": 1794503240.8207753,
+    "seen": 1794503734.7786868,
+    "ast_hash": "f2cbc77d28e1607b1a728a96b9ecceda",
+    "semantic_hash": ""
+  },
+  "DAL/Repositories/UserRepository.cs": {
+    "mtime": 1794371820.6367702,
+    "seen": 1794460416.306322,
+    "ast_hash": "e3a385f9682b2f996f3392e966802d54",
+    "semantic_hash": "e3a385f9682b2f996f3392e966802d54"
+  },
+  "DAL/Repositories/WorksitePriceRepository.cs": {
+    "mtime": 1794503240.821808,
+    "seen": 1794503734.7786903,
+    "ast_hash": "9d8ff9203a4265ff0089addc02246bb1",
+    "semantic_hash": ""
+  },
+  "DAL/Repositories/WorksiteRepository.cs": {
+    "mtime": 1794372066.6649165,
+    "seen": 1794460416.3063238,
+    "ast_hash": "3daa4e85a1658e489f26924ea8ef74fe",
+    "semantic_hash": "3daa4e85a1658e489f26924ea8ef74fe"
+  },
+  "Database/01_CrearBaseDeDatos.sql": {
+    "mtime": 1794372066.8128345,
+    "seen": 1794460416.3063245,
+    "ast_hash": "e5acd4ee39a3297b714e0fc263886941",
+    "semantic_hash": "e5acd4ee39a3297b714e0fc263886941"
+  },
+  "Database/02_TablaUser.sql": {
+    "mtime": 1794029975.2046306,
+    "seen": 1794460416.3063254,
+    "ast_hash": "79b5ebfc48e1b87ea5aadff2c041b4d3",
+    "semantic_hash": "79b5ebfc48e1b87ea5aadff2c041b4d3"
+  },
+  "Database/03_ActualizarTablaUser.sql": {
+    "mtime": 1794029975.2056344,
+    "seen": 1794460416.3063273,
+    "ast_hash": "8f31925d230e7faad9d56a029099d662",
+    "semantic_hash": "8f31925d230e7faad9d56a029099d662"
+  },
+  "Domain/AccountsPayable/AccountPayable.cs": {
+    "mtime": 1794372066.7983806,
+    "seen": 1794460416.306328,
+    "ast_hash": "b2ebe2932bb123fd12ac900356f84d54",
+    "semantic_hash": "b2ebe2932bb123fd12ac900356f84d54"
+  },
+  "Domain/AccountsPayable/AccountPayableDTO.cs": {
+    "mtime": 1794372066.799384,
+    "seen": 1794460416.3063288,
+    "ast_hash": "59dc5c57d05ebdf32ab0ce6ddc4b8efd",
+    "semantic_hash": "59dc5c57d05ebdf32ab0ce6ddc4b8efd"
+  },
+  "Domain/AccountsPayable/IAccountPayableRepository.cs": {
+    "mtime": 1794372066.799384,
+    "seen": 1794460416.3063295,
+    "ast_hash": "01f86bc63d08f2860d018a2a61daa077",
+    "semantic_hash": "01f86bc63d08f2860d018a2a61daa077"
+  },
+  "Domain/BillingStatements/BillingStatement.cs": {
+    "mtime": 1794547360.5211587,
+    "seen": 1794548129.656594,
+    "ast_hash": "8d9cf5b7a37d78d155ea711075c607af",
+    "semantic_hash": ""
+  },
+  "Domain/BillingStatements/BillingStatementDTO.cs": {
+    "mtime": 1794547360.525693,
+    "seen": 1794548129.6565952,
+    "ast_hash": "4dcb9598b3cb3f9ce3ee6430b05210bf",
+    "semantic_hash": ""
+  },
+  "Domain/BillingStatements/IBillingStatementRepository.cs": {
+    "mtime": 1794372066.7523148,
+    "seen": 1794460416.3063338,
+    "ast_hash": "1e5c8a4bc169174180d1a2fbda362f9c",
+    "semantic_hash": "1e5c8a4bc169174180d1a2fbda362f9c"
+  },
+  "Domain/Clients/Client.cs": {
+    "mtime": 1794372066.6533048,
+    "seen": 1794460416.3063354,
+    "ast_hash": "e03c8f5c9b9ce95826ce13890a11061c",
+    "semantic_hash": "e03c8f5c9b9ce95826ce13890a11061c"
+  },
+  "Domain/Clients/ClientDTO.cs": {
+    "mtime": 1794372066.6533048,
+    "seen": 1794460416.3063362,
+    "ast_hash": "5e8fdb89644af6c4c361d75a5531c87d",
+    "semantic_hash": "5e8fdb89644af6c4c361d75a5531c87d"
+  },
+  "Domain/Clients/IClientRepository.cs": {
+    "mtime": 1794372066.6533048,
+    "seen": 1794460416.3063374,
+    "ast_hash": "77928f3c1b788e4d841406a736da1382",
+    "semantic_hash": "77928f3c1b788e4d841406a736da1382"
+  },
+  "Domain/Companies/Company.cs": {
+    "mtime": 1794372066.6412256,
+    "seen": 1794460416.306338,
+    "ast_hash": "a2f69e7dc6242b47b422a6b6d98edc27",
+    "semantic_hash": "a2f69e7dc6242b47b422a6b6d98edc27"
+  },
+  "Domain/Companies/CompanyDTO.cs": {
+    "mtime": 1794372066.6426857,
+    "seen": 1794460416.3063388,
+    "ast_hash": "82854d480ecb2d93043fd70a886b02d0",
+    "semantic_hash": "82854d480ecb2d93043fd70a886b02d0"
+  },
+  "Domain/Companies/ICompanyRepository.cs": {
+    "mtime": 1794372066.6426857,
+    "seen": 1794460416.3063397,
+    "ast_hash": "20666c79a7039d585710e3f0ebdf1ec5",
+    "semantic_hash": "20666c79a7039d585710e3f0ebdf1ec5"
+  },
+  "Domain/DocumentExpirations/DocumentExpiration.cs": {
+    "mtime": 1794372066.733108,
+    "seen": 1794460416.3063407,
+    "ast_hash": "addaabb9df30e37ce3a84d4b6a9a3c4c",
+    "semantic_hash": "addaabb9df30e37ce3a84d4b6a9a3c4c"
+  },
+  "Domain/DocumentExpirations/DocumentExpirationDTO.cs": {
+    "mtime": 1794372066.734614,
+    "seen": 1794460416.3063416,
+    "ast_hash": "a078e97a1501f88417411ff5edb724a8",
+    "semantic_hash": "a078e97a1501f88417411ff5edb724a8"
+  },
+  "Domain/DocumentExpirations/IDocumentExpirationRepository.cs": {
+    "mtime": 1794372066.735646,
+    "seen": 1794460416.3063424,
+    "ast_hash": "75ba00ebbe5cb1aa5ee099d9e9ec04a7",
+    "semantic_hash": "75ba00ebbe5cb1aa5ee099d9e9ec04a7"
+  },
+  "Domain/Domain.csproj": {
+    "mtime": 1793920798.6761138,
+    "seen": 1794460416.306343,
+    "ast_hash": "46b0780bd56312ea2d1bab391f179e89",
+    "semantic_hash": "46b0780bd56312ea2d1bab391f179e89"
+  },
+  "Domain/Expenses/Expense.cs": {
+    "mtime": 1794372066.788326,
+    "seen": 1794460416.306344,
+    "ast_hash": "1b2dcb78fec7311c5acf41d52383b3d8",
+    "semantic_hash": "1b2dcb78fec7311c5acf41d52383b3d8"
+  },
+  "Domain/Expenses/ExpenseDTO.cs": {
+    "mtime": 1794372066.789338,
+    "seen": 1794460416.3063447,
+    "ast_hash": "ad77b91718a5f34cec4e211c3dbe4893",
+    "semantic_hash": "ad77b91718a5f34cec4e211c3dbe4893"
+  },
+  "Domain/Expenses/IExpenseRepository.cs": {
+    "mtime": 1794372066.789338,
+    "seen": 1794460416.3063455,
+    "ast_hash": "8c8d854cb5bc914919b77e4c4a4683cb",
+    "semantic_hash": "8c8d854cb5bc914919b77e4c4a4683cb"
+  },
+  "Domain/Incidents/IIncidentRepository.cs": {
+    "mtime": 1794372066.7258408,
+    "seen": 1794460416.3063464,
+    "ast_hash": "517dc4970e70e668d6fef6325715befd",
+    "semantic_hash": "517dc4970e70e668d6fef6325715befd"
+  },
+  "Domain/Incidents/Incident.cs": {
+    "mtime": 1794372066.7248397,
+    "seen": 1794460416.3063476,
+    "ast_hash": "db6845ba3b3edec82a22ee0d8e49339b",
+    "semantic_hash": "db6845ba3b3edec82a22ee0d8e49339b"
+  },
+  "Domain/Incidents/IncidentDTO.cs": {
+    "mtime": 1794372066.7258408,
+    "seen": 1794460416.3063483,
+    "ast_hash": "f370a37254402c8bc0a4a9583bc8c2a5",
+    "semantic_hash": "f370a37254402c8bc0a4a9583bc8c2a5"
+  },
+  "Domain/Invoices/IInvoiceRepository.cs": {
+    "mtime": 1794372066.7712872,
+    "seen": 1794460416.306351,
+    "ast_hash": "d2802bb7fbcf86b002c1ad1da7ee5faf",
+    "semantic_hash": "d2802bb7fbcf86b002c1ad1da7ee5faf"
+  },
+  "Domain/Invoices/Invoice.cs": {
+    "mtime": 1794547360.5221646,
+    "seen": 1794548129.6566281,
+    "ast_hash": "b34b5a6de3d343c54ee9c3e4bd2606d5",
+    "semantic_hash": ""
+  },
+  "Domain/Invoices/InvoiceDTO.cs": {
+    "mtime": 1794547360.527692,
+    "seen": 1794548129.6566296,
+    "ast_hash": "358c193a8c3eb9777fbd11696d5a768e",
+    "semantic_hash": ""
+  },
+  "Domain/Maintenances/IMaintenanceRepository.cs": {
+    "mtime": 1794372066.7177925,
+    "seen": 1794460416.3063552,
+    "ast_hash": "edb0d6106002b624953fb0ca384ca707",
+    "semantic_hash": "edb0d6106002b624953fb0ca384ca707"
+  },
+  "Domain/Maintenances/Maintenance.cs": {
+    "mtime": 1794372066.7167852,
+    "seen": 1794460416.306356,
+    "ast_hash": "bdb38db7d72b665a7b77669660f428b3",
+    "semantic_hash": "bdb38db7d72b665a7b77669660f428b3"
+  },
+  "Domain/Maintenances/MaintenanceDTO.cs": {
+    "mtime": 1794372066.7177925,
+    "seen": 1794460416.3063564,
+    "ast_hash": "fcac5c5de1aa8a99a9f4a59e416dbdb3",
+    "semantic_hash": "fcac5c5de1aa8a99a9f4a59e416dbdb3"
+  },
+  "Domain/MonthlyOperations/IMonthlyOperationRepository.cs": {
+    "mtime": 1794372066.7099383,
+    "seen": 1794460416.3063576,
+    "ast_hash": "dbdac71f1f33675ef377ee66ff44c21f",
+    "semantic_hash": "dbdac71f1f33675ef377ee66ff44c21f"
+  },
+  "Domain/MonthlyOperations/MonthlyOperation.cs": {
+    "mtime": 1794372066.7088604,
+    "seen": 1794460416.3063583,
+    "ast_hash": "9c09e29788b7b12ceaa8d414e0125986",
+    "semantic_hash": "9c09e29788b7b12ceaa8d414e0125986"
+  },
+  "Domain/MonthlyOperations/MonthlyOperationDTO.cs": {
+    "mtime": 1794372066.7088604,
+    "seen": 1794460416.3063593,
+    "ast_hash": "012ba02cd07b8ce31d83d83b32631992",
+    "semantic_hash": "012ba02cd07b8ce31d83d83b32631992"
+  },
+  "Domain/Reports/AlertsDTO.cs": {
+    "mtime": 1794413159.8072412,
+    "seen": 1794460416.3063598,
+    "ast_hash": "f833fc1647b70b28e12f39be83c17e60",
+    "semantic_hash": "f833fc1647b70b28e12f39be83c17e60"
+  },
+  "Domain/Reports/AmountByClient.cs": {
+    "mtime": 1794413159.7953985,
+    "seen": 1794460416.3063607,
+    "ast_hash": "61b6f1b7007bc00fde17fb640f947aea",
+    "semantic_hash": "61b6f1b7007bc00fde17fb640f947aea"
+  },
+  "Domain/Reports/AmountByMonth.cs": {
+    "mtime": 1794413159.7943897,
+    "seen": 1794460416.3063617,
+    "ast_hash": "7b5a4e95fb21df2cba0174cc1527a559",
+    "semantic_hash": "7b5a4e95fb21df2cba0174cc1527a559"
+  },
+  "Domain/Reports/AmountByTruck.cs": {
+    "mtime": 1794413159.7953985,
+    "seen": 1794460416.3063626,
+    "ast_hash": "9e1cdd6efa89479daf5819b570d3d9df",
+    "semantic_hash": "9e1cdd6efa89479daf5819b570d3d9df"
+  },
+  "Domain/Reports/CalendarDTO.cs": {
+    "mtime": 1794413159.8052347,
+    "seen": 1794460416.3063633,
+    "ast_hash": "b747dbebf8519ca47ada753d8f59a3aa",
+    "semantic_hash": "b747dbebf8519ca47ada753d8f59a3aa"
+  },
+  "Domain/Reports/CalendarEventDTO.cs": {
+    "mtime": 1794413159.8041573,
+    "seen": 1794460416.3063643,
+    "ast_hash": "252a144cd939d83f9cf92b20bd657a8d",
+    "semantic_hash": "252a144cd939d83f9cf92b20bd657a8d"
+  },
+  "Domain/Reports/CalendarUpcomingDTO.cs": {
+    "mtime": 1794413159.8041573,
+    "seen": 1794460416.3063653,
+    "ast_hash": "9e54e5fc26a51c1b69e71244bb3ba6ec",
+    "semantic_hash": "9e54e5fc26a51c1b69e71244bb3ba6ec"
+  },
+  "Domain/Reports/CategoryAmountDTO.cs": {
+    "mtime": 1794413159.801066,
+    "seen": 1794460416.306366,
+    "ast_hash": "9851176b3cb92dbff6bff89a69711f59",
+    "semantic_hash": "9851176b3cb92dbff6bff89a69711f59"
+  },
+  "Domain/Reports/ClientTotalDTO.cs": {
+    "mtime": 1794413159.7985504,
+    "seen": 1794460416.306367,
+    "ast_hash": "1303f6e81fbe5a631d10f8f1daba60d7",
+    "semantic_hash": "1303f6e81fbe5a631d10f8f1daba60d7"
+  },
+  "Domain/Reports/DashboardDTO.cs": {
+    "mtime": 1794413159.7995489,
+    "seen": 1794460416.3063676,
+    "ast_hash": "f395345dd77ec85473f31d4c0027ca78",
+    "semantic_hash": "f395345dd77ec85473f31d4c0027ca78"
+  },
+  "Domain/Reports/DocumentAlertDTO.cs": {
+    "mtime": 1794413159.8062384,
+    "seen": 1794460416.3063686,
+    "ast_hash": "b08e9a8fb9dc4515c22b9fd66b0ce096",
+    "semantic_hash": "b08e9a8fb9dc4515c22b9fd66b0ce096"
+  },
+  "Domain/Reports/ExpenseByCategory.cs": {
+    "mtime": 1794413159.7964065,
+    "seen": 1794460416.3063693,
+    "ast_hash": "0be2324a7eebe8fb98f7f62099b09eef",
+    "semantic_hash": "0be2324a7eebe8fb98f7f62099b09eef"
+  },
+  "Domain/Reports/IReportRepository.cs": {
+    "mtime": 1794413159.8092554,
+    "seen": 1794460416.3063703,
+    "ast_hash": "1e95cf528a53b8db212a8022726ab5ec",
+    "semantic_hash": "1e95cf528a53b8db212a8022726ab5ec"
+  },
+  "Domain/Reports/InvoiceAlertDTO.cs": {
+    "mtime": 1794413159.8052347,
+    "seen": 1794460416.306371,
+    "ast_hash": "6255bdd4f251dbe1c52c70c870f2fb80",
+    "semantic_hash": "6255bdd4f251dbe1c52c70c870f2fb80"
+  },
+  "Domain/Reports/InvoiceBalance.cs": {
+    "mtime": 1794547371.7569878,
+    "seen": 1794548129.6566646,
+    "ast_hash": "13a1cc75276b8a66208c787f9341f747",
+    "semantic_hash": ""
+  },
+  "Domain/Reports/MaintenanceAlertDTO.cs": {
+    "mtime": 1794413159.8072412,
+    "seen": 1794460416.3063726,
+    "ast_hash": "0120995ab27e3dc30297e493f9fca186",
+    "semantic_hash": "0120995ab27e3dc30297e493f9fca186"
+  },
+  "Domain/Reports/MonthSummaryDTO.cs": {
+    "mtime": 1794413159.7985504,
+    "seen": 1794460416.3063734,
+    "ast_hash": "fa0300dfd04ee6c0aaa70e2d59d8f96b",
+    "semantic_hash": "fa0300dfd04ee6c0aaa70e2d59d8f96b"
+  },
+  "Domain/Reports/PayableAlertDTO.cs": {
+    "mtime": 1794413159.8052347,
+    "seen": 1794460416.3063743,
+    "ast_hash": "0bce79086b3ebdc695a61e83edc2bf12",
+    "semantic_hash": "0bce79086b3ebdc695a61e83edc2bf12"
+  },
+  "Domain/Reports/PortfolioDTO.cs": {
+    "mtime": 1794413159.8036473,
+    "seen": 1794460416.3063753,
+    "ast_hash": "5d86cdc0ea03ca4dcb976509b3b53d4a",
+    "semantic_hash": "5d86cdc0ea03ca4dcb976509b3b53d4a"
+  },
+  "Domain/Reports/PortfolioInvoiceDTO.cs": {
+    "mtime": 1794547371.758988,
+    "seen": 1794548129.6566713,
+    "ast_hash": "679358e06e9dc44085eab1ef15bc1527",
+    "semantic_hash": ""
+  },
+  "Domain/Reports/ResultCategoryDTO.cs": {
+    "mtime": 1794413159.801066,
+    "seen": 1794460416.306377,
+    "ast_hash": "83208074a2a7b7e8b7e5fcef4977876d",
+    "semantic_hash": "83208074a2a7b7e8b7e5fcef4977876d"
+  },
+  "Domain/Reports/ResultMonthDTO.cs": {
+    "mtime": 1794413159.8000596,
+    "seen": 1794460416.3063776,
+    "ast_hash": "09156c4d72fd1382e54886de941f7e13",
+    "semantic_hash": "09156c4d72fd1382e54886de941f7e13"
+  },
+  "Domain/Reports/ResultTruckDTO.cs": {
+    "mtime": 1794413159.8000596,
+    "seen": 1794460416.3063786,
+    "ast_hash": "1b0b2e1fc6313a79946b13d29e315a1a",
+    "semantic_hash": "1b0b2e1fc6313a79946b13d29e315a1a"
+  },
+  "Domain/Reports/ResultsDTO.cs": {
+    "mtime": 1794413159.8022573,
+    "seen": 1794460416.3063796,
+    "ast_hash": "bea182c9ce5034de49f7d1f83a9fc66a",
+    "semantic_hash": "bea182c9ce5034de49f7d1f83a9fc66a"
+  },
+  "Domain/Reports/SearchDTO.cs": {
+    "mtime": 1794413159.8092554,
+    "seen": 1794460416.3063805,
+    "ast_hash": "398e7fb25081cfa1cff2eb9b9aeee650",
+    "semantic_hash": "398e7fb25081cfa1cff2eb9b9aeee650"
+  },
+  "Domain/Reports/SearchGroupDTO.cs": {
+    "mtime": 1794413159.808245,
+    "seen": 1794460416.3063812,
+    "ast_hash": "7ee938d11c5a002f03f34d94816c3c1d",
+    "semantic_hash": "7ee938d11c5a002f03f34d94816c3c1d"
+  },
+  "Domain/Reports/SearchItemDTO.cs": {
+    "mtime": 1794413159.808245,
+    "seen": 1794460416.3063822,
+    "ast_hash": "49a249aa666a8486799e151cbe6046c2",
+    "semantic_hash": "49a249aa666a8486799e151cbe6046c2"
+  },
+  "Domain/Reports/TruckKm.cs": {
+    "mtime": 1794413159.7964065,
+    "seen": 1794460416.3063831,
+    "ast_hash": "7100ef9e1505db35508deffa7152e5f3",
+    "semantic_hash": "7100ef9e1505db35508deffa7152e5f3"
+  },
+  "Domain/Reports/TruckSummaryDTO.cs": {
+    "mtime": 1794413159.7985504,
+    "seen": 1794460416.3063838,
+    "ast_hash": "e35cd586c4e6c6445fe20e578bf4a9d3",
+    "semantic_hash": "e35cd586c4e6c6445fe20e578bf4a9d3"
+  },
+  "Domain/Reports/UnbilledTrips.cs": {
+    "mtime": 1794413159.797542,
+    "seen": 1794460416.3063846,
+    "ast_hash": "e3f8c652a4631f452a7a93497ad2a79e",
+    "semantic_hash": "e3f8c652a4631f452a7a93497ad2a79e"
+  },
+  "Domain/Trips/ITripRepository.cs": {
+    "mtime": 1794372066.7440915,
+    "seen": 1794460416.3063855,
+    "ast_hash": "6abaa9d08728990c6585b661f56a2552",
+    "semantic_hash": "6abaa9d08728990c6585b661f56a2552"
+  },
+  "Domain/Trips/Trip.cs": {
+    "mtime": 1794372066.7430775,
+    "seen": 1794460416.3063862,
+    "ast_hash": "61643cd0f4d0979ff2832e4e1d0e9c3f",
+    "semantic_hash": "61643cd0f4d0979ff2832e4e1d0e9c3f"
+  },
+  "Domain/Trips/TripDTO.cs": {
+    "mtime": 1794372066.7430775,
+    "seen": 1794460416.3063872,
+    "ast_hash": "465ec607d96ad949ffde1a59e0db9bb7",
+    "semantic_hash": "465ec607d96ad949ffde1a59e0db9bb7"
+  },
+  "Domain/Trucks/ITruckRepository.cs": {
+    "mtime": 1794372066.6826055,
+    "seen": 1794460416.306388,
+    "ast_hash": "60b445c5f9a60575c592f5c5e03dba6b",
+    "semantic_hash": "60b445c5f9a60575c592f5c5e03dba6b"
+  },
+  "Domain/Trucks/Truck.cs": {
+    "mtime": 1794372066.6815968,
+    "seen": 1794460416.3063905,
+    "ast_hash": "524c2f5874e0ac3146adbe678fcc7327",
+    "semantic_hash": "524c2f5874e0ac3146adbe678fcc7327"
+  },
+  "Domain/Trucks/TruckDTO.cs": {
+    "mtime": 1794372066.6826055,
+    "seen": 1794460416.306391,
+    "ast_hash": "56a246942fef1a6f5b640d1157376e5d",
+    "semantic_hash": "56a246942fef1a6f5b640d1157376e5d"
+  },
+  "Domain/Users/IUserRepository.cs": {
+    "mtime": 1794026150.2348707,
+    "seen": 1794460416.306395,
+    "ast_hash": "3a165f649b00ba15202e75eaddc460d1",
+    "semantic_hash": "3a165f649b00ba15202e75eaddc460d1"
+  },
+  "Domain/Users/User.cs": {
+    "mtime": 1794530818.5530224,
+    "seen": 1794531260.60897,
+    "ast_hash": "abe6c5c84b6e392fde5a51ed90976d88",
+    "semantic_hash": ""
+  },
+  "Domain/Users/UserDTO.cs": {
+    "mtime": 1794530818.5530224,
+    "seen": 1794531260.608974,
+    "ast_hash": "e282b107f417c928b7458fea2e834ca7",
+    "semantic_hash": ""
+  },
+  "Domain/Worksites/IWorksiteRepository.cs": {
+    "mtime": 1794372066.663912,
+    "seen": 1794460416.3063993,
+    "ast_hash": "6ae535c3d3d063de5f982b5056d7d740",
+    "semantic_hash": "6ae535c3d3d063de5f982b5056d7d740"
+  },
+  "Domain/Worksites/Worksite.cs": {
+    "mtime": 1794372066.6629028,
+    "seen": 1794460416.3064003,
+    "ast_hash": "92d1cddb007344eae5c12a77aef8b5cb",
+    "semantic_hash": "92d1cddb007344eae5c12a77aef8b5cb"
+  },
+  "Domain/Worksites/WorksiteDTO.cs": {
+    "mtime": 1794372066.6629028,
+    "seen": 1794460416.306401,
+    "ast_hash": "7c06f9e74310a5ff57f3b07099c49145",
+    "semantic_hash": "7c06f9e74310a5ff57f3b07099c49145"
+  },
+  ".ai-style-rules.md": {
+    "mtime": 1794548825.2691777,
+    "seen": 1794548839.2064393,
+    "ast_hash": "d06246fcbf4c02aaa57dea9aae0261e0",
+    "semantic_hash": ""
+  },
+  "docs/ANALISIS_FUNCIONALIDADES.md": {
+    "mtime": 1794000621.8999805,
+    "seen": 1794460416.306404,
+    "ast_hash": "41f1a5b27935c6816991038526ddd165",
+    "semantic_hash": "41f1a5b27935c6816991038526ddd165"
+  },
+  "docs/PENDIENTES.md": {
+    "mtime": 1794548825.26656,
+    "seen": 1794548839.2064466,
+    "ast_hash": "3c185efb4f081686283bbbf3b9a2998f",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatements/Compose/ComposeBillingStatementCommand.cs": {
+    "mtime": 1794463391.1776843,
+    "seen": 1794463475.3144777,
+    "ast_hash": "5a1cefcec12f324b56f5123794193c40",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatements/Compose/ComposeBillingStatementHandler.cs": {
+    "mtime": 1794547360.4794097,
+    "seen": 1794548129.6560462,
+    "ast_hash": "0208a92232785dfc37e414b754f6bf79",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatements/Compose/ComposeBillingStatementValidator.cs": {
+    "mtime": 1794503240.7819834,
+    "seen": 1794503734.7781463,
+    "ast_hash": "cbc8159df6ad6a804774d08193b7b2d7",
+    "semantic_hash": ""
+  },
+  "Application/Invoices/Issue/IssueInvoiceCommand.cs": {
+    "mtime": 1794463391.1829953,
+    "seen": 1794463475.3147156,
+    "ast_hash": "de1fdd77ae1fad0415551f5a422f6bcb",
+    "semantic_hash": ""
+  },
+  "Application/Invoices/Issue/IssueInvoiceHandler.cs": {
+    "mtime": 1794547360.5045981,
+    "seen": 1794548129.6562417,
+    "ast_hash": "0884cf96023a720c9db7accdd53dd7f2",
+    "semantic_hash": ""
+  },
+  "Application/Invoices/Issue/IssueInvoiceValidator.cs": {
+    "mtime": 1794463391.183997,
+    "seen": 1794463475.3147194,
+    "ast_hash": "eb4dda4f59983e6ea337db8d5243a002",
+    "semantic_hash": ""
+  },
+  "Application/Invoices/MarkPaid/MarkInvoicePaidCommand.cs": {
+    "mtime": 1794463391.1867676,
+    "seen": 1794463475.314721,
+    "ast_hash": "32b85e0b16d5337b1192a6f70c326f3f",
+    "semantic_hash": ""
+  },
+  "Application/Invoices/MarkPaid/MarkInvoicePaidHandler.cs": {
+    "mtime": 1794547360.5076053,
+    "seen": 1794548129.6562457,
+    "ast_hash": "d8c2bb96be2e63e8e5035e42d789299d",
+    "semantic_hash": ""
+  },
+  "Application/Invoices/MarkPaid/MarkInvoicePaidValidator.cs": {
+    "mtime": 1794463391.188068,
+    "seen": 1794463475.3147244,
+    "ast_hash": "67a65ba0dce4957934ed90afa10d0a11",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatementWorksites/Create/CreateBillingStatementWorksiteCommand.cs": {
+    "mtime": 1794503240.7830064,
+    "seen": 1794503734.7781167,
+    "ast_hash": "b7ec26667ba4f220df5cb54dcffa7a02",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatementWorksites/Create/CreateBillingStatementWorksiteHandler.cs": {
+    "mtime": 1794503240.7840075,
+    "seen": 1794503734.7781186,
+    "ast_hash": "8a75f92f384c8c9bb8666d7303441116",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatementWorksites/Create/CreateBillingStatementWorksiteValidator.cs": {
+    "mtime": 1794503240.6253335,
+    "seen": 1794503734.7781208,
+    "ast_hash": "0aeb1c859a8911febc02fc5a52c9ada2",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatementWorksites/Delete/DeleteBillingStatementWorksiteCommand.cs": {
+    "mtime": 1794503240.6263394,
+    "seen": 1794503734.778123,
+    "ast_hash": "e1f1e8a2f2e7b8b26bb6ef62147a53bb",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatementWorksites/Delete/DeleteBillingStatementWorksiteHandler.cs": {
+    "mtime": 1794503240.7840075,
+    "seen": 1794503734.778125,
+    "ast_hash": "272e751e997769b16c4acd5c82dffbdf",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatementWorksites/Delete/DeleteBillingStatementWorksiteValidator.cs": {
+    "mtime": 1794503240.7840075,
+    "seen": 1794503734.7781274,
+    "ast_hash": "fa2e8fd11427474f70ec42aff2c1e6e9",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatementWorksites/GetAll/GetAllBillingStatementWorksiteHandler.cs": {
+    "mtime": 1794503240.785007,
+    "seen": 1794503734.778129,
+    "ast_hash": "499ac9e7775fe707c6951cda4ed7c232",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatementWorksites/GetAll/GetAllBillingStatementWorksiteQuery.cs": {
+    "mtime": 1794503240.785007,
+    "seen": 1794503734.7781308,
+    "ast_hash": "0fc5e34efb1f0e68bd706cfc9f3b505e",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatementWorksites/GetById/GetBillingStatementWorksiteByIdHandler.cs": {
+    "mtime": 1794503240.7861135,
+    "seen": 1794503734.7781322,
+    "ast_hash": "2a810b57a3a5c68ca36579c4fc6d29d1",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatementWorksites/GetById/GetBillingStatementWorksiteByIdQuery.cs": {
+    "mtime": 1794503240.7861135,
+    "seen": 1794503734.778134,
+    "ast_hash": "7315fe29c1bb8969a0d789517e8e251a",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatementWorksites/GetById/GetBillingStatementWorksiteByIdValidator.cs": {
+    "mtime": 1794503240.7861135,
+    "seen": 1794503734.7781353,
+    "ast_hash": "5627a614d6bfa6982253a2dd87a747fc",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatementWorksites/Update/UpdateBillingStatementWorksiteCommand.cs": {
+    "mtime": 1794503240.787136,
+    "seen": 1794503734.7781365,
+    "ast_hash": "2ee9b2bef6324bdf69fe6309af0a5420",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatementWorksites/Update/UpdateBillingStatementWorksiteHandler.cs": {
+    "mtime": 1794503240.787136,
+    "seen": 1794503734.7781382,
+    "ast_hash": "80ddcbaefc03aee2fa64ed108f4f8b98",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatementWorksites/Update/UpdateBillingStatementWorksiteValidator.cs": {
+    "mtime": 1794503240.787136,
+    "seen": 1794503734.7781394,
+    "ast_hash": "70301080ab9391118a4cd9981c16001d",
+    "semantic_hash": ""
+  },
+  "Application/InvoicePayments/Create/CreateInvoicePaymentCommand.cs": {
+    "mtime": 1794503240.788167,
+    "seen": 1794503734.7783244,
+    "ast_hash": "30ff379ffaa9c76073e1ab95343ef26b",
+    "semantic_hash": ""
+  },
+  "Application/InvoicePayments/Create/CreateInvoicePaymentHandler.cs": {
+    "mtime": 1794503240.789217,
+    "seen": 1794503734.7783265,
+    "ast_hash": "97b852bdcb2325bdff4066513b39fa8b",
+    "semantic_hash": ""
+  },
+  "Application/InvoicePayments/Create/CreateInvoicePaymentValidator.cs": {
+    "mtime": 1794503240.789217,
+    "seen": 1794503734.7783287,
+    "ast_hash": "7030590c03adbc2b2b77c29583105461",
+    "semantic_hash": ""
+  },
+  "Application/InvoicePayments/Delete/DeleteInvoicePaymentCommand.cs": {
+    "mtime": 1794503240.6464157,
+    "seen": 1794503734.7783303,
+    "ast_hash": "476459f89d058508474525c8056ba040",
+    "semantic_hash": ""
+  },
+  "Application/InvoicePayments/Delete/DeleteInvoicePaymentHandler.cs": {
+    "mtime": 1794503240.790725,
+    "seen": 1794503734.778332,
+    "ast_hash": "b605d7d07ebbfb3f3d7346de44eca7a7",
+    "semantic_hash": ""
+  },
+  "Application/InvoicePayments/Delete/DeleteInvoicePaymentValidator.cs": {
+    "mtime": 1794503240.7917283,
+    "seen": 1794503734.7783334,
+    "ast_hash": "47b2dc2d1fb3ecd5052854dbb219b640",
+    "semantic_hash": ""
+  },
+  "Application/InvoicePayments/GetAll/GetAllInvoicePaymentHandler.cs": {
+    "mtime": 1794503240.7922366,
+    "seen": 1794503734.778335,
+    "ast_hash": "65fd699707aef5e003bd2203a8c44419",
+    "semantic_hash": ""
+  },
+  "Application/InvoicePayments/GetAll/GetAllInvoicePaymentQuery.cs": {
+    "mtime": 1794503240.7922366,
+    "seen": 1794503734.7783363,
+    "ast_hash": "bc0fe33ac18ade6488509410ec1b81e3",
+    "semantic_hash": ""
+  },
+  "Application/InvoicePayments/GetById/GetInvoicePaymentByIdHandler.cs": {
+    "mtime": 1794503240.7932506,
+    "seen": 1794503734.778338,
+    "ast_hash": "fff1f019430d5f77ed7cb49dc35077ae",
+    "semantic_hash": ""
+  },
+  "Application/InvoicePayments/GetById/GetInvoicePaymentByIdQuery.cs": {
+    "mtime": 1794503240.7932506,
+    "seen": 1794503734.7783399,
+    "ast_hash": "b2a97f8c2a5f1f07d6faa33270ca7bb0",
+    "semantic_hash": ""
+  },
+  "Application/InvoicePayments/GetById/GetInvoicePaymentByIdValidator.cs": {
+    "mtime": 1794503240.7942855,
+    "seen": 1794503734.778341,
+    "ast_hash": "a18da2862b6f129d4554c0e96851eb43",
+    "semantic_hash": ""
+  },
+  "Application/InvoicePayments/Update/UpdateInvoicePaymentCommand.cs": {
+    "mtime": 1794503240.7942855,
+    "seen": 1794503734.7783427,
+    "ast_hash": "6a83933cd85610738000e22164a7b97b",
+    "semantic_hash": ""
+  },
+  "Application/InvoicePayments/Update/UpdateInvoicePaymentHandler.cs": {
+    "mtime": 1794503240.79529,
+    "seen": 1794503734.7783442,
+    "ast_hash": "816c9b84f0b39b90b39a4a78479f3956",
+    "semantic_hash": ""
+  },
+  "Application/InvoicePayments/Update/UpdateInvoicePaymentValidator.cs": {
+    "mtime": 1794503240.79529,
+    "seen": 1794503734.7783456,
+    "ast_hash": "f0241492fcb66a4aa26cc88b68cb74a6",
+    "semantic_hash": ""
+  },
+  "Application/TruckScheduledMaintenances/Create/CreateTruckScheduledMaintenanceCommand.cs": {
+    "mtime": 1794503240.7993777,
+    "seen": 1794503734.7784722,
+    "ast_hash": "03a29fc600a19e92d2a8416482ff7284",
+    "semantic_hash": ""
+  },
+  "Application/TruckScheduledMaintenances/Create/CreateTruckScheduledMaintenanceHandler.cs": {
+    "mtime": 1794503240.7993777,
+    "seen": 1794503734.7784736,
+    "ast_hash": "325322a65231c2467115588583f35625",
+    "semantic_hash": ""
+  },
+  "Application/TruckScheduledMaintenances/Create/CreateTruckScheduledMaintenanceValidator.cs": {
+    "mtime": 1794503240.6618207,
+    "seen": 1794503734.7784753,
+    "ast_hash": "7cf88cbfdb7f15fbef6b928253659756",
+    "semantic_hash": ""
+  },
+  "Application/TruckScheduledMaintenances/Delete/DeleteTruckScheduledMaintenanceCommand.cs": {
+    "mtime": 1794503240.6628356,
+    "seen": 1794503734.7784765,
+    "ast_hash": "1d210144332ee3731d97da93ab885279",
+    "semantic_hash": ""
+  },
+  "Application/TruckScheduledMaintenances/Delete/DeleteTruckScheduledMaintenanceHandler.cs": {
+    "mtime": 1794503240.8009007,
+    "seen": 1794503734.7784781,
+    "ast_hash": "f5eb9fe300176eea3b7a9399b5f0ac88",
+    "semantic_hash": ""
+  },
+  "Application/TruckScheduledMaintenances/Delete/DeleteTruckScheduledMaintenanceValidator.cs": {
+    "mtime": 1794503240.8009007,
+    "seen": 1794503734.7784796,
+    "ast_hash": "a8fd33eb3832200a3bd13949f65fc219",
+    "semantic_hash": ""
+  },
+  "Application/TruckScheduledMaintenances/GetAll/GetAllTruckScheduledMaintenanceHandler.cs": {
+    "mtime": 1794503240.8009007,
+    "seen": 1794503734.778481,
+    "ast_hash": "2636ffa0c91f7253b0c9bc944a905dd2",
+    "semantic_hash": ""
+  },
+  "Application/TruckScheduledMaintenances/GetAll/GetAllTruckScheduledMaintenanceQuery.cs": {
+    "mtime": 1794503240.8009007,
+    "seen": 1794503734.7784822,
+    "ast_hash": "4ba5f820ec17692a88328ad1b55452b9",
+    "semantic_hash": ""
+  },
+  "Application/TruckScheduledMaintenances/GetById/GetTruckScheduledMaintenanceByIdHandler.cs": {
+    "mtime": 1794503240.8009007,
+    "seen": 1794503734.7784834,
+    "ast_hash": "97681a04b034b428d4d65a626a2d361d",
+    "semantic_hash": ""
+  },
+  "Application/TruckScheduledMaintenances/GetById/GetTruckScheduledMaintenanceByIdQuery.cs": {
+    "mtime": 1794503240.801952,
+    "seen": 1794503734.7784848,
+    "ast_hash": "3a7ea1263f56b27cccf15b1138490781",
+    "semantic_hash": ""
+  },
+  "Application/TruckScheduledMaintenances/GetById/GetTruckScheduledMaintenanceByIdValidator.cs": {
+    "mtime": 1794503240.801952,
+    "seen": 1794503734.7784863,
+    "ast_hash": "0d54d2746c95607c610518894f71ee42",
+    "semantic_hash": ""
+  },
+  "Application/TruckScheduledMaintenances/Update/UpdateTruckScheduledMaintenanceCommand.cs": {
+    "mtime": 1794503240.801952,
+    "seen": 1794503734.7784874,
+    "ast_hash": "c4002e00d365d8bfd19da62a1d047043",
+    "semantic_hash": ""
+  },
+  "Application/TruckScheduledMaintenances/Update/UpdateTruckScheduledMaintenanceHandler.cs": {
+    "mtime": 1794503240.801952,
+    "seen": 1794503734.778489,
+    "ast_hash": "3f762be27d31d876af8358ce5b2bb056",
+    "semantic_hash": ""
+  },
+  "Application/TruckScheduledMaintenances/Update/UpdateTruckScheduledMaintenanceValidator.cs": {
+    "mtime": 1794503240.802995,
+    "seen": 1794503734.7784905,
+    "ast_hash": "0f4052a22b9919200a021276fdf9c97f",
+    "semantic_hash": ""
+  },
+  "Application/TruckTires/Create/CreateTruckTireCommand.cs": {
+    "mtime": 1794503240.802995,
+    "seen": 1794503734.778492,
+    "ast_hash": "a04277f0fb8bad8ec81487aab78fd66d",
+    "semantic_hash": ""
+  },
+  "Application/TruckTires/Create/CreateTruckTireHandler.cs": {
+    "mtime": 1794503240.802995,
+    "seen": 1794503734.7784932,
+    "ast_hash": "43277d14d87042233b3bcd7ed96be046",
+    "semantic_hash": ""
+  },
+  "Application/TruckTires/Create/CreateTruckTireValidator.cs": {
+    "mtime": 1794503240.6773672,
+    "seen": 1794503734.7784948,
+    "ast_hash": "9dd55afbdbfb665091ba4b364f4b16ca",
+    "semantic_hash": ""
+  },
+  "Application/TruckTires/Delete/DeleteTruckTireCommand.cs": {
+    "mtime": 1794503240.6796403,
+    "seen": 1794503734.778496,
+    "ast_hash": "44fef17e17a76ee662b9d635f6219436",
+    "semantic_hash": ""
+  },
+  "Application/TruckTires/Delete/DeleteTruckTireHandler.cs": {
+    "mtime": 1794503240.804031,
+    "seen": 1794503734.7784972,
+    "ast_hash": "b361986479cbcbce1d52dba0ef921319",
+    "semantic_hash": ""
+  },
+  "Application/TruckTires/Delete/DeleteTruckTireValidator.cs": {
+    "mtime": 1794503240.804031,
+    "seen": 1794503734.778499,
+    "ast_hash": "0e1bde4e607761adbca747567d035640",
+    "semantic_hash": ""
+  },
+  "Application/TruckTires/GetAll/GetAllTruckTireHandler.cs": {
+    "mtime": 1794503240.805085,
+    "seen": 1794503734.7785,
+    "ast_hash": "4c320b2365a378228aa27648a73c84e3",
+    "semantic_hash": ""
+  },
+  "Application/TruckTires/GetAll/GetAllTruckTireQuery.cs": {
+    "mtime": 1794503240.805085,
+    "seen": 1794503734.7785013,
+    "ast_hash": "076df23b44293aa16cff474d0a31633e",
+    "semantic_hash": ""
+  },
+  "Application/TruckTires/GetById/GetTruckTireByIdHandler.cs": {
+    "mtime": 1794503240.8060849,
+    "seen": 1794503734.7785027,
+    "ast_hash": "44948e59ee5ba9f48f1abdcb317559c2",
+    "semantic_hash": ""
+  },
+  "Application/TruckTires/GetById/GetTruckTireByIdQuery.cs": {
+    "mtime": 1794503240.8060849,
+    "seen": 1794503734.7785041,
+    "ast_hash": "3669c10e33708786528659a632fcc403",
+    "semantic_hash": ""
+  },
+  "Application/TruckTires/GetById/GetTruckTireByIdValidator.cs": {
+    "mtime": 1794503240.8060849,
+    "seen": 1794503734.7785056,
+    "ast_hash": "d32ca8852ae92b8d4a52824f025ae122",
+    "semantic_hash": ""
+  },
+  "Application/TruckTires/Update/UpdateTruckTireCommand.cs": {
+    "mtime": 1794503240.8070846,
+    "seen": 1794503734.778507,
+    "ast_hash": "03de475dc1a154576602dbdf398a4c91",
+    "semantic_hash": ""
+  },
+  "Application/TruckTires/Update/UpdateTruckTireHandler.cs": {
+    "mtime": 1794503240.8070846,
+    "seen": 1794503734.7785087,
+    "ast_hash": "5f18b8257f6b433ade12f20b5142a619",
+    "semantic_hash": ""
+  },
+  "Application/TruckTires/Update/UpdateTruckTireValidator.cs": {
+    "mtime": 1794503240.8080842,
+    "seen": 1794503734.77851,
+    "ast_hash": "95f0efffa4f924fd3bf66d1f25db6f03",
+    "semantic_hash": ""
+  },
+  "Application/WorksitePrices/Create/CreateWorksitePriceCommand.cs": {
+    "mtime": 1794503240.8080842,
+    "seen": 1794503734.7785792,
+    "ast_hash": "250b8fe20a30b80479c838921a3a94b2",
+    "semantic_hash": ""
+  },
+  "Application/WorksitePrices/Create/CreateWorksitePriceHandler.cs": {
+    "mtime": 1794503240.8090832,
+    "seen": 1794503734.7785807,
+    "ast_hash": "c84295d49a3eef689587fa6934c3495d",
+    "semantic_hash": ""
+  },
+  "Application/WorksitePrices/Create/CreateWorksitePriceValidator.cs": {
+    "mtime": 1794503240.8090832,
+    "seen": 1794503734.778582,
+    "ast_hash": "89ebe8641740f964aca60bd01102aa41",
+    "semantic_hash": ""
+  },
+  "Application/WorksitePrices/Delete/DeleteWorksitePriceCommand.cs": {
+    "mtime": 1794503240.697142,
+    "seen": 1794503734.7785833,
+    "ast_hash": "e972e80120a7074f726cb3d12643ee6d",
+    "semantic_hash": ""
+  },
+  "Application/WorksitePrices/Delete/DeleteWorksitePriceHandler.cs": {
+    "mtime": 1794503240.8090832,
+    "seen": 1794503734.7785845,
+    "ast_hash": "3a49bc1bdf9b58cb63e23c8f8e3ab1cc",
+    "semantic_hash": ""
+  },
+  "Application/WorksitePrices/Delete/DeleteWorksitePriceValidator.cs": {
+    "mtime": 1794503240.8090832,
+    "seen": 1794503734.7785861,
+    "ast_hash": "3dd1ad8dcb273e09b4805d4d93324d81",
+    "semantic_hash": ""
+  },
+  "Application/WorksitePrices/GetAll/GetAllWorksitePriceHandler.cs": {
+    "mtime": 1794503240.8111217,
+    "seen": 1794503734.7785873,
+    "ast_hash": "6b07674d508393ed8a69bd6a2ff761ee",
+    "semantic_hash": ""
+  },
+  "Application/WorksitePrices/GetAll/GetAllWorksitePriceQuery.cs": {
+    "mtime": 1794503240.8111217,
+    "seen": 1794503734.7785888,
+    "ast_hash": "c306aa6a1be14b8764d648a18ef8de00",
+    "semantic_hash": ""
+  },
+  "Application/WorksitePrices/GetById/GetWorksitePriceByIdHandler.cs": {
+    "mtime": 1794503240.8121223,
+    "seen": 1794503734.7785902,
+    "ast_hash": "b20571723123b32d1e191883e8b4394a",
+    "semantic_hash": ""
+  },
+  "Application/WorksitePrices/GetById/GetWorksitePriceByIdQuery.cs": {
+    "mtime": 1794503240.8126326,
+    "seen": 1794503734.7785914,
+    "ast_hash": "04495ae2cf78a4fd71f0335c6a44a400",
+    "semantic_hash": ""
+  },
+  "Application/WorksitePrices/GetById/GetWorksitePriceByIdValidator.cs": {
+    "mtime": 1794503240.8126326,
+    "seen": 1794503734.778593,
+    "ast_hash": "5a7e44543c453cb8fadef1cca77aab42",
+    "semantic_hash": ""
+  },
+  "Application/WorksitePrices/Update/UpdateWorksitePriceCommand.cs": {
+    "mtime": 1794503240.8126326,
+    "seen": 1794503734.7785943,
+    "ast_hash": "000bfb6b940195109acbdfa2b55777f5",
+    "semantic_hash": ""
+  },
+  "Application/WorksitePrices/Update/UpdateWorksitePriceHandler.cs": {
+    "mtime": 1794503240.813639,
+    "seen": 1794503734.778596,
+    "ast_hash": "8d6e14c6fb560eed93ed50c187579882",
+    "semantic_hash": ""
+  },
+  "Application/WorksitePrices/Update/UpdateWorksitePriceValidator.cs": {
+    "mtime": 1794503240.813639,
+    "seen": 1794503734.7785974,
+    "ast_hash": "97f69f5c885167686976a383c54e778f",
+    "semantic_hash": ""
+  },
+  "Domain/BillingStatementWorksites/BillingStatementWorksite.cs": {
+    "mtime": 1794503240.6075695,
+    "seen": 1794503734.7787044,
+    "ast_hash": "a64f6f7f2b3d465ac2bc8c1bdd773565",
+    "semantic_hash": ""
+  },
+  "Domain/BillingStatementWorksites/BillingStatementWorksiteDTO.cs": {
+    "mtime": 1794503240.609581,
+    "seen": 1794503734.7787056,
+    "ast_hash": "20597b73a8a22d15330773bc24babf20",
+    "semantic_hash": ""
+  },
+  "Domain/BillingStatementWorksites/IBillingStatementWorksiteRepository.cs": {
+    "mtime": 1794503240.6109347,
+    "seen": 1794503734.7787075,
+    "ast_hash": "e43d5156ca4f9703ecef0c720abcd5eb",
+    "semantic_hash": ""
+  },
+  "Domain/InvoicePayments/IInvoicePaymentRepository.cs": {
+    "mtime": 1794503240.6119976,
+    "seen": 1794503734.7787452,
+    "ast_hash": "8921bfab3a618ab238d83d80d682d950",
+    "semantic_hash": ""
+  },
+  "Domain/InvoicePayments/InvoicePayment.cs": {
+    "mtime": 1794503240.613034,
+    "seen": 1794503734.7787466,
+    "ast_hash": "f106dc6b5b249f35aea50971c57ee22e",
+    "semantic_hash": ""
+  },
+  "Domain/InvoicePayments/InvoicePaymentDTO.cs": {
+    "mtime": 1794503240.613034,
+    "seen": 1794503734.7787476,
+    "ast_hash": "66e15b1825a7a845575d3ef0edabcc20",
+    "semantic_hash": ""
+  },
+  "Domain/TruckScheduledMaintenances/ITruckScheduledMaintenanceRepository.cs": {
+    "mtime": 1794503240.614076,
+    "seen": 1794503734.7788224,
+    "ast_hash": "1518f8b3a8dc6f4de8796596e9e54f40",
+    "semantic_hash": ""
+  },
+  "Domain/TruckScheduledMaintenances/TruckScheduledMaintenance.cs": {
+    "mtime": 1794503240.6150868,
+    "seen": 1794503734.778824,
+    "ast_hash": "a3eca1203d5f7939e86a3519f8592162",
+    "semantic_hash": ""
+  },
+  "Domain/TruckScheduledMaintenances/TruckScheduledMaintenanceDTO.cs": {
+    "mtime": 1794503240.6161094,
+    "seen": 1794503734.7788258,
+    "ast_hash": "9800d8e94de2e94466bf15cb65e74fe1",
+    "semantic_hash": ""
+  },
+  "Domain/TruckTires/ITruckTireRepository.cs": {
+    "mtime": 1794503240.6172786,
+    "seen": 1794503734.778827,
+    "ast_hash": "ff3f7c871ffe2194be6d44794cf1618f",
+    "semantic_hash": ""
+  },
+  "Domain/TruckTires/TruckTire.cs": {
+    "mtime": 1794503240.6182861,
+    "seen": 1794503734.7788284,
+    "ast_hash": "ef2c16dae64d2e4a897e0a714d5dcae9",
+    "semantic_hash": ""
+  },
+  "Domain/TruckTires/TruckTireDTO.cs": {
+    "mtime": 1794503240.6192904,
+    "seen": 1794503734.7788298,
+    "ast_hash": "49c2fce48b8fc4921f6de956121aea72",
+    "semantic_hash": ""
+  },
+  "Domain/WorksitePrices/IWorksitePriceRepository.cs": {
+    "mtime": 1794503240.6192904,
+    "seen": 1794503734.7788439,
+    "ast_hash": "af21f29166028f49658d40fb1cad54b3",
+    "semantic_hash": ""
+  },
+  "Domain/WorksitePrices/WorksitePrice.cs": {
+    "mtime": 1794503240.6207967,
+    "seen": 1794503734.7788455,
+    "ast_hash": "660b0d5d433c4c91268e3e1db8162648",
+    "semantic_hash": ""
+  },
+  "Domain/WorksitePrices/WorksitePriceDTO.cs": {
+    "mtime": 1794503240.6218073,
+    "seen": 1794503734.7788467,
+    "ast_hash": "dd98d794421340e91cd7035e3b83d185",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Authorization/PageAccessAttribute.cs": {
+    "mtime": 1794507747.5151505,
+    "seen": 1794508142.4499052,
+    "ast_hash": "83118f1780d51b1c43cbe3a1dd855d37",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/PageController.cs": {
+    "mtime": 1794507747.5279,
+    "seen": 1794508142.4499266,
+    "ast_hash": "b3fcb367f85fe9420abcad51fa81b01c",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/RoleController.cs": {
+    "mtime": 1794507747.526884,
+    "seen": 1794508142.4499297,
+    "ast_hash": "de77f79ded9b77150ab7a385455eb9f4",
+    "semantic_hash": ""
+  },
+  "Application/Pages/Create/CreatePageCommand.cs": {
+    "mtime": 1794507621.8040228,
+    "seen": 1794508142.4501648,
+    "ast_hash": "14a4374a3c6001923c2bef8e6c7e2fd8",
+    "semantic_hash": ""
+  },
+  "Application/Pages/Create/CreatePageHandler.cs": {
+    "mtime": 1794507621.8060224,
+    "seen": 1794508142.450166,
+    "ast_hash": "f0c6f700ffa8312e3f37574fd444cbfe",
+    "semantic_hash": ""
+  },
+  "Application/Pages/Create/CreatePageValidator.cs": {
+    "mtime": 1794507621.805022,
+    "seen": 1794508142.4501667,
+    "ast_hash": "1f2d6ee7af5578a4e09987c479a89be8",
+    "semantic_hash": ""
+  },
+  "Application/Pages/Delete/DeletePageCommand.cs": {
+    "mtime": 1794507621.810911,
+    "seen": 1794508142.450168,
+    "ast_hash": "15141feafdc8fc77d69cd8519be07c91",
+    "semantic_hash": ""
+  },
+  "Application/Pages/Delete/DeletePageHandler.cs": {
+    "mtime": 1794507621.8143654,
+    "seen": 1794508142.4501688,
+    "ast_hash": "a6f6537a0b857e5c5110d88fbed718f8",
+    "semantic_hash": ""
+  },
+  "Application/Pages/Delete/DeletePageValidator.cs": {
+    "mtime": 1794507621.812362,
+    "seen": 1794508142.4501698,
+    "ast_hash": "361dd75a102b1151ce15efd6b4771162",
+    "semantic_hash": ""
+  },
+  "Application/Pages/GetAll/GetAllPageHandler.cs": {
+    "mtime": 1794507621.8166287,
+    "seen": 1794508142.450171,
+    "ast_hash": "75988fea7cb56556dbdb4f49bb31a250",
+    "semantic_hash": ""
+  },
+  "Application/Pages/GetAll/GetAllPageQuery.cs": {
+    "mtime": 1794507621.8153646,
+    "seen": 1794508142.450172,
+    "ast_hash": "ec61d3c7e54782cd5b636d28fb179925",
+    "semantic_hash": ""
+  },
+  "Application/Pages/GetById/GetPageByIdHandler.cs": {
+    "mtime": 1794507621.8207588,
+    "seen": 1794508142.450173,
+    "ast_hash": "04ad06bfd23e5987925cacb0363c5686",
+    "semantic_hash": ""
+  },
+  "Application/Pages/GetById/GetPageByIdQuery.cs": {
+    "mtime": 1794507621.8179214,
+    "seen": 1794508142.4501739,
+    "ast_hash": "f3bc05a04b740d2e5586cd98f447958f",
+    "semantic_hash": ""
+  },
+  "Application/Pages/GetById/GetPageByIdValidator.cs": {
+    "mtime": 1794507621.818428,
+    "seen": 1794508142.4501748,
+    "ast_hash": "c9998c102b505fa46891f54ed57d5fcf",
+    "semantic_hash": ""
+  },
+  "Application/Pages/Update/UpdatePageCommand.cs": {
+    "mtime": 1794507621.80724,
+    "seen": 1794508142.4501758,
+    "ast_hash": "b465eaafdc39484dccaa3bcadbf31276",
+    "semantic_hash": ""
+  },
+  "Application/Pages/Update/UpdatePageHandler.cs": {
+    "mtime": 1794507621.8097398,
+    "seen": 1794508142.4501767,
+    "ast_hash": "7bfa8c3c6bfdf9907aa290d95e1d77ce",
+    "semantic_hash": ""
+  },
+  "Application/Pages/Update/UpdatePageValidator.cs": {
+    "mtime": 1794507621.8085475,
+    "seen": 1794508142.4501774,
+    "ast_hash": "c2d91728c8431c4d12ca078609b1e04c",
+    "semantic_hash": ""
+  },
+  "Application/Roles/Create/CreateRoleCommand.cs": {
+    "mtime": 1794507621.7813206,
+    "seen": 1794508142.4501843,
+    "ast_hash": "d5466680bd7f615247593e7cd40b8ceb",
+    "semantic_hash": ""
+  },
+  "Application/Roles/Create/CreateRoleHandler.cs": {
+    "mtime": 1794507621.7826393,
+    "seen": 1794508142.4501858,
+    "ast_hash": "a6c9dcf9f111995c985bcf680dd75d0b",
+    "semantic_hash": ""
+  },
+  "Application/Roles/Create/CreateRoleValidator.cs": {
+    "mtime": 1794507621.7813206,
+    "seen": 1794508142.4501867,
+    "ast_hash": "9011a8eb0e12dbbcad696fafe610e9e5",
+    "semantic_hash": ""
+  },
+  "Application/Roles/Delete/DeleteRoleCommand.cs": {
+    "mtime": 1794507621.788081,
+    "seen": 1794508142.4501874,
+    "ast_hash": "6455d96ebceed7df024000090663da04",
+    "semantic_hash": ""
+  },
+  "Application/Roles/Delete/DeleteRoleHandler.cs": {
+    "mtime": 1794507621.7904675,
+    "seen": 1794508142.4501886,
+    "ast_hash": "ce00151f6dd22c42c728be340cde42e5",
+    "semantic_hash": ""
+  },
+  "Application/Roles/Delete/DeleteRoleValidator.cs": {
+    "mtime": 1794507621.7894645,
+    "seen": 1794508142.4501896,
+    "ast_hash": "518cdbaf79602540cf2eee93f0cba41e",
+    "semantic_hash": ""
+  },
+  "Application/Roles/GetAll/GetAllRoleHandler.cs": {
+    "mtime": 1794507621.793689,
+    "seen": 1794508142.4501905,
+    "ast_hash": "c718fcda14c56d358496637523b28583",
+    "semantic_hash": ""
+  },
+  "Application/Roles/GetAll/GetAllRoleQuery.cs": {
+    "mtime": 1794507621.7926886,
+    "seen": 1794508142.4501915,
+    "ast_hash": "c73df8164134267a552157f1d0a70129",
+    "semantic_hash": ""
+  },
+  "Application/Roles/GetById/GetRoleByIdHandler.cs": {
+    "mtime": 1794507621.7972038,
+    "seen": 1794508142.4501927,
+    "ast_hash": "744269a31f2a2942a00e5a5692d1d379",
+    "semantic_hash": ""
+  },
+  "Application/Roles/GetById/GetRoleByIdQuery.cs": {
+    "mtime": 1794507621.794688,
+    "seen": 1794508142.4501934,
+    "ast_hash": "59c96c39df0940182d6697ad9e0bdcd3",
+    "semantic_hash": ""
+  },
+  "Application/Roles/GetById/GetRoleByIdValidator.cs": {
+    "mtime": 1794507621.7956882,
+    "seen": 1794508142.4501944,
+    "ast_hash": "a004a3e395945d14f79878a4c7832de9",
+    "semantic_hash": ""
+  },
+  "Application/Roles/SetPages/SetRolePagesCommand.cs": {
+    "mtime": 1794507621.7982085,
+    "seen": 1794508142.4501953,
+    "ast_hash": "87a3ae0cae1921b62796e51a1dddac86",
+    "semantic_hash": ""
+  },
+  "Application/Roles/SetPages/SetRolePagesHandler.cs": {
+    "mtime": 1794507879.9358342,
+    "seen": 1794508142.4501963,
+    "ast_hash": "3cf7559f842c3a8beb374eef1480ecde",
+    "semantic_hash": ""
+  },
+  "Application/Roles/SetPages/SetRolePagesValidator.cs": {
+    "mtime": 1794507621.7992082,
+    "seen": 1794508142.450197,
+    "ast_hash": "f40fcdfc0a1de884b236f0c3263c555a",
+    "semantic_hash": ""
+  },
+  "Application/Roles/Update/UpdateRoleCommand.cs": {
+    "mtime": 1794507621.784115,
+    "seen": 1794508142.450198,
+    "ast_hash": "7e03d7adf67c907f4b590a54c14941c8",
+    "semantic_hash": ""
+  },
+  "Application/Roles/Update/UpdateRoleHandler.cs": {
+    "mtime": 1794507621.7868483,
+    "seen": 1794508142.4501991,
+    "ast_hash": "47e5543f3f4fc26580613df3a14ec487",
+    "semantic_hash": ""
+  },
+  "Application/Roles/Update/UpdateRoleValidator.cs": {
+    "mtime": 1794507621.7853408,
+    "seen": 1794508142.4501998,
+    "ast_hash": "041d8e501b9ac0366b000aec33075dd9",
+    "semantic_hash": ""
+  },
+  "DAL/Configuration/PageConfiguration.cs": {
+    "mtime": 1794507621.7720082,
+    "seen": 1794508142.4503384,
+    "ast_hash": "0e5647b4f887e10f4f750c28d02286a5",
+    "semantic_hash": ""
+  },
+  "DAL/Configuration/RoleConfiguration.cs": {
+    "mtime": 1794507621.7705002,
+    "seen": 1794508142.4503393,
+    "ast_hash": "fc3b4f849cba5bcb4778b8e203c340d9",
+    "semantic_hash": ""
+  },
+  "DAL/Configuration/RolePermissionConfiguration.cs": {
+    "mtime": 1794507621.7730339,
+    "seen": 1794508142.45034,
+    "ast_hash": "2c39da5cabc37df529aeb5cf9b0256c3",
+    "semantic_hash": ""
+  },
+  "DAL/Configuration/UserRoleConfiguration.cs": {
+    "mtime": 1794507621.7740328,
+    "seen": 1794508142.450347,
+    "ast_hash": "b11088d9d24f37ce5f3837ad1aa95819",
+    "semantic_hash": ""
+  },
+  "DAL/Repositories/PageRepository.cs": {
+    "mtime": 1794507621.776673,
+    "seen": 1794508142.4503655,
+    "ast_hash": "769f4c38fe5477d6b4063e179e7f0346",
+    "semantic_hash": ""
+  },
+  "DAL/Repositories/RolePermissionRepository.cs": {
+    "mtime": 1794507621.7777505,
+    "seen": 1794508142.4503677,
+    "ast_hash": "459fe4b848497dffdc371f0a2f8a64fe",
+    "semantic_hash": ""
+  },
+  "DAL/Repositories/RoleRepository.cs": {
+    "mtime": 1794507621.7755406,
+    "seen": 1794508142.450369,
+    "ast_hash": "2451b6e7ed77eb48af376cae7fdbf586",
+    "semantic_hash": ""
+  },
+  "DAL/Repositories/UserRoleRepository.cs": {
+    "mtime": 1794507621.7789598,
+    "seen": 1794508142.4503765,
+    "ast_hash": "761eb4289f121a3fcdbd6b67352b32ea",
+    "semantic_hash": ""
+  },
+  "Domain/Pages/IPageRepository.cs": {
+    "mtime": 1794507621.7593155,
+    "seen": 1794508142.4504256,
+    "ast_hash": "e1552df6f4dc2901f139bf70ce5f358d",
+    "semantic_hash": ""
+  },
+  "Domain/Pages/Page.cs": {
+    "mtime": 1794507621.7572753,
+    "seen": 1794508142.4504266,
+    "ast_hash": "ece473d9e21789bafbcae20b6c9774bd",
+    "semantic_hash": ""
+  },
+  "Domain/Pages/PageDTO.cs": {
+    "mtime": 1794507621.7583158,
+    "seen": 1794508142.4504275,
+    "ast_hash": "d99a8bb5800ddc731f3c099a0afc0aa8",
+    "semantic_hash": ""
+  },
+  "Domain/RolePermissions/IRolePermissionRepository.cs": {
+    "mtime": 1794507621.7627497,
+    "seen": 1794508142.450463,
+    "ast_hash": "fc15234cb5861cab1a9ed960876d38b8",
+    "semantic_hash": ""
+  },
+  "Domain/RolePermissions/RolePermission.cs": {
+    "mtime": 1794507621.7603152,
+    "seen": 1794508142.450464,
+    "ast_hash": "7ebc15c3b857befaeeceb35157bb1ba1",
+    "semantic_hash": ""
+  },
+  "Domain/Roles/IRoleRepository.cs": {
+    "mtime": 1794507621.7562697,
+    "seen": 1794508142.4504652,
+    "ast_hash": "a01a4af1eb1e105cdecdd833823aa85b",
+    "semantic_hash": ""
+  },
+  "Domain/Roles/Role.cs": {
+    "mtime": 1794507621.7535572,
+    "seen": 1794508142.4504664,
+    "ast_hash": "7eb2b83f3553e73d6bb9a9b5a2b3823f",
+    "semantic_hash": ""
+  },
+  "Domain/Roles/RoleDTO.cs": {
+    "mtime": 1794507621.7549222,
+    "seen": 1794508142.450467,
+    "ast_hash": "12bb4846fd6eac064b079322aca8d2b4",
+    "semantic_hash": ""
+  },
+  "Domain/UserRoles/IUserRoleRepository.cs": {
+    "mtime": 1794507621.7693846,
+    "seen": 1794508142.4504824,
+    "ast_hash": "30e2722035e2c10786b094d5b2ff9aad",
+    "semantic_hash": ""
+  },
+  "Domain/UserRoles/UserAccess.cs": {
+    "mtime": 1794507621.7683148,
+    "seen": 1794508142.4504836,
+    "ast_hash": "343b4345736f5c6a7225ed765a98fa4a",
+    "semantic_hash": ""
+  },
+  "Domain/UserRoles/UserRole.cs": {
+    "mtime": 1794507621.7647493,
+    "seen": 1794508142.4504843,
+    "ast_hash": "818f4049bac64d0ec5f92bca60050baa",
+    "semantic_hash": ""
+  },
+  "Domain/UserRoles/UserRoleDTO.cs": {
+    "mtime": 1794507621.7660182,
+    "seen": 1794508142.4504852,
+    "ast_hash": "6f7c009bcf13d95e3f4241b8e88c7d34",
+    "semantic_hash": ""
+  },
+  "Application/Users/GetMe/GetMeHandler.cs": {
+    "mtime": 1794530818.547512,
+    "seen": 1794531260.608342,
+    "ast_hash": "24b25f90d21cbe77b79c5fa49635ec1f",
+    "semantic_hash": ""
+  },
+  "Application/Users/GetMe/GetMeQuery.cs": {
+    "mtime": 1794530818.547512,
+    "seen": 1794531260.6083453,
+    "ast_hash": "3fdfe50c39037b9cc4576c405ed9efac",
+    "semantic_hash": ""
+  },
+  "Application/Users/GetPermissions/GetPermissionsHandler.cs": {
+    "mtime": 1794530818.5495121,
+    "seen": 1794531260.608349,
+    "ast_hash": "b3bc8b4d94aa055cba47e8f6d0b89e10",
+    "semantic_hash": ""
+  },
+  "Application/Users/GetPermissions/GetPermissionsQuery.cs": {
+    "mtime": 1794530818.548512,
+    "seen": 1794531260.608352,
+    "ast_hash": "94f9c8d452ac93eb4f9582d46f8d959c",
+    "semantic_hash": ""
+  },
+  "Application/Users/Refresh/RefreshTokenCommand.cs": {
+    "mtime": 1794530818.5515141,
+    "seen": 1794531260.6083732,
+    "ast_hash": "61ee3f70448ced910d4223f04fb60d44",
+    "semantic_hash": ""
+  },
+  "Application/Users/Refresh/RefreshTokenHandler.cs": {
+    "mtime": 1794534792.5740893,
+    "seen": 1794535885.7583883,
+    "ast_hash": "429aa3dc0ec97f5953194323631d9e1b",
+    "semantic_hash": ""
+  },
+  "Domain/UserRoles/PermissionsDTO.cs": {
+    "mtime": 1794530818.546494,
+    "seen": 1794531260.6089513,
+    "ast_hash": "7a43e643ec0a4977cc7e06336d9ae336",
+    "semantic_hash": ""
+  },
+  "Domain/Users/SessionUserDTO.cs": {
+    "mtime": 1794530818.5444858,
+    "seen": 1794531260.6089668,
+    "ast_hash": "f17cd31b05b118633bc5d56d89a893f1",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatements/Recompose/RecomposeBillingStatementCommand.cs": {
+    "mtime": 1794544733.2495904,
+    "seen": 1794544812.6326883,
+    "ast_hash": "d13ebcbb17dda239f26f25648508ad84",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatements/Recompose/RecomposeBillingStatementHandler.cs": {
+    "mtime": 1794547360.4909847,
+    "seen": 1794548129.6560757,
+    "ast_hash": "883c86f353aaa263cb35054cee51994b",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatements/Recompose/RecomposeBillingStatementValidator.cs": {
+    "mtime": 1794544734.290057,
+    "seen": 1794544812.6326907,
+    "ast_hash": "9b309478f010ad2e1656b5c20429c4ac",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/BillingStatementPdfController.cs": {
+    "mtime": 1794547573.3368704,
+    "seen": 1794548129.6559331,
+    "ast_hash": "12d95dc4ee20921758dadae3554baec5",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Controllers/InvoicePdfController.cs": {
+    "mtime": 1794547577.2645428,
+    "seen": 1794548129.6559505,
+    "ast_hash": "9e9324fd4b0a67d3b68cc0f9e839a7cc",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Services/PdfStorage.cs": {
+    "mtime": 1794547405.7069604,
+    "seen": 1794548129.6559784,
+    "ast_hash": "4409b455e5971ca41f5fd7c3b81ad104",
+    "semantic_hash": ""
+  },
+  "ApiPanelRodriguezZapata/Settings/PdfSetting.cs": {
+    "mtime": 1794547402.6124442,
+    "seen": 1794548129.6559844,
+    "ast_hash": "a6786f047bde8b84dd061cc2be201e0a",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatements/AttachPdf/AttachBillingStatementPdfCommand.cs": {
+    "mtime": 1794547529.978037,
+    "seen": 1794548129.6560402,
+    "ast_hash": "7a1e995b5c68fbb7f88d465cdb2a227c",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatements/AttachPdf/AttachBillingStatementPdfHandler.cs": {
+    "mtime": 1794547529.9825897,
+    "seen": 1794548129.6560416,
+    "ast_hash": "db79da30d3ed8476333fa2ecb3cf9192",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatements/AttachPdf/AttachBillingStatementPdfValidator.cs": {
+    "mtime": 1794547529.9805467,
+    "seen": 1794548129.656043,
+    "ast_hash": "dd8ebf1b0ea86325a390a050c26c65a5",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatements/Export/ExportBillingStatementHandler.cs": {
+    "mtime": 1794547047.2139082,
+    "seen": 1794548129.656058,
+    "ast_hash": "0219ca164067e34392164b018c8788fd",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatements/Export/ExportBillingStatementQuery.cs": {
+    "mtime": 1794547010.4680433,
+    "seen": 1794548129.656059,
+    "ast_hash": "bcbe5696e9ec71eee88c5a4e4ba38521",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatements/Export/ExportBillingStatementValidator.cs": {
+    "mtime": 1794547012.675101,
+    "seen": 1794548129.6560605,
+    "ast_hash": "f673b9309e16e18638a2a8181cc25639",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatements/GetPdf/GetBillingStatementPdfHandler.cs": {
+    "mtime": 1794547529.9936278,
+    "seen": 1794548129.656069,
+    "ast_hash": "6c42a52ebf5a3f4260e39629d41dc371",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatements/GetPdf/GetBillingStatementPdfQuery.cs": {
+    "mtime": 1794547529.9896028,
+    "seen": 1794548129.656071,
+    "ast_hash": "e16a62bd5b7820019eccfde4d4561533",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatements/GetPdf/GetBillingStatementPdfValidator.cs": {
+    "mtime": 1794547529.9911134,
+    "seen": 1794548129.6560724,
+    "ast_hash": "99c2560cd8f19fcf766315a86fec13e4",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatements/RemovePdf/RemoveBillingStatementPdfCommand.cs": {
+    "mtime": 1794547529.9845967,
+    "seen": 1794548129.6560786,
+    "ast_hash": "94a7b1fdcd01e25464a6159cd5c39041",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatements/RemovePdf/RemoveBillingStatementPdfHandler.cs": {
+    "mtime": 1794547529.9886022,
+    "seen": 1794548129.6560798,
+    "ast_hash": "52680346591b5f66e971b1c175677f09",
+    "semantic_hash": ""
+  },
+  "Application/BillingStatements/RemovePdf/RemoveBillingStatementPdfValidator.cs": {
+    "mtime": 1794547529.986601,
+    "seen": 1794548129.6560812,
+    "ast_hash": "71be9cfb009965dd02683f13115c730c",
+    "semantic_hash": ""
+  },
+  "Application/IServices/IPdfStorage.cs": {
+    "mtime": 1794547400.110998,
+    "seen": 1794548129.6561744,
+    "ast_hash": "379b793bfea49e5c11bf9f231876290e",
+    "semantic_hash": ""
+  },
+  "Application/Invoices/AttachPdf/AttachInvoicePdfCommand.cs": {
+    "mtime": 1794547529.9976642,
+    "seen": 1794548129.6562173,
+    "ast_hash": "60094fc9efd9e74370a37c5cbc9fb6ff",
+    "semantic_hash": ""
+  },
+  "Application/Invoices/AttachPdf/AttachInvoicePdfHandler.cs": {
+    "mtime": 1794547530.008705,
+    "seen": 1794548129.6562185,
+    "ast_hash": "b7cbb169c2e1438191876307da2aacb1",
+    "semantic_hash": ""
+  },
+  "Application/Invoices/AttachPdf/AttachInvoicePdfValidator.cs": {
+    "mtime": 1794547530.001175,
+    "seen": 1794548129.65622,
+    "ast_hash": "800ecfad64d9db428029ad403849dc54",
+    "semantic_hash": ""
+  },
+  "Application/Invoices/GetPdf/GetInvoicePdfHandler.cs": {
+    "mtime": 1794547530.019263,
+    "seen": 1794548129.656236,
+    "ast_hash": "fa849a7e1f4f69e7a31bc9bf25d88123",
+    "semantic_hash": ""
+  },
+  "Application/Invoices/GetPdf/GetInvoicePdfQuery.cs": {
+    "mtime": 1794547530.016263,
+    "seen": 1794548129.6562374,
+    "ast_hash": "cafd2b83a4abe461323ff773bb09b71f",
+    "semantic_hash": ""
+  },
+  "Application/Invoices/GetPdf/GetInvoicePdfValidator.cs": {
+    "mtime": 1794547530.0182629,
+    "seen": 1794548129.6562386,
+    "ast_hash": "f8b4ad8e8868ae901acf4e8501e8c314",
+    "semantic_hash": ""
+  },
+  "Application/Invoices/RemovePdf/RemoveInvoicePdfCommand.cs": {
+    "mtime": 1794547530.0112123,
+    "seen": 1794548129.6562486,
+    "ast_hash": "813e5313988470e666a3ff9f800903dc",
+    "semantic_hash": ""
+  },
+  "Application/Invoices/RemovePdf/RemoveInvoicePdfHandler.cs": {
+    "mtime": 1794547530.0152645,
+    "seen": 1794548129.6562498,
+    "ast_hash": "055069fad0c0604e14ad05587dd4abb8",
+    "semantic_hash": ""
+  },
+  "Application/Invoices/RemovePdf/RemoveInvoicePdfValidator.cs": {
+    "mtime": 1794547530.0122187,
+    "seen": 1794548129.6562514,
+    "ast_hash": "7759f73a05c231e025d6fc0a434409ef",
+    "semantic_hash": ""
+  },
+  "Domain/BillingStatements/BillingStatementExcelDTO.cs": {
+    "mtime": 1794547009.120065,
+    "seen": 1794548129.6565962,
+    "ast_hash": "c87347771b15d652e6ecd63405cc0deb",
+    "semantic_hash": ""
+  },
+  "Domain/BillingStatements/BillingStatementPdfDTO.cs": {
+    "mtime": 1794547529.9956644,
+    "seen": 1794548129.6565976,
+    "ast_hash": "52557f03fbe2b4f58b7fb5fa912ee088",
+    "semantic_hash": ""
+  },
+  "Domain/Invoices/InvoicePdfDTO.cs": {
+    "mtime": 1794547530.0218897,
+    "seen": 1794548129.6566308,
+    "ast_hash": "2be6761ef3f0244e2944660f6224de79",
+    "semantic_hash": ""
+  }
+}

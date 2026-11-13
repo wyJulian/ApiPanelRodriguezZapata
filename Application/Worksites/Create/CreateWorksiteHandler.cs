@@ -1,0 +1,54 @@
+using Domain.Worksites;
+using FluentValidation;
+using MediatR;
+
+namespace Application.Worksites.Create
+{
+    public class CreateWorksiteHandler : IRequestHandler<CreateWorksiteCommand, WorksiteDTO>
+    {
+        private readonly IWorksiteRepository _repository;
+        private readonly IValidator<CreateWorksiteCommand> _validator;
+
+        public CreateWorksiteHandler(IWorksiteRepository repository, IValidator<CreateWorksiteCommand> validator)
+        {
+            _repository = repository;
+            _validator = validator;
+        }
+
+        public async Task<WorksiteDTO> Handle(CreateWorksiteCommand request, CancellationToken cancellationToken)
+        {
+            var validationResult = await _validator.ValidateAsync(request, cancellationToken);
+            if (!validationResult.IsValid)
+            {
+                throw new ValidationException(validationResult.Errors);
+            }
+
+            var entity = new Worksite
+            {
+                ClientId = request.ClientId,
+                Name = request.Name,
+                Location = request.Location,
+                Contact = request.Contact,
+                Phone = request.Phone,
+                Email = request.Email,
+                Status = request.Status,
+                CreatedDate = DateTime.UtcNow
+            };
+
+            var created = await _repository.AddWorksiteAsync(entity);
+            return new WorksiteDTO
+            {
+                Id = created.Id,
+                ClientId = created.ClientId,
+                Name = created.Name,
+                Location = created.Location,
+                Contact = created.Contact,
+                Phone = created.Phone,
+                Email = created.Email,
+                Status = created.Status,
+                CreatedDate = created.CreatedDate,
+                ModifiedDate = created.ModifiedDate
+            };
+        }
+    }
+}

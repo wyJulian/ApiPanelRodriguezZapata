@@ -1,0 +1,85 @@
+using Application.IServices;
+using Application.Users.Login;
+using Domain.Users;
+using FluentValidation;
+using FluentValidation.Results;
+using MediatR;
+using Microsoft.AspNetCore.Identity;
+using Domain.UserRoles;
+
+namespace Application.Users.ChangePassword
+{
+    public class ChangePasswordHandler : IRequestHandler<ChangePasswordCommand, LoginResultDTO>
+    {
+        private readonly IUserRepository _repository;
+        private readonly IUserRoleRepository _userRoleRepository;
+        private readonly IPasswordHasher<User> _hasher;
+        private readonly ITokenService _tokens;
+        private readonly IValidator<ChangePasswordCommand> _validator;
+
+        public ChangePasswordHandler(IUserRepository repository, IUserRoleRepository userRoleRepository, IPasswordHasher<User> hasher, ITokenService tokens, IValidator<ChangePasswordCommand> validator)
+        {
+            _repository = repository;
+            _userRoleRepository = userRoleRepository;
+            _hasher = hasher;
+            _tokens = tokens;
+            _validator = validator;
+        }
+
+        public async Task<LoginResultDTO> Handle(ChangePasswordCommand request, CancellationToken cancellationToken)
+        {
+            var validationResult = await _validator.ValidateAsync(request, cancellationToken);
+            if (!validationResult.IsValid)
+            {
+                throw new ValidationException(validationResult.Errors);
+            }
+
+            var user = await _repository.GetUserByIdAsync(request.CurrentUserId);
+            if (user == null)
+            {
+                return new LoginResultDTO { Error = "The account does not exist." };
+            }
+
+            if (AccountLock.IsLocked(user))
+            {
+                return new LoginResultDTO { IsLocked = true, Error = "Too many failed attempts. Wait 5 minutes and try again." };
+            }
+
+            if (_hasher.VerifyHashedPassword(user, user.PasswordHash, request.CurrentPassword) == PasswordVerificationResult.Failed)
+            {
+                AccountLock.RegisterFailure(user);
+                await _repository.UpdateUserAsync(user);
+                return new LoginResultDTO { Error = "Your current password is incorrect." };
+            }
+
+            if (string.Equals(request.NewPassword, user.Email, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ValidationException([new ValidationFailure(nameof(request.NewPassword), "The password cannot be the same as the email.")]);
+            }
+
+            user.PasswordHash = _hasher.HashPassword(user, request.NewPassword);
+            user.TokenVersion++;
+            AccountLock.Reset(user);
+            user.ModifiedDate = DateTime.UtcNow;
+            await _repository.UpdateUserAsync(user);
+
+            var roles = await _userRoleRepository.GetAllUserRolesAsync(user.Id);
+            var sessionStart = DateTime.UtcNow;
+            var (token, expiresAt) = _tokens.CreateToken(user, sessionStart);
+            return new LoginResultDTO
+            {
+                Token = token,
+                ExpiresAt = expiresAt,
+                SessionEndsAt = sessionStart + _tokens.MaxSession,
+                User = new SessionUserDTO
+                {
+                    Id = user.Id,
+                    Email = user.Email,
+                    FullName = user.FullName,
+                    PhoneNumber = user.PhoneNumber,
+                    Roles = roles.Select(x => x.RoleName).ToList()
+                }
+            };
+        }
+    }
+}
