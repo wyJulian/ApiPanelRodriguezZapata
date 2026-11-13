@@ -1,3 +1,4 @@
+using Domain.AccountPayablePayments;
 using Domain.AccountsPayable;
 using FluentValidation;
 using MediatR;
@@ -7,11 +8,13 @@ namespace Application.AccountsPayable.GetById
     public class GetAccountPayableByIdHandler : IRequestHandler<GetAccountPayableByIdQuery, AccountPayableDTO?>
     {
         private readonly IAccountPayableRepository _repository;
+        private readonly IAccountPayablePaymentRepository _paymentRepository;
         private readonly IValidator<GetAccountPayableByIdQuery> _validator;
 
-        public GetAccountPayableByIdHandler(IAccountPayableRepository repository, IValidator<GetAccountPayableByIdQuery> validator)
+        public GetAccountPayableByIdHandler(IAccountPayableRepository repository, IAccountPayablePaymentRepository paymentRepository, IValidator<GetAccountPayableByIdQuery> validator)
         {
             _repository = repository;
+            _paymentRepository = paymentRepository;
             _validator = validator;
         }
 
@@ -29,6 +32,8 @@ namespace Application.AccountsPayable.GetById
                 return null;
             }
 
+            var payments = await _paymentRepository.GetAllAccountPayablePaymentsAsync(entity.Id);
+
             return new AccountPayableDTO
             {
                 Id = entity.Id,
@@ -39,6 +44,7 @@ namespace Application.AccountsPayable.GetById
                 Supplier = entity.Supplier,
                 SupplierInvoice = entity.SupplierInvoice,
                 Amount = entity.Amount,
+                PaidAmount = payments.Count > 0 ? payments.Sum(p => p.Amount) : (entity.Status == "paid" ? entity.Amount : 0m),
                 TermDays = entity.TermDays,
                 Status = entity.Status,
                 PaidDate = entity.PaidDate,

@@ -30,6 +30,7 @@ namespace Application.Users.GetMe
                 Email = user.Email,
                 FullName = user.FullName,
                 PhoneNumber = user.PhoneNumber,
+                EmailConfirmed = user.EmailConfirmed,
                 Roles = roles.Select(x => x.RoleName).ToList()
             };
         }

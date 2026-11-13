@@ -35,5 +35,49 @@ namespace ApiPanelRodriguezZapata.Services
             var token = new JwtSecurityToken(_jwt.Issuer, _jwt.Audience, claims, expires: expiresAt, signingCredentials: credentials);
             return (new JwtSecurityTokenHandler().WriteToken(token), expiresAt);
         }
+
+        public string CreateActionToken(User user, string purpose, TimeSpan lifetime)
+        {
+            var claims = new[]
+            {
+                new Claim("sub", user.Id.ToString()),
+                new Claim("email", user.Email),
+                new Claim("tv", user.TokenVersion.ToString())
+            };
+            var credentials = new SigningCredentials(new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwt.Key)), SecurityAlgorithms.HmacSha256);
+            var token = new JwtSecurityToken(_jwt.Issuer, ActionAudience(purpose), claims, expires: DateTime.UtcNow.Add(lifetime), signingCredentials: credentials);
+            return new JwtSecurityTokenHandler().WriteToken(token);
+        }
+
+        public ActionToken? ReadActionToken(string token, string purpose)
+        {
+            var parameters = new TokenValidationParameters
+            {
+                ValidateIssuer = true,
+                ValidIssuer = _jwt.Issuer,
+                ValidateAudience = true,
+                ValidAudience = ActionAudience(purpose),
+                ValidateIssuerSigningKey = true,
+                IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwt.Key)),
+                ValidateLifetime = true,
+                RequireExpirationTime = true,
+                ClockSkew = TimeSpan.FromSeconds(30)
+            };
+
+            try
+            {
+                var principal = new JwtSecurityTokenHandler { MapInboundClaims = false }.ValidateToken(token, parameters, out _);
+                var id = int.Parse(principal.FindFirst("sub")!.Value);
+                var email = principal.FindFirst("email")!.Value;
+                var version = int.Parse(principal.FindFirst("tv")!.Value);
+                return new ActionToken { UserId = id, Email = email, TokenVersion = version };
+            }
+            catch (Exception ex) when (ex is SecurityTokenException or ArgumentException or FormatException or NullReferenceException)
+            {
+                return null;
+            }
+        }
+
+        private string ActionAudience(string purpose) => $"{_jwt.Audience}:{purpose}";
     }
 }

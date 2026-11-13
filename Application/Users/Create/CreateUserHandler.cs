@@ -1,3 +1,4 @@
+using Application.IServices;
 using Domain.Users;
 using FluentValidation;
 using MediatR;
@@ -12,13 +13,15 @@ namespace Application.Users.Create
         private readonly IUserRepository _repository;
         private readonly IUserRoleRepository _userRoleRepository;
         private readonly IPasswordHasher<User> _hasher;
+        private readonly IAccountEmails _emails;
         private readonly IValidator<CreateUserCommand> _validator;
 
-        public CreateUserHandler(IUserRepository repository, IUserRoleRepository userRoleRepository, IPasswordHasher<User> hasher, IValidator<CreateUserCommand> validator)
+        public CreateUserHandler(IUserRepository repository, IUserRoleRepository userRoleRepository, IPasswordHasher<User> hasher, IAccountEmails emails, IValidator<CreateUserCommand> validator)
         {
             _repository = repository;
             _userRoleRepository = userRoleRepository;
             _hasher = hasher;
+            _emails = emails;
             _validator = validator;
         }
 
@@ -54,6 +57,7 @@ namespace Application.Users.Create
 
             var roles = await _userRoleRepository.GetAllUserRolesAsync(created.Id);
             scope.Complete();
+            await _emails.SendEmailConfirmationAsync(created);
             return new UserDTO
             {
                 Id = created.Id,

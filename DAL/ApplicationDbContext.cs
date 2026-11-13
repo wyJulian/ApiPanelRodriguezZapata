@@ -14,6 +14,7 @@ using Domain.Users;
 using Domain.Worksites;
 using Microsoft.EntityFrameworkCore;
 using Domain.BillingStatementWorksites;
+using Domain.AccountPayablePayments;
 using Domain.InvoicePayments;
 using Domain.TruckScheduledMaintenances;
 using Domain.TruckTires;
@@ -49,6 +50,7 @@ namespace DAL
         public DbSet<InvoicePayment> InvoicePayment { get; set; }
         public DbSet<Expense> Expense { get; set; }
         public DbSet<AccountPayable> AccountPayable { get; set; }
+        public DbSet<AccountPayablePayment> AccountPayablePayment { get; set; }
         public DbSet<User> User { get; set; }
         public DbSet<Role> Role { get; set; }
         public DbSet<Page> Page { get; set; }

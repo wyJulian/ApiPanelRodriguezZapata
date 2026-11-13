@@ -62,8 +62,6 @@ namespace Application.BillingStatements.AttachPdf
                 Number = updated.Number,
                 ClientId = updated.ClientId,
                 Date = updated.Date,
-                FromDate = updated.FromDate,
-                ToDate = updated.ToDate,
                 InvoiceId = updated.InvoiceId,
                 CreatedDate = updated.CreatedDate,
                 ModifiedDate = updated.ModifiedDate,

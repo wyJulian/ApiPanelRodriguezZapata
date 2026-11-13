@@ -92,8 +92,6 @@ namespace Application.BillingStatements.Recompose
             }
 
             entity.Date = request.Date;
-            entity.FromDate = request.FromDate;
-            entity.ToDate = request.ToDate;
             entity.ModifiedDate = DateTime.UtcNow;
             var updated = await _repository.UpdateBillingStatementAsync(entity);
 
@@ -105,8 +103,6 @@ namespace Application.BillingStatements.Recompose
                 Number = updated.Number,
                 ClientId = updated.ClientId,
                 Date = updated.Date,
-                FromDate = updated.FromDate,
-                ToDate = updated.ToDate,
                 InvoiceId = updated.InvoiceId,
                 CreatedDate = updated.CreatedDate,
                 ModifiedDate = updated.ModifiedDate,

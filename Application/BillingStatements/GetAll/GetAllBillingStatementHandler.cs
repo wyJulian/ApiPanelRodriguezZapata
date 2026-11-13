@@ -21,8 +21,6 @@ namespace Application.BillingStatements.GetAll
                 Number = x.Number,
                 ClientId = x.ClientId,
                 Date = x.Date,
-                FromDate = x.FromDate,
-                ToDate = x.ToDate,
                 InvoiceId = x.InvoiceId,
                 CreatedDate = x.CreatedDate,
                 ModifiedDate = x.ModifiedDate,

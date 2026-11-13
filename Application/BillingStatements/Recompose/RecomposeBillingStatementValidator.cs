@@ -31,10 +31,6 @@ namespace Application.BillingStatements.Recompose
                 }
             });
 
-            RuleFor(x => x.ToDate)
-                .GreaterThanOrEqualTo(x => x.FromDate)
-                .When(x => x.FromDate.HasValue && x.ToDate.HasValue);
-
             RuleFor(x => x.Trips)
                 .NotEmpty()
                 .WithMessage("The BillingStatement must have at least one Trip.");

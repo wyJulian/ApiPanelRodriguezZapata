@@ -429,8 +429,6 @@ namespace ApiPanelRodriguezZapata.Services
                         Number = number.Value,
                         ClientId = clientId,
                         Date = Date(d.Data, "fecha") ?? DateOnly.FromDateTime(now),
-                        FromDate = Date(d.Data, "desde"),
-                        ToDate = Date(d.Data, "hasta"),
                         LegacyId = Legacy(d.Id),
                         CreatedDate = now
                     };

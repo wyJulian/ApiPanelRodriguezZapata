@@ -4,6 +4,7 @@ using Application.BillingStatements.Delete;
 using Application.BillingStatements.Export;
 using Application.BillingStatements.GetAll;
 using Application.BillingStatements.GetById;
+using Application.BillingStatements.Merge;
 using Application.BillingStatements.Recompose;
 using Application.BillingStatements.Update;
 using Domain.BillingStatements;
@@ -110,6 +111,29 @@ namespace ApiPanelRodriguezZapata.Controllers
                 }
 
                 return File(file.Content, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", file.FileName);
+            }
+            catch (ValidationException ex)
+            {
+                return BadRequest(ex.Errors.Select(e => new { e.PropertyName, e.ErrorMessage, e.ErrorCode }));
+            }
+        }
+
+        [HttpPost("merge", Name = "MergeBillingStatementAsync")]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<BillingStatementDTO>> MergeBillingStatementAsync([FromBody] MergeBillingStatementCommand command)
+        {
+            try
+            {
+                var merged = await _sender.Send(command);
+                if (merged == null)
+                {
+                    return NotFound();
+                }
+
+                return Ok(merged);
             }
             catch (ValidationException ex)
             {
