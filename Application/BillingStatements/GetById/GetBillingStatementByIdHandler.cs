@@ -35,8 +35,6 @@ namespace Application.BillingStatements.GetById
                 Number = entity.Number,
                 ClientId = entity.ClientId,
                 Date = entity.Date,
-                FromDate = entity.FromDate,
-                ToDate = entity.ToDate,
                 InvoiceId = entity.InvoiceId,
                 CreatedDate = entity.CreatedDate,
                 ModifiedDate = entity.ModifiedDate,

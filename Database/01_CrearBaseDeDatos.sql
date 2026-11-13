@@ -292,8 +292,6 @@ CREATE TABLE [Operations].[BillingStatement] (
     [Number] int NOT NULL,
     [ClientId] int NOT NULL,
     [Date] date NOT NULL,
-    [FromDate] date NULL,
-    [ToDate] date NULL,
     [InvoiceId] int NULL,
     [LegacyId] nvarchar(20) NULL,
     [CreatedDate] datetime2 NOT NULL,
@@ -407,6 +405,22 @@ CREATE INDEX [IX_AccountPayable_TruckId] ON [Finance].[AccountPayable] ([TruckId
 CREATE INDEX [IX_AccountPayable_ExpenseId] ON [Finance].[AccountPayable] ([ExpenseId]);
 CREATE INDEX [IX_AccountPayable_WorksiteId] ON [Finance].[AccountPayable] ([WorksiteId]);
 CREATE INDEX [IX_AccountPayable_LegacyId] ON [Finance].[AccountPayable] ([LegacyId]);
+GO
+
+IF OBJECT_ID('Finance.AccountPayablePayment', 'U') IS NULL
+CREATE TABLE [Finance].[AccountPayablePayment] (
+    [Id] int IDENTITY(1,1) NOT NULL CONSTRAINT [PK_AccountPayablePayment] PRIMARY KEY,
+    [AccountPayableId] int NOT NULL,
+    [ExpenseId] int NOT NULL,
+    [Date] date NOT NULL,
+    [Amount] decimal(18,2) NOT NULL,
+    [CreatedDate] datetime2 NOT NULL,
+    [ModifiedDate] datetime2 NULL
+);
+GO
+
+CREATE INDEX [IX_AccountPayablePayment_AccountPayableId] ON [Finance].[AccountPayablePayment] ([AccountPayableId]);
+CREATE INDEX [IX_AccountPayablePayment_ExpenseId] ON [Finance].[AccountPayablePayment] ([ExpenseId]);
 GO
 
 IF OBJECT_ID('Accounts.User', 'U') IS NULL

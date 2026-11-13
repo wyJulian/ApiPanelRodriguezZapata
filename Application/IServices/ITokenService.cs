@@ -7,5 +7,9 @@ namespace Application.IServices
         TimeSpan MaxSession { get; }
 
         (string Token, DateTime ExpiresAt) CreateToken(User user, DateTime sessionStart);
+
+        string CreateActionToken(User user, string purpose, TimeSpan lifetime);
+
+        ActionToken? ReadActionToken(string token, string purpose);
     }
 }

@@ -1,3 +1,4 @@
+using Domain.AccountPayablePayments;
 using Domain.AccountsPayable;
 using Domain.Expenses;
 using Domain.Maintenances;
@@ -13,9 +14,11 @@ namespace Application.Expenses.Delete
         private readonly IValidator<DeleteExpenseCommand> _validator;
         private readonly IMaintenanceRepository _maintenanceRepository;
         private readonly IAccountPayableRepository _accountPayableRepository;
+        private readonly IAccountPayablePaymentRepository _paymentRepository;
 
-        public DeleteExpenseHandler(IExpenseRepository repository, IValidator<DeleteExpenseCommand> validator, IMaintenanceRepository maintenanceRepository, IAccountPayableRepository accountPayableRepository)
+        public DeleteExpenseHandler(IExpenseRepository repository, IValidator<DeleteExpenseCommand> validator, IMaintenanceRepository maintenanceRepository, IAccountPayableRepository accountPayableRepository, IAccountPayablePaymentRepository paymentRepository)
         {
+            _paymentRepository = paymentRepository;
             _repository = repository;
             _validator = validator;
             _maintenanceRepository = maintenanceRepository;
@@ -36,6 +39,24 @@ namespace Application.Expenses.Delete
             }
 
             using var scope = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled);
+
+            var affected = (await _paymentRepository.GetAllAccountPayablePaymentsAsync(expenseId: request.Id)).Select(x => x.AccountPayableId).Distinct().ToList();
+            await _paymentRepository.DeleteByExpenseIdAsync(request.Id);
+            foreach (var payableId in affected)
+            {
+                var payable = await _accountPayableRepository.GetAccountPayableByIdAsync(payableId);
+                if (payable == null || payable.Status != "paid")
+                {
+                    continue;
+                }
+
+                if (await _paymentRepository.SumByAccountPayableIdAsync(payableId) < payable.Amount)
+                {
+                    payable.Status = "pending";
+                    payable.ModifiedDate = DateTime.UtcNow;
+                    await _accountPayableRepository.UpdateAccountPayableAsync(payable);
+                }
+            }
 
             await _maintenanceRepository.ClearByExpenseIdAsync(request.Id);
             await _accountPayableRepository.ClearByExpenseIdAsync(request.Id);

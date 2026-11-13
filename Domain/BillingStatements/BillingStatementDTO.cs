@@ -6,8 +6,6 @@ namespace Domain.BillingStatements
         public int Number { get; set; }
         public int ClientId { get; set; }
         public DateOnly Date { get; set; }
-        public DateOnly? FromDate { get; set; }
-        public DateOnly? ToDate { get; set; }
         public int? InvoiceId { get; set; }
         public DateTime CreatedDate { get; set; }
         public DateTime? ModifiedDate { get; set; }

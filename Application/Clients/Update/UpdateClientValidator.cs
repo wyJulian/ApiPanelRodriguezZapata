@@ -26,7 +26,9 @@ namespace Application.Clients.Update
                 .MaximumLength(30);
 
             RuleFor(x => x.Email)
-                .MaximumLength(150);
+                .MaximumLength(150)
+                .EmailAddress().WithMessage("The email is not valid.")
+                .When(x => !string.IsNullOrWhiteSpace(x.Email));
         }
     }
 }

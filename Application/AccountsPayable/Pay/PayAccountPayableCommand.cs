@@ -7,5 +7,6 @@ namespace Application.AccountsPayable.Pay
     {
         public int Id { get; set; }
         public DateOnly PaidDate { get; set; }
+        public decimal? Amount { get; set; }
     }
 }
