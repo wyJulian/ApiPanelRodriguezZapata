@@ -41,6 +41,8 @@ using Domain.UserRoles;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = 12 * 1024 * 1024);
+
 builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("SqlConnection")));
 
 builder.Services.AddScoped<ICompanyRepository, CompanyRepository>();
@@ -107,6 +109,11 @@ if (string.IsNullOrWhiteSpace(email.Password))
 }
 else
 {
+    if (string.IsNullOrWhiteSpace(email.User))
+    {
+        throw new InvalidOperationException("Email:User is missing. It is the account that sends the emails; set it with user-secrets or an environment variable.");
+    }
+
     builder.Services.AddScoped<IEmailSender, GmailEmailSender>();
 }
 
@@ -118,6 +125,12 @@ var frontend = builder.Configuration.GetSection("Frontend").Get<FrontendSetting>
 if (!Uri.TryCreate(frontend.BaseUrl, UriKind.Absolute, out var frontendUrl) || (frontendUrl.Scheme != Uri.UriSchemeHttps && !builder.Environment.IsDevelopment()))
 {
     throw new InvalidOperationException("Frontend:BaseUrl must be an absolute URL (https outside development). Set it in appsettings or an environment variable.");
+}
+
+var corsOrigins = builder.Configuration.GetSection("Cors:Origins").Get<string[]>() ?? [];
+if (!builder.Environment.IsDevelopment() && !corsOrigins.Any(x => x.StartsWith("https://", StringComparison.OrdinalIgnoreCase)))
+{
+    throw new InvalidOperationException("Cors:Origins needs at least one https origin (the address of the front). Set Cors__Origins__0 in an environment variable.");
 }
 
 builder.Services.AddScoped<IAccountEmails, AccountEmails>();
@@ -145,6 +158,15 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
         options.Events = new JwtBearerEvents
         {
+            OnMessageReceived = context =>
+            {
+                if (string.IsNullOrEmpty(context.Request.Headers.Authorization) && context.Request.Cookies.TryGetValue(SessionCookie.Name, out var cookie))
+                {
+                    context.Token = cookie;
+                }
+
+                return Task.CompletedTask;
+            },
             OnTokenValidated = async context =>
             {
                 var users = context.HttpContext.RequestServices.GetRequiredService<IUserRepository>();
@@ -195,11 +217,15 @@ builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy
     .WithOrigins(builder.Configuration.GetSection("Cors:Origins").Get<string[]>() ?? [])
     .AllowAnyHeader()
     .AllowAnyMethod()
+    .AllowCredentials()
     .WithExposedHeaders("Content-Disposition")));
 
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(context => RateLimitPartition.GetFixedWindowLimiter(
+        context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 300, Window = TimeSpan.FromMinutes(1) }));
     options.AddPolicy("auth", context => RateLimitPartition.GetFixedWindowLimiter(
         context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
         _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(1) }));
@@ -248,6 +274,20 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseCors();
+
+app.Use(async (context, next) =>
+{
+    var request = context.Request;
+    var changesData = !HttpMethods.IsGet(request.Method) && !HttpMethods.IsHead(request.Method) && !HttpMethods.IsOptions(request.Method) && !HttpMethods.IsTrace(request.Method);
+    if (changesData && request.Cookies.ContainsKey(SessionCookie.Name) && string.IsNullOrEmpty(request.Headers.Authorization) && request.Headers[SessionCookie.RequestedWithHeader] != SessionCookie.RequestedWithValue)
+    {
+        context.Response.StatusCode = StatusCodes.Status403Forbidden;
+        await context.Response.WriteAsJsonAsync(new { error = "The request is missing the required header." });
+        return;
+    }
+
+    await next();
+});
 
 app.Use(async (context, next) =>
 {
