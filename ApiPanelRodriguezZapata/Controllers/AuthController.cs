@@ -1,4 +1,5 @@
 using Application.IServices;
+using ApiPanelRodriguezZapata.Services;
 using Application.Users.ChangePassword;
 using Application.Users.ConfirmEmail;
 using Application.Users.ForgotPassword;
@@ -26,10 +27,23 @@ namespace ApiPanelRodriguezZapata.Controllers
     public class AuthController : ControllerBase
     {
         private readonly ISender _sender;
+        private readonly bool _secureCookie;
 
-        public AuthController(ISender sender)
+        public AuthController(ISender sender, IWebHostEnvironment environment)
         {
             _sender = sender;
+            _secureCookie = !environment.IsDevelopment();
+        }
+
+        private ActionResult<LoginResultDTO> StartSession(LoginResultDTO result)
+        {
+            SessionCookie.Append(Response, result.Token!, result.ExpiresAt ?? DateTime.UtcNow, _secureCookie);
+            if (Request.Headers[SessionCookie.RequestedWithHeader] == SessionCookie.RequestedWithValue)
+            {
+                result.Token = null;
+            }
+
+            return Ok(result);
         }
 
         private int CurrentUserId => int.Parse(User.FindFirst("sub")!.Value);
@@ -51,7 +65,12 @@ namespace ApiPanelRodriguezZapata.Controllers
                     return StatusCode(StatusCodes.Status429TooManyRequests, new { error = result.Error });
                 }
 
-                return result.Token == null ? Unauthorized(new { error = result.Error }) : Ok(result);
+                if (result.Token == null)
+                {
+                    return Unauthorized(new { error = result.Error });
+                }
+
+                return StartSession(result);
             }
             catch (ValidationException ex)
             {
@@ -85,7 +104,12 @@ namespace ApiPanelRodriguezZapata.Controllers
         {
             DateTime? sessionStart = long.TryParse(User.FindFirst("sat")?.Value, out var seconds) ? DateTimeOffset.FromUnixTimeSeconds(seconds).UtcDateTime : null;
             var result = await _sender.Send(new RefreshTokenCommand { CurrentUserId = CurrentUserId, SessionStart = sessionStart });
-            return result.Token == null ? Unauthorized(new { error = result.Error, code = "session_max_age" }) : Ok(result);
+            if (result.Token == null)
+            {
+                return Unauthorized(new { error = result.Error, code = "session_max_age" });
+            }
+
+            return StartSession(result);
         }
 
         [HttpPost("change-password", Name = "ChangePasswordAsync")]
@@ -105,7 +129,12 @@ namespace ApiPanelRodriguezZapata.Controllers
                     return StatusCode(StatusCodes.Status429TooManyRequests, new { error = result.Error });
                 }
 
-                return result.Token == null ? BadRequest(new { error = result.Error }) : Ok(result);
+                if (result.Token == null)
+                {
+                    return BadRequest(new { error = result.Error });
+                }
+
+                return StartSession(result);
             }
             catch (ValidationException ex)
             {
@@ -204,6 +233,16 @@ namespace ApiPanelRodriguezZapata.Controllers
         public async Task<ActionResult> LogoutAllAsync()
         {
             await _sender.Send(new LogoutAllCommand { CurrentUserId = CurrentUserId });
+            SessionCookie.Delete(Response, _secureCookie);
+            return NoContent();
+        }
+
+        [AllowAnonymous]
+        [HttpPost("logout", Name = "LogoutAsync")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        public ActionResult LogoutAsync()
+        {
+            SessionCookie.Delete(Response, _secureCookie);
             return NoContent();
         }
     }
