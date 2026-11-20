@@ -5,7 +5,7 @@ Segundo corte: 2026-11-13 (el primero fue el 2026-11-11). Este corte deja la apl
 ## ANTES: lo que ya está hecho y verificado
 
 ### API (carpeta `ApiPanelRodriguezZapata`)
-- 19 tablas con scripts manuales en `Database/`, 18 CRUD protegidos con `[Authorize]`, login con JWT de 15 minutos, registro, usuarios, roles, bloqueo por intentos y límite de peticiones.
+- 19 tablas con scripts manuales que se entregan en el chat (no hay scripts en el repositorio), 18 CRUD protegidos con `[Authorize]`, login con JWT de 15 minutos, registro, usuarios, roles, bloqueo por intentos y límite de peticiones.
 - Códigos estables en los 401 (`token_missing`, `token_duplicated_bearer`, `token_expired`, `session_invalid`, `token_invalid`).
 - CORS por configuración (`Cors:Origins`) y probado desde el navegador sin proxy.
 - Correcciones de reglas: la violación de un índice único responde 400 en lugar de 500; los borrados con varios pasos van en una transacción y se revierten si algo falla.
@@ -110,7 +110,7 @@ Siguiente paso: lo que falta del bloque B (editar relación sin factura y editar
 
 **Camino a producción** (se empieza cuando el product owner apruebe; el servidor será un VPS con disco fijo):
 1. **Control de versiones.** Hoy no hay: no se puede volver atrás ni comparar. `git init` en las dos carpetas, con `.gitignore` (bin, obj, `.vs`, `node_modules`, `dist`, secretos y `graphify-out` si se decide) y un primer commit que fije este corte.
-2. **Script de instalación de la base.** Los scripts de `Role`, `Page`, `RolePermission`, `UserRole` (esquema `Accounts`), el borrado de `Accounts.User.Role` y las columnas `PdfPath` y `PdfName` se corrieron a mano desde el chat y no están en `Database/` (solo están `01`, `02` y `03`). Hay que consolidarlos en un orden único, junto con los datos iniciales: el rol Administrador (`IsSystem`) y las 15 páginas del catálogo. Acordar dónde guardarlos, porque la regla es no crear archivos SQL en el proyecto sin pedirlo.
+2. **Script de instalación de la base.** Los scripts de `Role`, `Page`, `RolePermission`, `UserRole` (esquema `Accounts`), el borrado de `Accounts.User.Role` y las columnas `PdfPath` y `PdfName` se corrieron a mano desde el chat. La carpeta `Database/` se borró del repositorio el 2026-11-19 (los scripts no se guardan en los proyectos). Para el servidor, el script único se genera desde el modelo de EF con `dotnet ef dbcontext script` y se entrega en el chat. Hay que consolidarlos en un orden único, junto con los datos iniciales: el rol Administrador (`IsSystem`) y las 15 páginas del catálogo. Acordar dónde guardarlos, porque la regla es no crear archivos SQL en el proyecto sin pedirlo.
 3. **Configuración del servidor, por variables de entorno:** `ConnectionStrings:SqlConnection` (SQL Server real, no LocalDB), `Jwt:Key` (aleatoria, de 32 caracteres o más), `Pdfs:RootPath` (carpeta fuera de la aplicación, con permisos solo para el servicio), `Cors:Origins` con el dominio real. En el front, la URL real en `environment.ts`.
 4. **Red:** HTTPS, cabeceras reenviadas detrás del proxy y el dominio.
 5. **Primera cuenta:** con `--create-user` (rol Administrador); el resto desde Usuarios.
@@ -209,7 +209,7 @@ Por hacer:
 ## Reglas de trabajo
 - Seguir el patrón de cinemaback: capas `Domain` / `DAL` / `Application` / `API`; DTO dentro del handler; reglas dentro del validator; sin Mappers, sin clases de reglas, sin llaves foráneas; controllers delgados con `[Authorize]`; nombres en inglés.
 - Cero comentarios en el código (C#, TypeScript, HTML, CSS, SQL).
-- Los cambios de tabla van en scripts SQL numerados en `Database/`; el usuario los ejecuta. Nunca se toca la base real.
+- Los cambios de tabla se entregan como SQL en el chat; el usuario los ejecuta. Nunca se agregan scripts a los proyectos ni se toca la base real.
 - Se verifica siempre con una base y una API temporales (LocalDB `PZTest`, base `PanelRZ_e2e`, puerto 5199) que se borran al terminar, incluidos los archivos `PanelRZ_e2e*.mdf` y `.ldf` de la carpeta del usuario. Nunca se detiene la API que el usuario tenga corriendo.
 - Cargar la skill que corresponda al empezar cada etapa.
 - Todo el front: cada página con su `.ts`, `.html` y `.css`.
