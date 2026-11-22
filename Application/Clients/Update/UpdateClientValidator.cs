@@ -11,13 +11,13 @@ namespace Application.Clients.Update
         {
             _repository = repository;
 
-            RuleFor(x => x.Id).GreaterThan(0).WithMessage("Client ID must be greater than 0.");
+            RuleFor(x => x.Id).GreaterThan(0).WithMessage("El código no es válido.");
 
             RuleFor(x => x.Name)
                 .NotEmpty()
                 .MaximumLength(150)
                 .MustAsync(async (cmd, v, ct) => !await _repository.ExistsByNameAsync(v, cmd.Id))
-                .WithMessage(x => $"A Client with Name '{x.Name}' already exists.");
+                .WithMessage(x => $"Ya existe un cliente con el nombre '{x.Name}'.");
 
             RuleFor(x => x.TaxId)
                 .MaximumLength(30);
@@ -27,7 +27,7 @@ namespace Application.Clients.Update
 
             RuleFor(x => x.Email)
                 .MaximumLength(150)
-                .EmailAddress().WithMessage("The email is not valid.")
+                .EmailAddress().WithMessage("El correo no es válido.")
                 .When(x => !string.IsNullOrWhiteSpace(x.Email));
         }
     }

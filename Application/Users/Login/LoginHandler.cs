@@ -9,7 +9,7 @@ namespace Application.Users.Login
 {
     public class LoginHandler : IRequestHandler<LoginCommand, LoginResultDTO>
     {
-        private const string BadCredentials = "Incorrect email or password.";
+        private const string BadCredentials = "Correo o contraseña incorrectos.";
 
         private readonly IUserRepository _repository;
         private readonly IUserRoleRepository _userRoleRepository;
@@ -43,7 +43,7 @@ namespace Application.Users.Login
 
             if (AccountLock.IsLocked(user))
             {
-                return new LoginResultDTO { IsLocked = true, Error = "Too many failed attempts. Wait 5 minutes and try again." };
+                return new LoginResultDTO { IsLocked = true, Error = "Demasiados intentos fallidos. Espera 5 minutos e inténtalo de nuevo." };
             }
 
             var verification = _hasher.VerifyHashedPassword(user, user.PasswordHash, request.Password);

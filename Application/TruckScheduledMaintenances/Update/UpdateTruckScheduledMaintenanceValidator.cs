@@ -12,12 +12,12 @@ namespace Application.TruckScheduledMaintenances.Update
         {
             _truckRepository = truckRepository;
 
-            RuleFor(x => x.Id).GreaterThan(0).WithMessage("TruckScheduledMaintenance ID must be greater than 0.");
+            RuleFor(x => x.Id).GreaterThan(0).WithMessage("El código no es válido.");
 
             RuleFor(x => x.TruckId)
                 .GreaterThan(0)
                 .MustAsync(async (id, ct) => await _truckRepository.GetTruckByIdAsync(id) != null)
-                .WithMessage(x => $"The Truck record {x.TruckId} does not exist.");
+                .WithMessage(x => $"No se encontró la volqueta (código {x.TruckId}).");
 
             RuleFor(x => x.Activity)
                 .NotEmpty()

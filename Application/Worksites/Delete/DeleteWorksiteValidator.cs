@@ -23,14 +23,14 @@ namespace Application.Worksites.Delete
             _expenseRepository = expenseRepository;
             _accountPayableRepository = accountPayableRepository;
 
-            RuleFor(x => x.Id).GreaterThan(0).WithMessage("Worksite ID must be greater than 0.");
+            RuleFor(x => x.Id).GreaterThan(0).WithMessage("El código no es válido.");
 
             RuleFor(x => x.Id).CustomAsync(async (id, context, ct) =>
             {
                 var total = await _tripRepository.CountByWorksiteIdAsync(id);
                 if (total > 0)
                 {
-                    context.AddFailure(new ValidationFailure("Id", $"Cannot delete: it has {total} associated Trip record(s) (WorksiteId).") { ErrorCode = "RELATED_RECORDS" });
+                    context.AddFailure(new ValidationFailure("Id", $"Tiene registros relacionados (viajes: {total}). Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
                 }
             });
 
@@ -39,7 +39,7 @@ namespace Application.Worksites.Delete
                 var total = await _billingStatementWorksiteRepository.CountByWorksiteIdAsync(id);
                 if (total > 0)
                 {
-                    context.AddFailure(new ValidationFailure("Id", $"Cannot delete: it has {total} associated BillingStatementWorksite record(s) (WorksiteId).") { ErrorCode = "RELATED_RECORDS" });
+                    context.AddFailure(new ValidationFailure("Id", $"Tiene registros relacionados (obras ligadas a relaciones: {total}). Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
                 }
             });
 
@@ -48,7 +48,7 @@ namespace Application.Worksites.Delete
                 var total = await _expenseRepository.CountByWorksiteIdAsync(id);
                 if (total > 0)
                 {
-                    context.AddFailure(new ValidationFailure("Id", $"Cannot delete: it has {total} associated Expense record(s) (WorksiteId).") { ErrorCode = "RELATED_RECORDS" });
+                    context.AddFailure(new ValidationFailure("Id", $"Tiene registros relacionados (gastos: {total}). Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
                 }
             });
 
@@ -57,7 +57,7 @@ namespace Application.Worksites.Delete
                 var total = await _accountPayableRepository.CountByWorksiteIdAsync(id);
                 if (total > 0)
                 {
-                    context.AddFailure(new ValidationFailure("Id", $"Cannot delete: it has {total} associated AccountPayable record(s) (WorksiteId).") { ErrorCode = "RELATED_RECORDS" });
+                    context.AddFailure(new ValidationFailure("Id", $"Tiene registros relacionados (cuentas por pagar: {total}). Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
                 }
             });
         }

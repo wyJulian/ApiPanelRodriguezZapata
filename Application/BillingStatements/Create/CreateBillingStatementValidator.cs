@@ -23,16 +23,16 @@ namespace Application.BillingStatements.Create
             RuleFor(x => x.ClientId)
                 .GreaterThan(0)
                 .MustAsync(async (id, ct) => await _clientRepository.GetClientByIdAsync(id) != null)
-                .WithMessage(x => $"The Client record {x.ClientId} does not exist.");
+                .WithMessage(x => $"No se encontró el cliente (código {x.ClientId}).");
 
             RuleFor(x => x.InvoiceId)
                 .MustAsync(async (id, ct) => await _invoiceRepository.GetInvoiceByIdAsync(id!.Value) != null)
-                .WithMessage(x => $"The Invoice record {x.InvoiceId} does not exist.")
+                .WithMessage(x => $"No se encontró la factura (código {x.InvoiceId}).")
                 .When(x => x.InvoiceId.HasValue);
 
             RuleFor(x => x.Number)
                 .MustAsync(async (cmd, v, ct) => !await _repository.ExistsByClientIdAndNumberAsync(cmd.ClientId, cmd.Number, null))
-                .WithMessage("A BillingStatement with the same ClientId + Number already exists.");
+                .WithMessage("Ya existe una relación con ese número para este cliente.");
         }
     }
 }

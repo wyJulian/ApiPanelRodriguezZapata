@@ -21,12 +21,12 @@ namespace Application.Users.Refresh
             var user = await _repository.GetUserByIdAsync(request.CurrentUserId);
             if (user == null || !user.IsActive)
             {
-                return new LoginResultDTO { Error = "The session is no longer valid." };
+                return new LoginResultDTO { Error = "La sesión ya no es válida. Entra de nuevo." };
             }
 
             if (request.SessionStart == null || DateTime.UtcNow - request.SessionStart > _tokens.MaxSession)
             {
-                return new LoginResultDTO { Error = "The maximum session time was reached. Log in again." };
+                return new LoginResultDTO { Error = "Se alcanzó el tiempo máximo de sesión. Entra de nuevo." };
             }
 
             var (token, expiresAt) = _tokens.CreateToken(user, request.SessionStart.Value);

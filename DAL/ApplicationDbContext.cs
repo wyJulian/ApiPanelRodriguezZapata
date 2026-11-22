@@ -18,7 +18,7 @@ using Domain.AccountPayablePayments;
 using Domain.InvoicePayments;
 using Domain.TruckScheduledMaintenances;
 using Domain.TruckTires;
-using Domain.WorksitePrices;
+using Domain.Materials;
 using Domain.Pages;
 using Domain.RolePermissions;
 using Domain.Roles;
@@ -35,7 +35,7 @@ namespace DAL
         public DbSet<Company> Company { get; set; }
         public DbSet<Client> Client { get; set; }
         public DbSet<Worksite> Worksite { get; set; }
-        public DbSet<WorksitePrice> WorksitePrice { get; set; }
+        public DbSet<Material> Material { get; set; }
         public DbSet<Truck> Truck { get; set; }
         public DbSet<TruckScheduledMaintenance> TruckScheduledMaintenance { get; set; }
         public DbSet<TruckTire> TruckTire { get; set; }

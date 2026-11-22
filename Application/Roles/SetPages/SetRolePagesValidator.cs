@@ -8,20 +8,20 @@ namespace Application.Roles.SetPages
     {
         public SetRolePagesValidator(IRoleRepository repository, IPageRepository pageRepository)
         {
-            RuleFor(x => x.Id).GreaterThan(0).WithMessage("Role ID must be greater than 0.");
+            RuleFor(x => x.Id).GreaterThan(0).WithMessage("El código no es válido.");
 
             RuleFor(x => x.Id).CustomAsync(async (id, context, ct) =>
             {
                 var current = await repository.GetRoleByIdAsync(id);
                 if (current != null && current.IsSystem)
                 {
-                    context.AddFailure("The Administrator role already has access to every page.");
+                    context.AddFailure("El rol Administrador ya tiene acceso a todas las páginas.");
                 }
             });
 
             RuleForEach(x => x.PageIds)
                 .MustAsync(async (id, ct) => await pageRepository.GetPageByIdAsync(id) != null)
-                .WithMessage("The Page record {PropertyValue} does not exist.");
+                .WithMessage("No se encontró la página (código {PropertyValue}).");
         }
     }
 }

@@ -38,7 +38,7 @@ namespace ApiPanelRodriguezZapata.Controllers
                 var pdf = await _sender.Send(new GetBillingStatementPdfQuery { Id = id });
                 if (pdf == null)
                 {
-                    return NotFound(new { error = "The PDF was not found." });
+                    return NotFound(new { error = "No se encontró el PDF." });
                 }
 
                 Response.Headers.XContentTypeOptions = "nosniff";

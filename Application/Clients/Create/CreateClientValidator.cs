@@ -15,7 +15,7 @@ namespace Application.Clients.Create
                 .NotEmpty()
                 .MaximumLength(150)
                 .MustAsync(async (cmd, v, ct) => !await _repository.ExistsByNameAsync(v, null))
-                .WithMessage(x => $"A Client with Name '{x.Name}' already exists.");
+                .WithMessage(x => $"Ya existe un cliente con el nombre '{x.Name}'.");
 
             RuleFor(x => x.TaxId)
                 .MaximumLength(30);
@@ -25,7 +25,7 @@ namespace Application.Clients.Create
 
             RuleFor(x => x.Email)
                 .MaximumLength(150)
-                .EmailAddress().WithMessage("The email is not valid.")
+                .EmailAddress().WithMessage("El correo no es válido.")
                 .When(x => !string.IsNullOrWhiteSpace(x.Email));
         }
     }

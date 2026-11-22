@@ -18,7 +18,7 @@ namespace Application.Maintenances.Create
             RuleFor(x => x.TruckId)
                 .GreaterThan(0)
                 .MustAsync(async (id, ct) => await _truckRepository.GetTruckByIdAsync(id) != null)
-                .WithMessage(x => $"The Truck record {x.TruckId} does not exist.");
+                .WithMessage(x => $"No se encontró la volqueta (código {x.TruckId}).");
 
             RuleFor(x => x.Km)
                 .GreaterThanOrEqualTo(0)
@@ -27,7 +27,7 @@ namespace Application.Maintenances.Create
             RuleFor(x => x.Amount)
                 .GreaterThan(0)
                 .When(x => x.RegisterExpense)
-                .WithMessage("Amount must be greater than 0 to register the expense.");
+                .WithMessage("El valor debe ser mayor que cero para registrar el gasto.");
 
             RuleFor(x => x.Type)
                 .NotEmpty()
@@ -35,7 +35,7 @@ namespace Application.Maintenances.Create
 
             RuleFor(x => x.Type)
                 .Must(v => new[] { "P", "C" }.Contains(v))
-                .WithMessage("Type must be one of: P, C.");
+                .WithMessage("El tipo debe ser P o C.");
 
             RuleFor(x => x.System)
                 .MaximumLength(100);
@@ -58,7 +58,7 @@ namespace Application.Maintenances.Create
 
             RuleFor(x => x.ExpenseId)
                 .MustAsync(async (id, ct) => await _expenseRepository.GetExpenseByIdAsync(id!.Value) != null)
-                .WithMessage(x => $"The Expense record {x.ExpenseId} does not exist.")
+                .WithMessage(x => $"No se encontró el gasto (código {x.ExpenseId}).")
                 .When(x => x.ExpenseId.HasValue);
         }
     }

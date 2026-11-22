@@ -12,5 +12,7 @@ namespace Application.Worksites.Create
         public string? Phone { get; set; }
         public string? Email { get; set; }
         public required string Status { get; set; }
+        public string ChargeType { get; set; } = "material";
+        public decimal? KmTariff { get; set; }
     }
 }

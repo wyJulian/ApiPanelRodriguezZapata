@@ -7,11 +7,13 @@ namespace Application.Trips.Update
     public class UpdateTripHandler : IRequestHandler<UpdateTripCommand, TripDTO?>
     {
         private readonly ITripRepository _repository;
+        private readonly ITripCalculator _calculator;
         private readonly IValidator<UpdateTripCommand> _validator;
 
-        public UpdateTripHandler(ITripRepository repository, IValidator<UpdateTripCommand> validator)
+        public UpdateTripHandler(ITripRepository repository, ITripCalculator calculator, IValidator<UpdateTripCommand> validator)
         {
             _repository = repository;
+            _calculator = calculator;
             _validator = validator;
         }
 
@@ -29,6 +31,8 @@ namespace Application.Trips.Update
                 return null;
             }
 
+            var calculation = await _calculator.CalculateAsync(request.WorksiteId!.Value, request.Material, request.Unit, request.Quantity, request.Km, request.PricePerM3);
+
             entity.Date = request.Date;
             entity.TruckId = request.TruckId;
             entity.ClientId = request.ClientId;
@@ -39,9 +43,12 @@ namespace Application.Trips.Update
             entity.ReceiptNumber = request.ReceiptNumber;
             entity.DispatchNote = request.DispatchNote;
             entity.Material = request.Material;
-            entity.VolumeM3 = request.VolumeM3;
-            entity.PricePerM3 = request.PricePerM3;
-            entity.IsManualPrice = request.IsManualPrice;
+            entity.Unit = request.Unit;
+            entity.Quantity = request.Quantity;
+            entity.Km = request.Km;
+            entity.VolumeM3 = calculation.VolumeM3;
+            entity.PricePerM3 = calculation.PricePerM3;
+            entity.IsManualPrice = calculation.IsManualPrice;
             entity.ModifiedDate = DateTime.UtcNow;
 
             var updated = await _repository.UpdateTripAsync(entity);
@@ -58,6 +65,9 @@ namespace Application.Trips.Update
                 ReceiptNumber = updated.ReceiptNumber,
                 DispatchNote = updated.DispatchNote,
                 Material = updated.Material,
+                Unit = updated.Unit,
+                Quantity = updated.Quantity,
+                Km = updated.Km,
                 VolumeM3 = updated.VolumeM3,
                 PricePerM3 = updated.PricePerM3,
                 IsManualPrice = updated.IsManualPrice,

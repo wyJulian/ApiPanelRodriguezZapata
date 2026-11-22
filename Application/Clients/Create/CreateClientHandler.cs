@@ -29,6 +29,7 @@ namespace Application.Clients.Create
                 TaxId = request.TaxId,
                 Phone = request.Phone,
                 Email = request.Email,
+                ReportByMaterial = request.ReportByMaterial,
                 CreatedDate = DateTime.UtcNow
             };
 
@@ -40,6 +41,7 @@ namespace Application.Clients.Create
                 TaxId = created.TaxId,
                 Phone = created.Phone,
                 Email = created.Email,
+                ReportByMaterial = created.ReportByMaterial,
                 CreatedDate = created.CreatedDate,
                 ModifiedDate = created.ModifiedDate
             };

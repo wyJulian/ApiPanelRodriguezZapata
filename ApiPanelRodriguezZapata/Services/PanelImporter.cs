@@ -20,7 +20,7 @@ using Domain.BillingStatementWorksites;
 using Domain.InvoicePayments;
 using Domain.TruckScheduledMaintenances;
 using Domain.TruckTires;
-using Domain.WorksitePrices;
+using Domain.Materials;
 
 namespace ApiPanelRodriguezZapata.Services
 {
@@ -226,7 +226,7 @@ namespace ApiPanelRodriguezZapata.Services
                         {
                             if (decimal.TryParse(price.Value.GetRawText(), NumberStyles.Any, CultureInfo.InvariantCulture, out var value) && value > 0)
                             {
-                                context.WorksitePrice.Add(new WorksitePrice { WorksiteId = worksite.Id, Material = price.Name, PricePerM3 = value, CreatedDate = now });
+                                context.Material.Add(new Material { WorksiteId = worksite.Id, Name = price.Name, PricePerM3 = value, CreatedDate = now });
                                 Created("precios de obra");
                             }
                         }
@@ -394,6 +394,8 @@ namespace ApiPanelRodriguezZapata.Services
                         ReceiptNumber = Str(d.Data, "recibo"),
                         DispatchNote = Str(d.Data, "remision"),
                         Material = Str(d.Data, "material") ?? "",
+                        Unit = "m3",
+                        Quantity = Dec(d.Data, "m3") ?? 0,
                         VolumeM3 = Dec(d.Data, "m3") ?? 0,
                         PricePerM3 = Dec(d.Data, "valorM3") ?? 0,
                         IsManualPrice = Flag(d.Data, "precioManual", false),

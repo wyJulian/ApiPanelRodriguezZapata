@@ -9,7 +9,7 @@ namespace Application.Dashboard.Get
             RuleFor(x => x.Month)
                 .Matches(@"^\d{4}-(0[1-9]|1[0-2])$")
                 .When(x => !string.IsNullOrWhiteSpace(x.Month))
-                .WithMessage("Month must use the format yyyy-MM.");
+                .WithMessage("El mes debe tener el formato aaaa-MM.");
         }
     }
 }

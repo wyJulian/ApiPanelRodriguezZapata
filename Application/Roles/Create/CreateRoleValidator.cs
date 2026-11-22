@@ -11,7 +11,7 @@ namespace Application.Roles.Create
                 .NotEmpty()
                 .MaximumLength(100)
                 .MustAsync(async (value, ct) => !await repository.ExistsByNameAsync(value.Trim()))
-                .WithMessage(x => $"A Role with Name '{x.Name}' already exists.");
+                .WithMessage(x => $"Ya existe un rol con el nombre '{x.Name}'.");
         }
     }
 }

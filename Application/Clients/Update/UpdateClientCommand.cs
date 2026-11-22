@@ -10,5 +10,6 @@ namespace Application.Clients.Update
         public string? TaxId { get; set; }
         public string? Phone { get; set; }
         public string? Email { get; set; }
+        public bool ReportByMaterial { get; set; }
     }
 }

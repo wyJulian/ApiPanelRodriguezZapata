@@ -7,7 +7,7 @@ namespace Application.Users.RecoverPassword
         public RecoverPasswordValidator()
         {
             RuleFor(x => x.Token).NotEmpty().MaximumLength(2000);
-            RuleFor(x => x.NewPassword).NotEmpty().MinimumLength(8).WithMessage("The password must have at least 8 characters.").MaximumLength(100);
+            RuleFor(x => x.NewPassword).NotEmpty().MinimumLength(8).WithMessage("La contraseña debe tener al menos 8 caracteres.").MaximumLength(100);
         }
     }
 }

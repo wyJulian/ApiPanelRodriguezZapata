@@ -17,7 +17,7 @@ namespace Application.MonthlyOperations.Create
             RuleFor(x => x.TruckId)
                 .GreaterThan(0)
                 .MustAsync(async (id, ct) => await _truckRepository.GetTruckByIdAsync(id) != null)
-                .WithMessage(x => $"The Truck record {x.TruckId} does not exist.");
+                .WithMessage(x => $"No se encontró la volqueta (código {x.TruckId}).");
 
             RuleFor(x => x.StartKm)
                 .GreaterThanOrEqualTo(0)
@@ -41,7 +41,7 @@ namespace Application.MonthlyOperations.Create
 
             RuleFor(x => x.Month)
                 .MustAsync(async (cmd, v, ct) => !await _repository.ExistsByTruckIdAndMonthAsync(cmd.TruckId, cmd.Month, null))
-                .WithMessage("A MonthlyOperation with the same TruckId + Month already exists.");
+                .WithMessage("Ya existe un registro de operación mensual de esta volqueta para ese mes.");
         }
     }
 }

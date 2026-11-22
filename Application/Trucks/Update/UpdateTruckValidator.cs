@@ -11,13 +11,13 @@ namespace Application.Trucks.Update
         {
             _repository = repository;
 
-            RuleFor(x => x.Id).GreaterThan(0).WithMessage("Truck ID must be greater than 0.");
+            RuleFor(x => x.Id).GreaterThan(0).WithMessage("El código no es válido.");
 
             RuleFor(x => x.LicensePlate)
                 .NotEmpty()
                 .MaximumLength(10)
                 .MustAsync(async (cmd, v, ct) => !await _repository.ExistsByLicensePlateAsync(v, cmd.Id))
-                .WithMessage(x => $"A Truck with LicensePlate '{x.LicensePlate}' already exists.");
+                .WithMessage(x => $"Ya existe una volqueta con la placa '{x.LicensePlate}'.");
 
             RuleFor(x => x.BedCapacityM3)
                 .GreaterThan(0);
@@ -45,7 +45,7 @@ namespace Application.Trucks.Update
 
             RuleFor(x => x.Axles)
                 .Must(v => new[] { "4x2", "6x4" }.Contains(v))
-                .WithMessage("Axles must be one of: 4x2, 6x4.")
+                .WithMessage("Los ejes deben ser 4x2 o 6x4.")
                 .When(x => !string.IsNullOrEmpty(x.Axles));
 
             RuleFor(x => x.PayloadTons)

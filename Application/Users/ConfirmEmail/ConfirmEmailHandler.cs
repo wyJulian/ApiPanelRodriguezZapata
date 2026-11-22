@@ -31,7 +31,7 @@ namespace Application.Users.ConfirmEmail
             var user = payload != null && payload.UserId == request.CurrentUserId ? await _repository.GetUserByIdAsync(payload.UserId) : null;
             if (user == null || !user.IsActive || !string.Equals(user.Email, payload!.Email, StringComparison.OrdinalIgnoreCase))
             {
-                throw new ValidationException([new ValidationFailure(nameof(request.Token), "The link is invalid or has expired.")]);
+                throw new ValidationException([new ValidationFailure(nameof(request.Token), "El enlace no es válido o ya venció.")]);
             }
 
             if (!user.EmailConfirmed)

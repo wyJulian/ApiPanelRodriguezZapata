@@ -29,7 +29,7 @@ namespace Application.Companies.Create
 
             RuleFor(x => x.Email)
                 .MaximumLength(150)
-                .EmailAddress().WithMessage("The email is not valid.")
+                .EmailAddress().WithMessage("El correo no es válido.")
                 .When(x => !string.IsNullOrWhiteSpace(x.Email));
 
             RuleFor(x => x.Logo);

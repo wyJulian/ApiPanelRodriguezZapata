@@ -25,6 +25,8 @@ namespace Application.Worksites.GetAll
                 Phone = x.Phone,
                 Email = x.Email,
                 Status = x.Status,
+                ChargeType = x.ChargeType,
+                KmTariff = x.KmTariff,
                 CreatedDate = x.CreatedDate,
                 ModifiedDate = x.ModifiedDate
             }).ToList();

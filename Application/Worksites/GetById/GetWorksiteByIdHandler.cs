@@ -39,6 +39,8 @@ namespace Application.Worksites.GetById
                 Phone = entity.Phone,
                 Email = entity.Email,
                 Status = entity.Status,
+                ChargeType = entity.ChargeType,
+                KmTariff = entity.KmTariff,
                 CreatedDate = entity.CreatedDate,
                 ModifiedDate = entity.ModifiedDate
             };
