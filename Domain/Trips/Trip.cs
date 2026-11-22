@@ -13,6 +13,9 @@ namespace Domain.Trips
         public string? ReceiptNumber { get; set; }
         public string? DispatchNote { get; set; }
         public required string Material { get; set; }
+        public string Unit { get; set; } = "m3";
+        public decimal Quantity { get; set; }
+        public decimal? Km { get; set; }
         public decimal VolumeM3 { get; set; }
         public decimal PricePerM3 { get; set; }
         public bool IsManualPrice { get; set; }

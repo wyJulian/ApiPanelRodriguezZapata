@@ -13,28 +13,28 @@ namespace Application.BillingStatements.Merge
 
             RuleFor(x => x.TargetId)
                 .GreaterThan(0)
-                .WithMessage("TargetId must be greater than 0.");
+                .WithMessage("El código de la relación de destino no es válido.");
 
             RuleFor(x => x.SourceIds)
                 .NotEmpty()
-                .WithMessage("Select at least one BillingStatement to merge into the target.");
+                .WithMessage("Elige al menos una relación para unir.");
 
             RuleFor(x => x.SourceIds)
                 .Must((command, ids) => ids.Distinct().Count() == ids.Count && !ids.Contains(command.TargetId))
-                .WithMessage("The SourceIds must be distinct and must not include the target.");
+                .WithMessage("Las relaciones elegidas no pueden repetirse ni incluir la de destino.");
 
             RuleFor(x => x).CustomAsync(async (command, context, ct) =>
             {
                 var target = await _repository.GetBillingStatementByIdAsync(command.TargetId);
                 if (target == null)
                 {
-                    context.AddFailure("TargetId", $"The BillingStatement {command.TargetId} does not exist.");
+                    context.AddFailure("TargetId", $"No se encontró la relación (código {command.TargetId}).");
                     return;
                 }
 
                 if (target.InvoiceId.HasValue)
                 {
-                    context.AddFailure("TargetId", "Cannot merge: the target BillingStatement is already linked (InvoiceId).");
+                    context.AddFailure("TargetId", "No se puede unir: la relación de destino ya tiene una factura.");
                 }
 
                 foreach (var id in command.SourceIds)
@@ -42,18 +42,18 @@ namespace Application.BillingStatements.Merge
                     var source = await _repository.GetBillingStatementByIdAsync(id);
                     if (source == null)
                     {
-                        context.AddFailure("SourceIds", $"The BillingStatement {id} does not exist.");
+                        context.AddFailure("SourceIds", $"No se encontró la relación (código {id}).");
                         continue;
                     }
 
                     if (source.ClientId != target.ClientId)
                     {
-                        context.AddFailure("SourceIds", $"The BillingStatement {id} belongs to a different Client.");
+                        context.AddFailure("SourceIds", $"La relación {id} es de otro cliente.");
                     }
 
                     if (source.InvoiceId.HasValue)
                     {
-                        context.AddFailure("SourceIds", $"Cannot merge: the BillingStatement {id} is already linked (InvoiceId).");
+                        context.AddFailure("SourceIds", $"No se puede unir: la relación {id} ya tiene una factura.");
                     }
                 }
             });

@@ -22,6 +22,7 @@ namespace Application.Clients.GetAll
                 TaxId = x.TaxId,
                 Phone = x.Phone,
                 Email = x.Email,
+                ReportByMaterial = x.ReportByMaterial,
                 CreatedDate = x.CreatedDate,
                 ModifiedDate = x.ModifiedDate
             }).ToList();

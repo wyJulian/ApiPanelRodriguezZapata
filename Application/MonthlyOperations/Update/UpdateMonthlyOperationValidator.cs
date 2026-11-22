@@ -14,12 +14,12 @@ namespace Application.MonthlyOperations.Update
             _repository = repository;
             _truckRepository = truckRepository;
 
-            RuleFor(x => x.Id).GreaterThan(0).WithMessage("MonthlyOperation ID must be greater than 0.");
+            RuleFor(x => x.Id).GreaterThan(0).WithMessage("El código no es válido.");
 
             RuleFor(x => x.TruckId)
                 .GreaterThan(0)
                 .MustAsync(async (id, ct) => await _truckRepository.GetTruckByIdAsync(id) != null)
-                .WithMessage(x => $"The Truck record {x.TruckId} does not exist.");
+                .WithMessage(x => $"No se encontró la volqueta (código {x.TruckId}).");
 
             RuleFor(x => x.StartKm)
                 .GreaterThanOrEqualTo(0)
@@ -43,7 +43,7 @@ namespace Application.MonthlyOperations.Update
 
             RuleFor(x => x.Month)
                 .MustAsync(async (cmd, v, ct) => !await _repository.ExistsByTruckIdAndMonthAsync(cmd.TruckId, cmd.Month, cmd.Id))
-                .WithMessage("A MonthlyOperation with the same TruckId + Month already exists.");
+                .WithMessage("Ya existe un registro de operación mensual de esta volqueta para ese mes.");
         }
     }
 }

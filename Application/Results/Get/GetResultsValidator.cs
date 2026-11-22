@@ -13,12 +13,12 @@ namespace Application.Results.Get
             RuleFor(x => x.Month)
                 .Matches(@"^\d{4}-(0[1-9]|1[0-2])$")
                 .When(x => !string.IsNullOrWhiteSpace(x.Month))
-                .WithMessage("Month must use the format yyyy-MM.");
+                .WithMessage("El mes debe tener el formato aaaa-MM.");
 
             RuleFor(x => x.Month)
                 .Must((query, month) => month!.StartsWith(query.Year + "-"))
                 .When(x => !string.IsNullOrWhiteSpace(x.Month) && x.Year != null)
-                .WithMessage("Month must belong to the requested year.");
+                .WithMessage("El mes debe ser del año pedido.");
         }
     }
 }

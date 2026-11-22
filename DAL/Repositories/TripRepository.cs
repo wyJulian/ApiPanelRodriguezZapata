@@ -58,6 +58,8 @@ namespace DAL.Repositories
 
         public async Task<int> CountByWorksiteIdAsync(int id) => await _context.Trip.CountAsync(x => x.WorksiteId == id);
 
+        public async Task<int> CountByWorksiteIdAndMaterialAsync(int worksiteId, string material) => await _context.Trip.CountAsync(x => x.WorksiteId == worksiteId && x.Material == material);
+
         public async Task<int> DeleteByBillingStatementIdAsync(int id) => await _context.Trip.Where(x => x.BillingStatementId == id).ExecuteDeleteAsync();
 
         public async Task<int> ClearByInvoiceIdAsync(int id) => await _context.Trip.Where(x => x.InvoiceId == id).ExecuteUpdateAsync(s => s.SetProperty(x => x.InvoiceId, (int?)null));

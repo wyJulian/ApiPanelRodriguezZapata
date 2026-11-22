@@ -24,31 +24,31 @@ namespace Application.Invoices.Issue
                 .NotEmpty()
                 .MaximumLength(30)
                 .MustAsync(async (cmd, v, ct) => !await _repository.ExistsByNumberAsync(v, null))
-                .WithMessage(x => $"A Invoice with Number '{x.Number}' already exists.");
+                .WithMessage(x => $"Ya existe una factura con el número '{x.Number}'.");
 
             RuleFor(x => x.ClientId)
                 .GreaterThan(0)
                 .MustAsync(async (id, ct) => await _clientRepository.GetClientByIdAsync(id) != null)
-                .WithMessage(x => $"The Client record {x.ClientId} does not exist.");
+                .WithMessage(x => $"No se encontró el cliente (código {x.ClientId}).");
 
             RuleFor(x => x)
                 .Must(x => x.BillingStatementIds.Count > 0 || x.TripIds.Count > 0)
-                .WithMessage("Select at least one BillingStatement or Trip to invoice.");
+                .WithMessage("Elige al menos una relación o un viaje para facturar.");
 
             RuleForEach(x => x.BillingStatementIds).CustomAsync(async (id, context, ct) =>
             {
                 var current = await _billingStatementRepository.GetBillingStatementByIdAsync(id);
                 if (current == null)
                 {
-                    context.AddFailure($"The BillingStatement record {id} does not exist.");
+                    context.AddFailure($"No se encontró la relación (código {id}).");
                 }
                 else if (current.ClientId != context.InstanceToValidate.ClientId)
                 {
-                    context.AddFailure($"The BillingStatement record {id} belongs to another Client.");
+                    context.AddFailure($"La relación {id} es de otro cliente.");
                 }
                 else if (current.InvoiceId.HasValue)
                 {
-                    context.AddFailure($"The BillingStatement record {id} already has an Invoice.");
+                    context.AddFailure($"La relación {id} ya tiene factura.");
                 }
             });
 
@@ -57,19 +57,19 @@ namespace Application.Invoices.Issue
                 var current = await _tripRepository.GetTripByIdAsync(id);
                 if (current == null)
                 {
-                    context.AddFailure($"The Trip record {id} does not exist.");
+                    context.AddFailure($"No se encontró el viaje (código {id}).");
                 }
                 else if (current.ClientId != context.InstanceToValidate.ClientId)
                 {
-                    context.AddFailure($"The Trip record {id} belongs to another Client.");
+                    context.AddFailure($"El viaje {id} es de otro cliente.");
                 }
                 else if (current.InvoiceId.HasValue)
                 {
-                    context.AddFailure($"The Trip record {id} already has an Invoice.");
+                    context.AddFailure($"El viaje {id} ya tiene factura.");
                 }
                 else if (current.BillingStatementId.HasValue)
                 {
-                    context.AddFailure($"The Trip record {id} belongs to a BillingStatement; invoice the BillingStatement instead.");
+                    context.AddFailure($"El viaje {id} está en una relación; factura la relación.");
                 }
             });
         }

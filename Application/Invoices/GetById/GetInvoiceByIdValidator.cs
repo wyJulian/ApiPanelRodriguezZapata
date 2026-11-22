@@ -7,7 +7,7 @@ namespace Application.Invoices.GetById
     {
         public GetInvoiceByIdValidator()
         {
-            RuleFor(x => x.Id).GreaterThan(0).WithMessage("Invoice ID must be greater than 0.");
+            RuleFor(x => x.Id).GreaterThan(0).WithMessage("El código no es válido.");
         }
     }
 }

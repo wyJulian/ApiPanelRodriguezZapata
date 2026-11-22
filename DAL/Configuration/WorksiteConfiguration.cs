@@ -28,6 +28,13 @@ namespace DAL.Configuration
             builder.Property(x => x.Email)
                 .HasMaxLength(150);
 
+            builder.Property(x => x.ChargeType)
+                .HasMaxLength(20)
+                .IsRequired();
+
+            builder.Property(x => x.KmTariff)
+                .HasPrecision(18, 2);
+
             builder.Property(x => x.Status)
                 .HasMaxLength(20)
                 .IsRequired();

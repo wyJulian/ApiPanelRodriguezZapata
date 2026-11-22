@@ -10,6 +10,7 @@ namespace Domain.Trips
         Task<int> CountByTruckIdAsync(int id);
         Task<int> CountByClientIdAsync(int id);
         Task<int> CountByWorksiteIdAsync(int id);
+        Task<int> CountByWorksiteIdAndMaterialAsync(int worksiteId, string material);
         Task<int> DeleteByBillingStatementIdAsync(int id);
         Task<int> ClearByInvoiceIdAsync(int id);
     }

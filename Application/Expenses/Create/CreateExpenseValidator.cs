@@ -17,7 +17,7 @@ namespace Application.Expenses.Create
 
             RuleFor(x => x.TruckId)
                 .MustAsync(async (id, ct) => await _truckRepository.GetTruckByIdAsync(id!.Value) != null)
-                .WithMessage(x => $"The Truck record {x.TruckId} does not exist.")
+                .WithMessage(x => $"No se encontró la volqueta (código {x.TruckId}).")
                 .When(x => x.TruckId.HasValue);
 
             RuleFor(x => x.Category)
@@ -35,7 +35,7 @@ namespace Application.Expenses.Create
 
             RuleFor(x => x.WorksiteId)
                 .MustAsync(async (id, ct) => await _worksiteRepository.GetWorksiteByIdAsync(id!.Value) != null)
-                .WithMessage(x => $"The Worksite record {x.WorksiteId} does not exist.")
+                .WithMessage(x => $"No se encontró la obra (código {x.WorksiteId}).")
                 .When(x => x.WorksiteId.HasValue);
         }
     }

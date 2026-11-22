@@ -11,13 +11,15 @@ namespace Application.BillingStatements.Recompose
     {
         private readonly IBillingStatementRepository _repository;
         private readonly ITripRepository _tripRepository;
+        private readonly ITripCalculator _calculator;
         private readonly IBillingStatementWorksiteRepository _billingStatementWorksiteRepository;
         private readonly IValidator<RecomposeBillingStatementCommand> _validator;
 
-        public RecomposeBillingStatementHandler(IBillingStatementRepository repository, ITripRepository tripRepository, IBillingStatementWorksiteRepository billingStatementWorksiteRepository, IValidator<RecomposeBillingStatementCommand> validator)
+        public RecomposeBillingStatementHandler(IBillingStatementRepository repository, ITripRepository tripRepository, ITripCalculator calculator, IBillingStatementWorksiteRepository billingStatementWorksiteRepository, IValidator<RecomposeBillingStatementCommand> validator)
         {
             _repository = repository;
             _tripRepository = tripRepository;
+            _calculator = calculator;
             _billingStatementWorksiteRepository = billingStatementWorksiteRepository;
             _validator = validator;
         }
@@ -48,6 +50,7 @@ namespace Application.BillingStatements.Recompose
 
             foreach (var trip in request.Trips)
             {
+                var calculation = await _calculator.CalculateAsync(trip.WorksiteId!.Value, trip.Material, trip.Unit, trip.Quantity, trip.Km, trip.PricePerM3);
                 var existing = trip.Id.HasValue ? current.First(t => t.Id == trip.Id.Value) : null;
                 var target = existing ?? new Trip
                 {
@@ -65,9 +68,12 @@ namespace Application.BillingStatements.Recompose
                 target.ReceiptNumber = trip.ReceiptNumber;
                 target.DispatchNote = trip.DispatchNote;
                 target.Material = trip.Material;
-                target.VolumeM3 = trip.VolumeM3;
-                target.PricePerM3 = trip.PricePerM3;
-                target.IsManualPrice = trip.IsManualPrice;
+                target.Unit = trip.Unit;
+                target.Quantity = trip.Quantity;
+                target.Km = trip.Km;
+                target.VolumeM3 = calculation.VolumeM3;
+                target.PricePerM3 = calculation.PricePerM3;
+                target.IsManualPrice = calculation.IsManualPrice;
 
                 if (existing == null)
                 {

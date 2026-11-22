@@ -35,7 +35,7 @@ namespace Application.Users.ResetPassword
 
             if (string.Equals(request.NewPassword, user.Email, StringComparison.OrdinalIgnoreCase))
             {
-                throw new ValidationException([new ValidationFailure(nameof(request.NewPassword), "The password cannot be the same as the email.")]);
+                throw new ValidationException([new ValidationFailure(nameof(request.NewPassword), "La contraseña no puede ser igual al correo.")]);
             }
 
             user.PasswordHash = _hasher.HashPassword(user, request.NewPassword);

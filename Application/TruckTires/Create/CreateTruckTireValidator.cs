@@ -14,7 +14,7 @@ namespace Application.TruckTires.Create
             RuleFor(x => x.TruckId)
                 .GreaterThan(0)
                 .MustAsync(async (id, ct) => await _truckRepository.GetTruckByIdAsync(id) != null)
-                .WithMessage(x => $"The Truck record {x.TruckId} does not exist.");
+                .WithMessage(x => $"No se encontró la volqueta (código {x.TruckId}).");
 
             RuleFor(x => x.Position)
                 .NotEmpty()
@@ -36,7 +36,7 @@ namespace Application.TruckTires.Create
 
             RuleFor(x => x.Condition)
                 .Must(v => new[] { "G", "F", "P" }.Contains(v))
-                .WithMessage("Condition must be one of: G, F, P.")
+                .WithMessage("La condición debe ser G, F o P.")
                 .When(x => !string.IsNullOrEmpty(x.Condition));
 
             RuleFor(x => x.Notes)

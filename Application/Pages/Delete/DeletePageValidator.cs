@@ -8,14 +8,14 @@ namespace Application.Pages.Delete
     {
         public DeletePageValidator(IRolePermissionRepository rolePermissionRepository)
         {
-            RuleFor(x => x.Id).GreaterThan(0).WithMessage("Page ID must be greater than 0.");
+            RuleFor(x => x.Id).GreaterThan(0).WithMessage("El código no es válido.");
 
             RuleFor(x => x.Id).CustomAsync(async (id, context, ct) =>
             {
                 var total = await rolePermissionRepository.CountByPageIdAsync(id);
                 if (total > 0)
                 {
-                    context.AddFailure(new ValidationFailure("Id", $"Cannot delete: it has {total} associated RolePermission record(s) (PageId).") { ErrorCode = "RELATED_RECORDS" });
+                    context.AddFailure(new ValidationFailure("Id", $"Tiene registros relacionados (roles con acceso a la página: {total}). Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
                 }
             });
         }

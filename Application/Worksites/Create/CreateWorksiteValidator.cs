@@ -15,7 +15,7 @@ namespace Application.Worksites.Create
             RuleFor(x => x.ClientId)
                 .GreaterThan(0)
                 .MustAsync(async (id, ct) => await _clientRepository.GetClientByIdAsync(id) != null)
-                .WithMessage(x => $"The Client record {x.ClientId} does not exist.");
+                .WithMessage(x => $"No se encontró el cliente (código {x.ClientId}).");
 
             RuleFor(x => x.Name)
                 .NotEmpty()
@@ -32,8 +32,18 @@ namespace Application.Worksites.Create
 
             RuleFor(x => x.Email)
                 .MaximumLength(150)
-                .EmailAddress().WithMessage("The email is not valid.")
+                .EmailAddress().WithMessage("El correo no es válido.")
                 .When(x => !string.IsNullOrWhiteSpace(x.Email));
+
+            RuleFor(x => x.ChargeType)
+                .Must(v => new[] { "material", "km" }.Contains(v))
+                .WithMessage("El formato de cobro debe ser por material o por km.");
+
+            RuleFor(x => x.KmTariff)
+                .NotNull()
+                .GreaterThan(0)
+                .When(x => x.ChargeType == "km")
+                .WithMessage("La tarifa por km debe ser mayor que cero cuando la obra se cobra por km.");
 
             RuleFor(x => x.Status)
                 .NotEmpty()
@@ -41,7 +51,7 @@ namespace Application.Worksites.Create
 
             RuleFor(x => x.Status)
                 .Must(v => new[] { "active", "finished" }.Contains(v))
-                .WithMessage("Status must be one of: active, finished.");
+                .WithMessage("El estado debe ser activa o terminada.");
         }
     }
 }

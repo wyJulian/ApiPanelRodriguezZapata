@@ -35,7 +35,7 @@ namespace Application.Users.RequestEmailConfirmation
 
             if (user.EmailConfirmed)
             {
-                throw new ValidationException([new ValidationFailure(nameof(request.CurrentUserId), "The email is already confirmed.")]);
+                throw new ValidationException([new ValidationFailure(nameof(request.CurrentUserId), "El correo ya está confirmado.")]);
             }
 
             return await _emails.SendEmailConfirmationAsync(user);

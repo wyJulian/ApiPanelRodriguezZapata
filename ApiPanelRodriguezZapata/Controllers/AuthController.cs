@@ -158,8 +158,8 @@ namespace ApiPanelRodriguezZapata.Controllers
                 {
                     null => Unauthorized(),
                     EmailSendResult.Sent => NoContent(),
-                    EmailSendResult.Cooldown => StatusCode(StatusCodes.Status429TooManyRequests, new { error = "Wait a minute before requesting another email." }),
-                    _ => StatusCode(StatusCodes.Status503ServiceUnavailable, new { error = "The email could not be sent. Try again later." })
+                    EmailSendResult.Cooldown => StatusCode(StatusCodes.Status429TooManyRequests, new { error = "Espera un minuto antes de pedir otro correo." }),
+                    _ => StatusCode(StatusCodes.Status503ServiceUnavailable, new { error = "No se pudo enviar el correo. Inténtalo más tarde." })
                 };
             }
             catch (ValidationException ex)

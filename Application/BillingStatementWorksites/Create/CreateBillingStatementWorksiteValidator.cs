@@ -17,12 +17,12 @@ namespace Application.BillingStatementWorksites.Create
             RuleFor(x => x.BillingStatementId)
                 .GreaterThan(0)
                 .MustAsync(async (id, ct) => await _billingStatementRepository.GetBillingStatementByIdAsync(id) != null)
-                .WithMessage(x => $"The BillingStatement record {x.BillingStatementId} does not exist.");
+                .WithMessage(x => $"No se encontró la relación (código {x.BillingStatementId}).");
 
             RuleFor(x => x.WorksiteId)
                 .GreaterThan(0)
                 .MustAsync(async (id, ct) => await _worksiteRepository.GetWorksiteByIdAsync(id) != null)
-                .WithMessage(x => $"The Worksite record {x.WorksiteId} does not exist.");
+                .WithMessage(x => $"No se encontró la obra (código {x.WorksiteId}).");
         }
     }
 }

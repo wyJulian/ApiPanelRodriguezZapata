@@ -7,7 +7,7 @@ namespace Application.Users.ChangePassword
         public ChangePasswordValidator()
         {
             RuleFor(x => x.CurrentPassword).NotEmpty();
-            RuleFor(x => x.NewPassword).NotEmpty().MinimumLength(8).WithMessage("The password must have at least 8 characters.").MaximumLength(100);
+            RuleFor(x => x.NewPassword).NotEmpty().MinimumLength(8).WithMessage("La contraseña debe tener al menos 8 caracteres.").MaximumLength(100);
         }
     }
 }

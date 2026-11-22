@@ -7,7 +7,7 @@ namespace Application.BillingStatements.GetById
     {
         public GetBillingStatementByIdValidator()
         {
-            RuleFor(x => x.Id).GreaterThan(0).WithMessage("BillingStatement ID must be greater than 0.");
+            RuleFor(x => x.Id).GreaterThan(0).WithMessage("El código no es válido.");
         }
     }
 }
