@@ -32,6 +32,8 @@ namespace Application.Worksites.Create
                 Phone = request.Phone,
                 Email = request.Email,
                 Status = request.Status,
+                ChargeType = request.ChargeType,
+                KmTariff = request.ChargeType == "km" ? request.KmTariff : null,
                 CreatedDate = DateTime.UtcNow
             };
 
@@ -46,6 +48,8 @@ namespace Application.Worksites.Create
                 Phone = created.Phone,
                 Email = created.Email,
                 Status = created.Status,
+                ChargeType = created.ChargeType,
+                KmTariff = created.KmTariff,
                 CreatedDate = created.CreatedDate,
                 ModifiedDate = created.ModifiedDate
             };

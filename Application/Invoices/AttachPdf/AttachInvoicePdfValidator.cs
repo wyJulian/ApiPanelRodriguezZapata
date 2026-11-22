@@ -8,18 +8,18 @@ namespace Application.Invoices.AttachPdf
 
         public AttachInvoicePdfValidator()
         {
-            RuleFor(x => x.Id).GreaterThan(0).WithMessage("Invoice ID must be greater than 0.");
+            RuleFor(x => x.Id).GreaterThan(0).WithMessage("El código no es válido.");
 
             RuleFor(x => x.FileName)
                 .NotEmpty()
                 .MaximumLength(255)
                 .Must(name => Path.GetExtension(name).Equals(".pdf", StringComparison.OrdinalIgnoreCase))
-                .WithMessage("The file must be a PDF.");
+                .WithMessage("El archivo debe ser un PDF.");
 
             RuleFor(x => x.Length)
                 .GreaterThan(0)
                 .LessThanOrEqualTo(MaxBytes)
-                .WithMessage("The PDF must be between 1 byte and 10 MB.");
+                .WithMessage("El PDF debe pesar entre 1 byte y 10 MB.");
 
             RuleFor(x => x.Content).MustAsync(async (content, ct) =>
             {
@@ -28,7 +28,7 @@ namespace Application.Invoices.AttachPdf
                 content.Seek(0, SeekOrigin.Begin);
                 return read == header.Length && header[0] == 0x25 && header[1] == 0x50 && header[2] == 0x44 && header[3] == 0x46 && header[4] == 0x2D;
             })
-            .WithMessage("The file is not a valid PDF.");
+            .WithMessage("El archivo no es un PDF válido.");
         }
     }
 }

@@ -11,7 +11,7 @@ namespace Application.Companies.Update
         {
 
 
-            RuleFor(x => x.Id).GreaterThan(0).WithMessage("Company ID must be greater than 0.");
+            RuleFor(x => x.Id).GreaterThan(0).WithMessage("El código no es válido.");
 
             RuleFor(x => x.Name)
                 .NotEmpty()
@@ -31,7 +31,7 @@ namespace Application.Companies.Update
 
             RuleFor(x => x.Email)
                 .MaximumLength(150)
-                .EmailAddress().WithMessage("The email is not valid.")
+                .EmailAddress().WithMessage("El correo no es válido.")
                 .When(x => !string.IsNullOrWhiteSpace(x.Email));
 
             RuleFor(x => x.Logo);

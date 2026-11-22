@@ -33,6 +33,7 @@ namespace Application.Clients.Update
             entity.TaxId = request.TaxId;
             entity.Phone = request.Phone;
             entity.Email = request.Email;
+            entity.ReportByMaterial = request.ReportByMaterial;
             entity.ModifiedDate = DateTime.UtcNow;
 
             var updated = await _repository.UpdateClientAsync(entity);
@@ -43,6 +44,7 @@ namespace Application.Clients.Update
                 TaxId = updated.TaxId,
                 Phone = updated.Phone,
                 Email = updated.Email,
+                ReportByMaterial = updated.ReportByMaterial,
                 CreatedDate = updated.CreatedDate,
                 ModifiedDate = updated.ModifiedDate
             };

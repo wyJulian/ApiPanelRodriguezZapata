@@ -36,6 +36,7 @@ namespace Application.Clients.GetById
                 TaxId = entity.TaxId,
                 Phone = entity.Phone,
                 Email = entity.Email,
+                ReportByMaterial = entity.ReportByMaterial,
                 CreatedDate = entity.CreatedDate,
                 ModifiedDate = entity.ModifiedDate
             };

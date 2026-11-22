@@ -20,7 +20,7 @@ namespace Application.AccountsPayable.Create
 
             RuleFor(x => x.TruckId)
                 .MustAsync(async (id, ct) => await _truckRepository.GetTruckByIdAsync(id!.Value) != null)
-                .WithMessage(x => $"The Truck record {x.TruckId} does not exist.")
+                .WithMessage(x => $"No se encontró la volqueta (código {x.TruckId}).")
                 .When(x => x.TruckId.HasValue);
 
             RuleFor(x => x.Category)
@@ -50,16 +50,16 @@ namespace Application.AccountsPayable.Create
 
             RuleFor(x => x.Status)
                 .Must(v => new[] { "pending", "paid" }.Contains(v))
-                .WithMessage("Status must be one of: pending, paid.");
+                .WithMessage("El estado debe ser pendiente o pagado.");
 
             RuleFor(x => x.ExpenseId)
                 .MustAsync(async (id, ct) => await _expenseRepository.GetExpenseByIdAsync(id!.Value) != null)
-                .WithMessage(x => $"The Expense record {x.ExpenseId} does not exist.")
+                .WithMessage(x => $"No se encontró el gasto (código {x.ExpenseId}).")
                 .When(x => x.ExpenseId.HasValue);
 
             RuleFor(x => x.WorksiteId)
                 .MustAsync(async (id, ct) => await _worksiteRepository.GetWorksiteByIdAsync(id!.Value) != null)
-                .WithMessage(x => $"The Worksite record {x.WorksiteId} does not exist.")
+                .WithMessage(x => $"No se encontró la obra (código {x.WorksiteId}).")
                 .When(x => x.WorksiteId.HasValue);
         }
     }

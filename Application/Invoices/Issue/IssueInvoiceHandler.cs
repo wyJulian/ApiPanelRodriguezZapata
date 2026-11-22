@@ -47,7 +47,7 @@ namespace Application.Invoices.Issue
             var amount = trips.Sum(x => x.Total);
             if (amount <= 0)
             {
-                throw new ValidationException(new[] { new ValidationFailure("Amount", "The selected records have no Trips to invoice.") });
+                throw new ValidationException(new[] { new ValidationFailure("Amount", "Lo elegido no tiene viajes para facturar.") });
             }
 
             var created = await _repository.AddInvoiceAsync(new Invoice

@@ -2,7 +2,7 @@ using Domain.Worksites;
 using FluentValidation;
 using MediatR;
 using System.Transactions;
-using Domain.WorksitePrices;
+using Domain.Materials;
 
 namespace Application.Worksites.Delete
 {
@@ -10,13 +10,13 @@ namespace Application.Worksites.Delete
     {
         private readonly IWorksiteRepository _repository;
         private readonly IValidator<DeleteWorksiteCommand> _validator;
-        private readonly IWorksitePriceRepository _worksitePriceRepository;
+        private readonly IMaterialRepository _materialRepository;
 
-        public DeleteWorksiteHandler(IWorksiteRepository repository, IValidator<DeleteWorksiteCommand> validator, IWorksitePriceRepository worksitePriceRepository)
+        public DeleteWorksiteHandler(IWorksiteRepository repository, IValidator<DeleteWorksiteCommand> validator, IMaterialRepository materialRepository)
         {
             _repository = repository;
             _validator = validator;
-            _worksitePriceRepository = worksitePriceRepository;
+            _materialRepository = materialRepository;
         }
 
         public async Task<bool> Handle(DeleteWorksiteCommand request, CancellationToken cancellationToken)
@@ -34,7 +34,7 @@ namespace Application.Worksites.Delete
 
             using var scope = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled);
 
-            await _worksitePriceRepository.DeleteByWorksiteIdAsync(request.Id);
+            await _materialRepository.DeleteByWorksiteIdAsync(request.Id);
             var deleted = await _repository.DeleteWorksiteAsync(request.Id);
             scope.Complete();
             return deleted;

@@ -14,16 +14,16 @@ namespace Application.AccountsPayable.Pay
             _repository = repository;
             _paymentRepository = paymentRepository;
 
-            RuleFor(x => x.Id).GreaterThan(0).WithMessage("AccountPayable ID must be greater than 0.");
+            RuleFor(x => x.Id).GreaterThan(0).WithMessage("El código no es válido.");
 
             RuleFor(x => x.PaidDate)
                 .NotEqual(default(DateOnly))
-                .WithMessage("PaidDate is required.");
+                .WithMessage("La fecha de pago es obligatoria.");
 
             RuleFor(x => x.Amount)
                 .GreaterThan(0)
                 .When(x => x.Amount.HasValue)
-                .WithMessage("Amount must be greater than 0.");
+                .WithMessage("El valor debe ser mayor que cero.");
 
             RuleFor(x => x).CustomAsync(async (command, context, ct) =>
             {
@@ -35,7 +35,7 @@ namespace Application.AccountsPayable.Pay
 
                 if (current.Status == "paid")
                 {
-                    context.AddFailure("The AccountPayable is already paid.");
+                    context.AddFailure("La cuenta por pagar ya está pagada.");
                     return;
                 }
 
@@ -44,7 +44,7 @@ namespace Application.AccountsPayable.Pay
                     var pending = current.Amount - await _paymentRepository.SumByAccountPayableIdAsync(current.Id);
                     if (command.Amount.Value > pending)
                     {
-                        context.AddFailure("Amount", "The Amount exceeds the pending balance.");
+                        context.AddFailure("Amount", "El valor supera el saldo pendiente.");
                     }
                 }
             });

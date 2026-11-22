@@ -12,14 +12,14 @@ namespace Application.Trips.Delete
         {
             _repository = repository;
 
-            RuleFor(x => x.Id).GreaterThan(0).WithMessage("Trip ID must be greater than 0.");
+            RuleFor(x => x.Id).GreaterThan(0).WithMessage("El código no es válido.");
 
             RuleFor(x => x.Id).CustomAsync(async (id, context, ct) =>
             {
                 var current = await _repository.GetTripByIdAsync(id);
                 if (current != null && (current.BillingStatementId.HasValue || current.InvoiceId.HasValue))
                 {
-                    context.AddFailure(new ValidationFailure("Id", "Cannot delete: this Trip is already linked (BillingStatementId / InvoiceId).") { ErrorCode = "RELATED_RECORDS" });
+                    context.AddFailure(new ValidationFailure("Id", "Ya está ligado a una relación o factura. Quita primero la factura o la relación.") { ErrorCode = "RELATED_RECORDS" });
                 }
             });
 

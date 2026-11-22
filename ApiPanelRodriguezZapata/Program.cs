@@ -15,6 +15,8 @@ using Domain.Invoices;
 using Domain.Maintenances;
 using Domain.MonthlyOperations;
 using Domain.Reports;
+using Application.Portfolio;
+using Application.Trips;
 using Domain.Trips;
 using Domain.Trucks;
 using Domain.Users;
@@ -33,7 +35,7 @@ using Domain.AccountPayablePayments;
 using Domain.InvoicePayments;
 using Domain.TruckScheduledMaintenances;
 using Domain.TruckTires;
-using Domain.WorksitePrices;
+using Domain.Materials;
 using Domain.Pages;
 using Domain.RolePermissions;
 using Domain.Roles;
@@ -48,7 +50,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlSer
 builder.Services.AddScoped<ICompanyRepository, CompanyRepository>();
 builder.Services.AddScoped<IClientRepository, ClientRepository>();
 builder.Services.AddScoped<IWorksiteRepository, WorksiteRepository>();
-builder.Services.AddScoped<IWorksitePriceRepository, WorksitePriceRepository>();
+builder.Services.AddScoped<IMaterialRepository, MaterialRepository>();
 builder.Services.AddScoped<ITruckRepository, TruckRepository>();
 builder.Services.AddScoped<ITruckScheduledMaintenanceRepository, TruckScheduledMaintenanceRepository>();
 builder.Services.AddScoped<ITruckTireRepository, TruckTireRepository>();
@@ -57,6 +59,7 @@ builder.Services.AddScoped<IMaintenanceRepository, MaintenanceRepository>();
 builder.Services.AddScoped<IIncidentRepository, IncidentRepository>();
 builder.Services.AddScoped<IDocumentExpirationRepository, DocumentExpirationRepository>();
 builder.Services.AddScoped<ITripRepository, TripRepository>();
+builder.Services.AddScoped<ITripCalculator, TripCalculator>();
 builder.Services.AddScoped<IBillingStatementRepository, BillingStatementRepository>();
 builder.Services.AddScoped<IBillingStatementWorksiteRepository, BillingStatementWorksiteRepository>();
 builder.Services.AddScoped<IInvoiceRepository, InvoiceRepository>();
@@ -65,8 +68,34 @@ builder.Services.AddScoped<IExpenseRepository, ExpenseRepository>();
 builder.Services.AddScoped<IAccountPayableRepository, AccountPayableRepository>();
 builder.Services.AddScoped<IAccountPayablePaymentRepository, AccountPayablePaymentRepository>();
 builder.Services.AddScoped<IReportRepository, ReportRepository>();
+builder.Services.AddScoped<ClientStatementBuilder>();
 
 builder.Services.AddValidatorsFromAssembly(typeof(AssemblyReference).Assembly);
+
+try
+{
+    ValidatorOptions.Global.LanguageManager.Culture = new System.Globalization.CultureInfo("es");
+}
+catch (System.Globalization.CultureNotFoundException)
+{
+}
+
+var fieldLabels = new Dictionary<string, string>
+{
+    ["Name"] = "Nombre", ["TaxId"] = "NIT", ["Phone"] = "Teléfono", ["Email"] = "Correo", ["Date"] = "Fecha",
+    ["TruckId"] = "Volqueta", ["ClientId"] = "Cliente", ["WorksiteId"] = "Obra", ["Material"] = "Material",
+    ["Type"] = "Tipo", ["Quantity"] = "Cantidad", ["Km"] = "Km", ["PricePerM3"] = "Valor por m³",
+    ["Amount"] = "Valor", ["Number"] = "Número", ["IssueDate"] = "Fecha de emisión", ["LicensePlate"] = "Placa",
+    ["Password"] = "Contraseña", ["NewPassword"] = "Nueva contraseña", ["CurrentPassword"] = "Contraseña actual",
+    ["Description"] = "Descripción", ["Category"] = "Categoría", ["Supplier"] = "Proveedor", ["Status"] = "Estado",
+    ["Month"] = "Mes", ["Year"] = "Año", ["Axles"] = "Ejes", ["Brand"] = "Marca", ["Model"] = "Modelo",
+    ["Notes"] = "Notas", ["Note"] = "Nota", ["Address"] = "Dirección", ["City"] = "Ciudad", ["Phones"] = "Teléfonos",
+    ["Route"] = "Ruta", ["TermDays"] = "Plazo en días", ["BedCapacityM3"] = "Capacidad en m³",
+    ["DensityTonsPerM3"] = "Densidad", ["KmTariff"] = "Tarifa por km", ["Location"] = "Ubicación",
+    ["Contact"] = "Contacto", ["ReceiptNumber"] = "N.º de recibo", ["DispatchNote"] = "N.º de remisión",
+    ["ChargeType"] = "Formato de cobro", ["Unit"] = "Unidad", ["Id"] = "Código"
+};
+ValidatorOptions.Global.DisplayNameResolver = (_, member, _) => member != null && fieldLabels.TryGetValue(member.Name, out var label) ? label : member?.Name;
 builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(AssemblyReference).Assembly));
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
@@ -183,22 +212,22 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                 context.HandleResponse();
                 var header = context.Request.Headers.Authorization.ToString();
                 var code = "token_missing";
-                var message = "A Bearer token is required.";
+                var message = "Debes iniciar sesión.";
                 if (header.StartsWith("Bearer Bearer", StringComparison.OrdinalIgnoreCase))
                 {
                     code = "token_duplicated_bearer";
-                    message = "The Authorization header repeats the word 'Bearer'. Send only: Bearer <token>.";
+                    message = "El encabezado Authorization repite la palabra «Bearer».";
                 }
                 else if (context.AuthenticateFailure is SecurityTokenExpiredException)
                 {
                     code = "token_expired";
-                    message = "The token has expired. Log in again.";
+                    message = "Tu sesión venció. Entra de nuevo.";
                 }
                 else if (context.AuthenticateFailure != null)
                 {
                     var revoked = context.AuthenticateFailure.Message == "The session is no longer valid.";
                     code = revoked ? "session_invalid" : "token_invalid";
-                    message = revoked ? "The session is no longer valid. Log in again." : "The token is invalid.";
+                    message = revoked ? "La sesión ya no es válida. Entra de nuevo." : "La sesión no es válida.";
                 }
 
                 context.Response.StatusCode = StatusCodes.Status401Unauthorized;
@@ -208,7 +237,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             OnForbidden = async context =>
             {
                 context.Response.StatusCode = StatusCodes.Status403Forbidden;
-                await context.Response.WriteAsJsonAsync(new { error = "You do not have permission to perform this action." });
+                await context.Response.WriteAsJsonAsync(new { error = "No tienes permiso para hacer esto." });
             }
         };
     });
@@ -282,7 +311,7 @@ app.Use(async (context, next) =>
     if (changesData && request.Cookies.ContainsKey(SessionCookie.Name) && string.IsNullOrEmpty(request.Headers.Authorization) && request.Headers[SessionCookie.RequestedWithHeader] != SessionCookie.RequestedWithValue)
     {
         context.Response.StatusCode = StatusCodes.Status403Forbidden;
-        await context.Response.WriteAsJsonAsync(new { error = "The request is missing the required header." });
+        await context.Response.WriteAsJsonAsync(new { error = "A la solicitud le falta el encabezado requerido." });
         return;
     }
 
@@ -302,7 +331,7 @@ app.Use(async (context, next) =>
         {
             context.Response.Clear();
             context.Response.StatusCode = StatusCodes.Status500InternalServerError;
-            await context.Response.WriteAsJsonAsync(new { error = "An unexpected error occurred. Try again.", traceId = context.TraceIdentifier });
+            await context.Response.WriteAsJsonAsync(new { error = "Ocurrió un error inesperado. Inténtalo de nuevo.", traceId = context.TraceIdentifier });
         }
     }
 });
@@ -323,7 +352,7 @@ app.Use(async (context, next) =>
     {
         context.Response.Clear();
         context.Response.StatusCode = StatusCodes.Status400BadRequest;
-        await context.Response.WriteAsJsonAsync(new[] { new { propertyName = "Unique", errorMessage = "A record with the same unique value already exists." } });
+        await context.Response.WriteAsJsonAsync(new[] { new { propertyName = "Unique", errorMessage = "Ya existe un registro con ese mismo valor." } });
     }
 });
 

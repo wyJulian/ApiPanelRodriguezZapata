@@ -7,11 +7,13 @@ namespace Application.Trips.Create
     public class CreateTripHandler : IRequestHandler<CreateTripCommand, TripDTO>
     {
         private readonly ITripRepository _repository;
+        private readonly ITripCalculator _calculator;
         private readonly IValidator<CreateTripCommand> _validator;
 
-        public CreateTripHandler(ITripRepository repository, IValidator<CreateTripCommand> validator)
+        public CreateTripHandler(ITripRepository repository, ITripCalculator calculator, IValidator<CreateTripCommand> validator)
         {
             _repository = repository;
+            _calculator = calculator;
             _validator = validator;
         }
 
@@ -22,6 +24,8 @@ namespace Application.Trips.Create
             {
                 throw new ValidationException(validationResult.Errors);
             }
+
+            var calculation = await _calculator.CalculateAsync(request.WorksiteId!.Value, request.Material, request.Unit, request.Quantity, request.Km, request.PricePerM3);
 
             var entity = new Trip
             {
@@ -35,9 +39,12 @@ namespace Application.Trips.Create
                 ReceiptNumber = request.ReceiptNumber,
                 DispatchNote = request.DispatchNote,
                 Material = request.Material,
-                VolumeM3 = request.VolumeM3,
-                PricePerM3 = request.PricePerM3,
-                IsManualPrice = request.IsManualPrice,
+                Unit = request.Unit,
+                Quantity = request.Quantity,
+                Km = request.Km,
+                VolumeM3 = calculation.VolumeM3,
+                PricePerM3 = calculation.PricePerM3,
+                IsManualPrice = calculation.IsManualPrice,
                 CreatedDate = DateTime.UtcNow
             };
 
@@ -55,6 +62,9 @@ namespace Application.Trips.Create
                 ReceiptNumber = created.ReceiptNumber,
                 DispatchNote = created.DispatchNote,
                 Material = created.Material,
+                Unit = created.Unit,
+                Quantity = created.Quantity,
+                Km = created.Km,
                 VolumeM3 = created.VolumeM3,
                 PricePerM3 = created.PricePerM3,
                 IsManualPrice = created.IsManualPrice,

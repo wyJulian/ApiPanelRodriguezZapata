@@ -12,9 +12,9 @@ namespace Application.Pages.Create
             RuleFor(x => x.Route)
                 .NotEmpty()
                 .MaximumLength(100)
-                .Matches("^[a-z0-9]+(-[a-z0-9]+)*$").WithMessage("The route must use lowercase letters, numbers and hyphens.")
+                .Matches("^[a-z0-9]+(-[a-z0-9]+)*$").WithMessage("La ruta solo puede tener minúsculas, números y guiones.")
                 .MustAsync(async (value, ct) => !await repository.ExistsByRouteAsync(value))
-                .WithMessage(x => $"A Page with Route '{x.Route}' already exists.");
+                .WithMessage(x => $"Ya existe una página con la ruta '{x.Route}'.");
 
             RuleFor(x => x.Description).MaximumLength(300);
         }

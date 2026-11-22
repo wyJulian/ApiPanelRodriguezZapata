@@ -36,6 +36,8 @@ namespace Application.Worksites.Update
             entity.Phone = request.Phone;
             entity.Email = request.Email;
             entity.Status = request.Status;
+            entity.ChargeType = request.ChargeType;
+            entity.KmTariff = request.ChargeType == "km" ? request.KmTariff : null;
             entity.ModifiedDate = DateTime.UtcNow;
 
             var updated = await _repository.UpdateWorksiteAsync(entity);
@@ -49,6 +51,8 @@ namespace Application.Worksites.Update
                 Phone = updated.Phone,
                 Email = updated.Email,
                 Status = updated.Status,
+                ChargeType = updated.ChargeType,
+                KmTariff = updated.KmTariff,
                 CreatedDate = updated.CreatedDate,
                 ModifiedDate = updated.ModifiedDate
             };

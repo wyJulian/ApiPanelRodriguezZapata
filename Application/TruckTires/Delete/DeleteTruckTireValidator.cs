@@ -11,7 +11,7 @@ namespace Application.TruckTires.Delete
         {
 
 
-            RuleFor(x => x.Id).GreaterThan(0).WithMessage("TruckTire ID must be greater than 0.");
+            RuleFor(x => x.Id).GreaterThan(0).WithMessage("El código no es válido.");
 
         }
     }

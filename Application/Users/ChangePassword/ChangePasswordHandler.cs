@@ -39,24 +39,24 @@ namespace Application.Users.ChangePassword
             var user = await _repository.GetUserByIdAsync(request.CurrentUserId);
             if (user == null)
             {
-                return new LoginResultDTO { Error = "The account does not exist." };
+                return new LoginResultDTO { Error = "La cuenta no existe." };
             }
 
             if (AccountLock.IsLocked(user))
             {
-                return new LoginResultDTO { IsLocked = true, Error = "Too many failed attempts. Wait 5 minutes and try again." };
+                return new LoginResultDTO { IsLocked = true, Error = "Demasiados intentos fallidos. Espera 5 minutos e inténtalo de nuevo." };
             }
 
             if (_hasher.VerifyHashedPassword(user, user.PasswordHash, request.CurrentPassword) == PasswordVerificationResult.Failed)
             {
                 AccountLock.RegisterFailure(user);
                 await _repository.UpdateUserAsync(user);
-                return new LoginResultDTO { Error = "Your current password is incorrect." };
+                return new LoginResultDTO { Error = "Tu contraseña actual es incorrecta." };
             }
 
             if (string.Equals(request.NewPassword, user.Email, StringComparison.OrdinalIgnoreCase))
             {
-                throw new ValidationException([new ValidationFailure(nameof(request.NewPassword), "The password cannot be the same as the email.")]);
+                throw new ValidationException([new ValidationFailure(nameof(request.NewPassword), "La contraseña no puede ser igual al correo.")]);
             }
 
             user.PasswordHash = _hasher.HashPassword(user, request.NewPassword);

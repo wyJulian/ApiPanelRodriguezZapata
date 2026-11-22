@@ -15,17 +15,17 @@ namespace Application.BillingStatementWorksites.Update
             _billingStatementRepository = billingStatementRepository;
             _worksiteRepository = worksiteRepository;
 
-            RuleFor(x => x.Id).GreaterThan(0).WithMessage("BillingStatementWorksite ID must be greater than 0.");
+            RuleFor(x => x.Id).GreaterThan(0).WithMessage("El código no es válido.");
 
             RuleFor(x => x.BillingStatementId)
                 .GreaterThan(0)
                 .MustAsync(async (id, ct) => await _billingStatementRepository.GetBillingStatementByIdAsync(id) != null)
-                .WithMessage(x => $"The BillingStatement record {x.BillingStatementId} does not exist.");
+                .WithMessage(x => $"No se encontró la relación (código {x.BillingStatementId}).");
 
             RuleFor(x => x.WorksiteId)
                 .GreaterThan(0)
                 .MustAsync(async (id, ct) => await _worksiteRepository.GetWorksiteByIdAsync(id) != null)
-                .WithMessage(x => $"The Worksite record {x.WorksiteId} does not exist.");
+                .WithMessage(x => $"No se encontró la obra (código {x.WorksiteId}).");
         }
     }
 }

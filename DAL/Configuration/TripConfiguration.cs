@@ -26,6 +26,16 @@ namespace DAL.Configuration
                 .HasMaxLength(100)
                 .IsRequired();
 
+            builder.Property(x => x.Unit)
+                .HasMaxLength(10)
+                .IsRequired();
+
+            builder.Property(x => x.Quantity)
+                .HasPrecision(9, 2);
+
+            builder.Property(x => x.Km)
+                .HasPrecision(9, 2);
+
             builder.Property(x => x.VolumeM3)
                 .HasPrecision(9, 2);
 

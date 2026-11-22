@@ -14,18 +14,18 @@ namespace Application.Invoices.Update
             _repository = repository;
             _clientRepository = clientRepository;
 
-            RuleFor(x => x.Id).GreaterThan(0).WithMessage("Invoice ID must be greater than 0.");
+            RuleFor(x => x.Id).GreaterThan(0).WithMessage("El código no es válido.");
 
             RuleFor(x => x.Number)
                 .NotEmpty()
                 .MaximumLength(30)
                 .MustAsync(async (cmd, v, ct) => !await _repository.ExistsByNumberAsync(v, cmd.Id))
-                .WithMessage(x => $"A Invoice with Number '{x.Number}' already exists.");
+                .WithMessage(x => $"Ya existe una factura con el número '{x.Number}'.");
 
             RuleFor(x => x.ClientId)
                 .GreaterThan(0)
                 .MustAsync(async (id, ct) => await _clientRepository.GetClientByIdAsync(id) != null)
-                .WithMessage(x => $"The Client record {x.ClientId} does not exist.");
+                .WithMessage(x => $"No se encontró el cliente (código {x.ClientId}).");
 
             RuleFor(x => x.Amount)
                 .GreaterThan(0);
@@ -36,7 +36,7 @@ namespace Application.Invoices.Update
 
             RuleFor(x => x.Status)
                 .Must(v => new[] { "pending", "paid" }.Contains(v))
-                .WithMessage("Status must be one of: pending, paid.");
+                .WithMessage("El estado debe ser pendiente o pagado.");
         }
     }
 }

@@ -6,7 +6,7 @@ namespace Application.Incidents.GetById
     {
         public GetIncidentByIdValidator()
         {
-            RuleFor(x => x.Id).GreaterThan(0).WithMessage("Incident ID must be greater than 0.");
+            RuleFor(x => x.Id).GreaterThan(0).WithMessage("El código no es válido.");
         }
     }
 }

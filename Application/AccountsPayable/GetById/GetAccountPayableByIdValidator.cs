@@ -6,7 +6,7 @@ namespace Application.AccountsPayable.GetById
     {
         public GetAccountPayableByIdValidator()
         {
-            RuleFor(x => x.Id).GreaterThan(0).WithMessage("AccountPayable ID must be greater than 0.");
+            RuleFor(x => x.Id).GreaterThan(0).WithMessage("El código no es válido.");
         }
     }
 }

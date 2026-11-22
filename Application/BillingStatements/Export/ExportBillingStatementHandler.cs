@@ -5,6 +5,7 @@ using Domain.Companies;
 using Domain.Trips;
 using Domain.Trucks;
 using Domain.Worksites;
+using static Application.Shared.ExcelLayout;
 using FluentValidation;
 using MediatR;
 using System.Globalization;
@@ -15,12 +16,8 @@ namespace Application.BillingStatements.Export
 {
     public class ExportBillingStatementHandler : IRequestHandler<ExportBillingStatementQuery, BillingStatementExcelDTO?>
     {
-        private const string DefaultCompanyName = "SERVICIOS Y TRANSPORTES RODRÍGUEZ ZAPATA S.A.S.";
         private const string NoWorksite = "Sin obra";
-        private static readonly XLColor Yellow = XLColor.FromHtml("#F5B70F");
-        private static readonly XLColor Grey = XLColor.FromHtml("#F2F2F2");
-        private static readonly XLColor Border = XLColor.FromHtml("#BFBFBF");
-        private const string MoneyFormat = "\"$\" #,##0";
+        private const int LastColumn = 11;
 
         private readonly IBillingStatementRepository _repository;
         private readonly ITripRepository _tripRepository;
@@ -70,50 +67,14 @@ namespace Application.BillingStatements.Export
             sheet.ShowGridLines = false;
             sheet.Style.Font.FontName = "Calibri";
             sheet.Style.Font.FontSize = 11;
-            foreach (var (column, width) in new[] { (1, 12), (2, 11), (3, 13), (4, 10), (5, 20), (6, 9), (7, 16), (8, 16) })
+            foreach (var (column, width) in new[] { (1, 12), (2, 11), (3, 13), (4, 10), (5, 20), (6, 9), (7, 10), (8, 8), (9, 9), (10, 16), (11, 16) })
             {
                 sheet.Column(column).Width = width;
             }
 
-            var logo = ReadLogo(company?.Logo);
-            var firstColumn = logo == null ? 1 : 3;
-            var row = 1;
+            var row = WriteCompanyHeader(sheet, company, LastColumn);
 
-            if (logo != null)
-            {
-                sheet.Row(1).Height = 24;
-                sheet.Row(2).Height = 30;
-                sheet.Row(3).Height = 18;
-                sheet.Row(4).Height = 18;
-            }
-
-            var companyName = sheet.Range(row, firstColumn, row, 8).Merge();
-            companyName.FirstCell().Value = string.IsNullOrWhiteSpace(company?.Name) ? DefaultCompanyName : company.Name;
-            companyName.Style.Font.Bold = true;
-            companyName.Style.Font.FontSize = 15;
-            row++;
-
-            var companyData = sheet.Range(row, firstColumn, row, 8).Merge();
-            companyData.FirstCell().Value = CompanyData(company);
-            companyData.Style.Font.FontSize = 9;
-            companyData.Style.Font.FontColor = XLColor.FromHtml("#595959");
-            if (logo != null)
-            {
-                companyData.Style.Alignment.WrapText = true;
-                companyData.Style.Alignment.Vertical = XLAlignmentVerticalValues.Top;
-            }
-            row++;
-
-            row++;
-            if (logo != null)
-            {
-                row++;
-                var picture = sheet.AddPicture(new MemoryStream(logo.Value.Bytes)).MoveTo(sheet.Cell(1, 1));
-                var scale = Math.Min(114d / picture.OriginalHeight, 175d / picture.OriginalWidth);
-                picture.WithSize((int)(picture.OriginalWidth * scale), (int)(picture.OriginalHeight * scale));
-            }
-
-            var title = sheet.Range(row, 1, row, 8).Merge();
+            var title = sheet.Range(row, 1, row, LastColumn).Merge();
             title.FirstCell().Value = $"RELACIÓN N.º {statement.Number} · " + (names.Count == 1 ? $"OBRA {names[0].ToUpperInvariant()}" : "OBRAS " + string.Join(", ", names.Select(x => x.ToUpperInvariant())));
             title.Style.Font.Bold = true;
             title.Style.Font.FontSize = 13;
@@ -124,7 +85,7 @@ namespace Application.BillingStatements.Export
             sheet.Range(row, 2, row, 5).Merge().FirstCell().Value = client?.Name ?? "";
             sheet.Cell(row, 6).Value = "NIT:";
             sheet.Cell(row, 6).Style.Font.Bold = true;
-            sheet.Range(row, 7, row, 8).Merge().FirstCell().Value = string.IsNullOrWhiteSpace(client?.TaxId) ? "—" : client.TaxId;
+            sheet.Range(row, 7, row, LastColumn).Merge().FirstCell().Value = string.IsNullOrWhiteSpace(client?.TaxId) ? "—" : client.TaxId;
             row++;
 
             sheet.Cell(row, 1).Value = "Fecha:";
@@ -135,34 +96,53 @@ namespace Application.BillingStatements.Export
             dateCell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Left;
             row += 2;
 
+            var byMaterial = client?.ReportByMaterial == true;
             var subtotalRows = new List<int>();
             foreach (var name in names)
             {
-                var banner = sheet.Range(row, 1, row, 8).Merge();
+                var banner = sheet.Range(row, 1, row, LastColumn).Merge();
                 banner.FirstCell().Value = $"OBRA {name.ToUpperInvariant()}";
                 banner.Style.Font.Bold = true;
                 banner.Style.Fill.BackgroundColor = Yellow;
                 Box(banner);
                 row++;
 
-                foreach (var (type, numberHeader, subtotalLabel) in new[] { ("material", "# REMISIÓN", "SUBTOTAL MATERIAL"), ("dump", "# BOTADERO", "SUBTOTAL BOTADERO") })
+                var inWorksite = trips.Where(t => WorksiteName(t) == name).ToList();
+                var groups = new List<(string NumberHeader, string SubtotalLabel, List<Trip> Items)>();
+                foreach (var (type, numberHeader, label) in new[] { ("material", "# REMISIÓN", "MATERIAL"), ("dump", "# BOTADERO", "BOTADERO") })
                 {
-                    var group = trips
-                        .Where(t => WorksiteName(t) == name && t.Type == type)
-                        .OrderBy(t => t.Date)
-                        .ThenBy(t => t.ReceiptNumber, StringComparer.Ordinal)
-                        .ToList();
-                    if (group.Count == 0)
+                    var ofType = inWorksite.Where(t => t.Type == type).ToList();
+                    if (ofType.Count == 0)
                     {
                         continue;
                     }
 
-                    var headers = new[] { "FECHA", "# RECIBO", numberHeader, "PLACA", "MATERIAL", "CUBO", "VALOR UNITARIO", "VALOR TOTAL" };
+                    if (byMaterial)
+                    {
+                        foreach (var byName in ofType.GroupBy(t => t.Material.Trim().ToUpperInvariant()).OrderBy(g => g.Key, StringComparer.CurrentCulture))
+                        {
+                            groups.Add((numberHeader, type == "dump" ? $"SUBTOTAL {byName.Key} (BOTADERO)" : $"SUBTOTAL {byName.Key}", byName.ToList()));
+                        }
+                    }
+                    else
+                    {
+                        groups.Add((numberHeader, $"SUBTOTAL {label}", ofType));
+                    }
+                }
+
+                foreach (var (numberHeader, subtotalLabel, items) in groups)
+                {
+                    var group = items
+                        .OrderBy(t => t.Date)
+                        .ThenBy(t => t.ReceiptNumber, StringComparer.Ordinal)
+                        .ToList();
+
+                    var headers = new[] { "FECHA", "# RECIBO", numberHeader, "PLACA", "MATERIAL", "UNIDAD", "PESO (T)", "KM", "CUBO", "VALOR UNITARIO", "VALOR TOTAL" };
                     for (var i = 0; i < headers.Length; i++)
                     {
                         sheet.Cell(row, i + 1).Value = headers[i];
                     }
-                    var headerRange = sheet.Range(row, 1, row, 8);
+                    var headerRange = sheet.Range(row, 1, row, LastColumn);
                     headerRange.Style.Font.Bold = true;
                     headerRange.Style.Fill.BackgroundColor = Grey;
                     headerRange.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
@@ -180,23 +160,37 @@ namespace Application.BillingStatements.Export
                         SetNumberOrText(sheet.Cell(row, 3), trip.DispatchNote);
                         sheet.Cell(row, 4).Value = plates.GetValueOrDefault(trip.TruckId) ?? "";
                         sheet.Cell(row, 5).Value = trip.Material.ToUpperInvariant();
-                        sheet.Cell(row, 6).Value = trip.VolumeM3;
-                        sheet.Cell(row, 6).Style.NumberFormat.Format = "0.00";
-                        sheet.Cell(row, 7).Value = trip.PricePerM3;
-                        sheet.Cell(row, 7).Style.NumberFormat.Format = MoneyFormat;
-                        sheet.Cell(row, 8).FormulaA1 = $"F{row}*G{row}";
-                        sheet.Cell(row, 8).Style.NumberFormat.Format = MoneyFormat;
-                        Box(sheet.Range(row, 1, row, 8));
+                        sheet.Cell(row, 6).Value = trip.Unit == "ton" ? "T" : "M³";
+                        sheet.Cell(row, 6).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                        if (trip.Unit == "ton")
+                        {
+                            sheet.Cell(row, 7).Value = trip.Quantity;
+                            sheet.Cell(row, 7).Style.NumberFormat.Format = "0.00";
+                        }
+                        if (trip.Km.HasValue)
+                        {
+                            sheet.Cell(row, 8).Value = trip.Km.Value;
+                            sheet.Cell(row, 8).Style.NumberFormat.Format = "0.##";
+                        }
+                        sheet.Cell(row, 9).Value = trip.VolumeM3;
+                        sheet.Cell(row, 9).Style.NumberFormat.Format = "0.00";
+                        sheet.Cell(row, 10).Value = trip.PricePerM3;
+                        sheet.Cell(row, 10).Style.NumberFormat.Format = MoneyFormat;
+                        sheet.Cell(row, 11).FormulaA1 = $"I{row}*J{row}";
+                        sheet.Cell(row, 11).Style.NumberFormat.Format = MoneyFormat;
+                        Box(sheet.Range(row, 1, row, LastColumn));
                         row++;
                     }
 
                     var last = row - 1;
                     sheet.Cell(row, 5).Value = subtotalLabel;
-                    sheet.Cell(row, 6).FormulaA1 = $"SUM(F{first}:F{last})";
-                    sheet.Cell(row, 6).Style.NumberFormat.Format = "0.00";
-                    sheet.Cell(row, 8).FormulaA1 = $"SUM(H{first}:H{last})";
-                    sheet.Cell(row, 8).Style.NumberFormat.Format = MoneyFormat;
-                    var subtotal = sheet.Range(row, 1, row, 8);
+                    sheet.Cell(row, 7).FormulaA1 = $"SUM(G{first}:G{last})";
+                    sheet.Cell(row, 7).Style.NumberFormat.Format = "0.00";
+                    sheet.Cell(row, 9).FormulaA1 = $"SUM(I{first}:I{last})";
+                    sheet.Cell(row, 9).Style.NumberFormat.Format = "0.00";
+                    sheet.Cell(row, 11).FormulaA1 = $"SUM(K{first}:K{last})";
+                    sheet.Cell(row, 11).Style.NumberFormat.Format = MoneyFormat;
+                    var subtotal = sheet.Range(row, 1, row, LastColumn);
                     subtotal.Style.Font.Bold = true;
                     Box(subtotal);
                     sheet.Cell(row, 5).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Right;
@@ -209,11 +203,13 @@ namespace Application.BillingStatements.Export
             {
                 sheet.Cell(row, 5).Value = "TOTAL RELACIÓN";
                 sheet.Cell(row, 5).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Right;
-                sheet.Cell(row, 6).FormulaA1 = string.Join("+", subtotalRows.Select(r => $"F{r}"));
-                sheet.Cell(row, 6).Style.NumberFormat.Format = "0.00";
-                sheet.Cell(row, 8).FormulaA1 = string.Join("+", subtotalRows.Select(r => $"H{r}"));
-                sheet.Cell(row, 8).Style.NumberFormat.Format = MoneyFormat;
-                var total = sheet.Range(row, 5, row, 8);
+                sheet.Cell(row, 7).FormulaA1 = string.Join("+", subtotalRows.Select(r => $"G{r}"));
+                sheet.Cell(row, 7).Style.NumberFormat.Format = "0.00";
+                sheet.Cell(row, 9).FormulaA1 = string.Join("+", subtotalRows.Select(r => $"I{r}"));
+                sheet.Cell(row, 9).Style.NumberFormat.Format = "0.00";
+                sheet.Cell(row, 11).FormulaA1 = string.Join("+", subtotalRows.Select(r => $"K{r}"));
+                sheet.Cell(row, 11).Style.NumberFormat.Format = MoneyFormat;
+                var total = sheet.Range(row, 5, row, LastColumn);
                 total.Style.Font.Bold = true;
                 total.Style.Fill.BackgroundColor = Yellow;
                 Box(total);
@@ -232,14 +228,6 @@ namespace Application.BillingStatements.Export
             };
         }
 
-        private static void Box(IXLRange range)
-        {
-            range.Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
-            range.Style.Border.OutsideBorderColor = Border;
-            range.Style.Border.InsideBorder = XLBorderStyleValues.Thin;
-            range.Style.Border.InsideBorderColor = Border;
-        }
-
         private static void SetNumberOrText(IXLCell cell, string? value)
         {
             var text = (value ?? "").Trim();
@@ -254,50 +242,10 @@ namespace Application.BillingStatements.Export
             cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
         }
 
-        private static string CompanyData(Company? company)
-        {
-            if (company == null)
-            {
-                return "";
-            }
-
-            var parts = new[]
-            {
-                string.IsNullOrWhiteSpace(company.TaxId) ? "" : $"NIT {company.TaxId}",
-                string.Join(", ", new[] { company.Address, company.City }.Where(x => !string.IsNullOrWhiteSpace(x))),
-                string.IsNullOrWhiteSpace(company.Phones) ? "" : $"Tel. {company.Phones}",
-                company.Email ?? ""
-            };
-            return string.Join(" · ", parts.Where(x => !string.IsNullOrWhiteSpace(x)));
-        }
-
-        private static (byte[] Bytes, string Extension)? ReadLogo(string? dataUrl)
-        {
-            var match = Regex.Match(dataUrl ?? "", "^data:image/(png|jpeg);base64,(.+)$", RegexOptions.Singleline);
-            if (!match.Success)
-            {
-                return null;
-            }
-
-            try
-            {
-                var bytes = Convert.FromBase64String(match.Groups[2].Value);
-                var isPng = bytes.Length > 8 && bytes[0] == 0x89 && bytes[1] == 0x50 && bytes[2] == 0x4E && bytes[3] == 0x47;
-                var isJpeg = bytes.Length > 2 && bytes[0] == 0xFF && bytes[1] == 0xD8;
-                return (match.Groups[1].Value == "png" && isPng) || (match.Groups[1].Value == "jpeg" && isJpeg) ? (bytes, match.Groups[1].Value) : null;
-            }
-            catch (FormatException)
-            {
-                return null;
-            }
-        }
-
         private static string FileNameFor(BillingStatement statement, List<string> names, string? clientName)
         {
             var baseName = names.Count == 1 ? $"OBRA {names[0]}" : clientName ?? "";
-            var text = $"RELACION {statement.Number} {baseName} {statement.Date:dd-MM-yy}";
-            var ascii = Encoding.ASCII.GetString(Encoding.ASCII.GetBytes(text.Normalize(NormalizationForm.FormD).Where(c => CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark).ToArray()));
-            return Regex.Replace(ascii.ToUpperInvariant(), "[^A-Za-z0-9-]+", "_").Trim('_') + ".xlsx";
+            return FileName($"RELACION {statement.Number} {baseName} {statement.Date:dd-MM-yy}");
         }
     }
 }

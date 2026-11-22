@@ -12,12 +12,12 @@ namespace Application.TruckTires.Update
         {
             _truckRepository = truckRepository;
 
-            RuleFor(x => x.Id).GreaterThan(0).WithMessage("TruckTire ID must be greater than 0.");
+            RuleFor(x => x.Id).GreaterThan(0).WithMessage("El código no es válido.");
 
             RuleFor(x => x.TruckId)
                 .GreaterThan(0)
                 .MustAsync(async (id, ct) => await _truckRepository.GetTruckByIdAsync(id) != null)
-                .WithMessage(x => $"The Truck record {x.TruckId} does not exist.");
+                .WithMessage(x => $"No se encontró la volqueta (código {x.TruckId}).");
 
             RuleFor(x => x.Position)
                 .NotEmpty()
@@ -39,7 +39,7 @@ namespace Application.TruckTires.Update
 
             RuleFor(x => x.Condition)
                 .Must(v => new[] { "G", "F", "P" }.Contains(v))
-                .WithMessage("Condition must be one of: G, F, P.")
+                .WithMessage("La condición debe ser G, F o P.")
                 .When(x => !string.IsNullOrEmpty(x.Condition));
 
             RuleFor(x => x.Notes)

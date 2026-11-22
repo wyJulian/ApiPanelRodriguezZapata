@@ -9,21 +9,21 @@ namespace Application.Roles.Delete
     {
         public DeleteRoleValidator(IRoleRepository repository, IUserRoleRepository userRoleRepository)
         {
-            RuleFor(x => x.Id).GreaterThan(0).WithMessage("Role ID must be greater than 0.");
+            RuleFor(x => x.Id).GreaterThan(0).WithMessage("El código no es válido.");
 
             RuleFor(x => x.Id).CustomAsync(async (id, context, ct) =>
             {
                 var current = await repository.GetRoleByIdAsync(id);
                 if (current != null && current.IsSystem)
                 {
-                    context.AddFailure(new ValidationFailure("Id", "Cannot delete: the Administrator role is protected.") { ErrorCode = "PROTECTED_RECORD" });
+                    context.AddFailure(new ValidationFailure("Id", "No se puede eliminar: el rol Administrador está protegido.") { ErrorCode = "PROTECTED_RECORD" });
                     return;
                 }
 
                 var total = await userRoleRepository.CountByRoleIdAsync(id);
                 if (total > 0)
                 {
-                    context.AddFailure(new ValidationFailure("Id", $"Cannot delete: it has {total} associated User record(s) (RoleId).") { ErrorCode = "RELATED_RECORDS" });
+                    context.AddFailure(new ValidationFailure("Id", $"Tiene registros relacionados (cuentas con este rol: {total}). Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
                 }
             });
         }

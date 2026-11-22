@@ -14,12 +14,12 @@ namespace Application.InvoicePayments.Update
             _invoiceRepository = invoiceRepository;
             _paymentRepository = paymentRepository;
 
-            RuleFor(x => x.Id).GreaterThan(0).WithMessage("InvoicePayment ID must be greater than 0.");
+            RuleFor(x => x.Id).GreaterThan(0).WithMessage("El código no es válido.");
 
             RuleFor(x => x.InvoiceId)
                 .GreaterThan(0)
                 .MustAsync(async (id, ct) => await _invoiceRepository.GetInvoiceByIdAsync(id) != null)
-                .WithMessage(x => $"The Invoice record {x.InvoiceId} does not exist.");
+                .WithMessage(x => $"No se encontró la factura (código {x.InvoiceId}).");
 
             RuleFor(x => x.Amount)
                 .GreaterThan(0);
@@ -37,7 +37,7 @@ namespace Application.InvoicePayments.Update
                     var paid = (await _paymentRepository.GetAllInvoicePaymentsAsync(current.InvoiceId)).Where(x => x.Id != cmd.Id).Sum(x => x.Amount);
                     return invoice == null || amount <= invoice.Amount - paid;
                 })
-                .WithMessage("The payment exceeds the Invoice balance.");
+                .WithMessage("El abono supera el saldo de la factura.");
 
             RuleFor(x => x.Note)
                 .MaximumLength(300);

@@ -11,13 +11,15 @@ namespace Application.BillingStatements.Compose
     {
         private readonly IBillingStatementRepository _repository;
         private readonly ITripRepository _tripRepository;
+        private readonly ITripCalculator _calculator;
         private readonly IBillingStatementWorksiteRepository _billingStatementWorksiteRepository;
         private readonly IValidator<ComposeBillingStatementCommand> _validator;
 
-        public ComposeBillingStatementHandler(IBillingStatementRepository repository, ITripRepository tripRepository, IBillingStatementWorksiteRepository billingStatementWorksiteRepository, IValidator<ComposeBillingStatementCommand> validator)
+        public ComposeBillingStatementHandler(IBillingStatementRepository repository, ITripRepository tripRepository, ITripCalculator calculator, IBillingStatementWorksiteRepository billingStatementWorksiteRepository, IValidator<ComposeBillingStatementCommand> validator)
         {
             _repository = repository;
             _tripRepository = tripRepository;
+            _calculator = calculator;
             _billingStatementWorksiteRepository = billingStatementWorksiteRepository;
             _validator = validator;
         }
@@ -44,6 +46,7 @@ namespace Application.BillingStatements.Compose
 
             foreach (var trip in request.Trips)
             {
+                var calculation = await _calculator.CalculateAsync(trip.WorksiteId!.Value, trip.Material, trip.Unit, trip.Quantity, trip.Km, trip.PricePerM3);
                 await _tripRepository.AddTripAsync(new Trip
                 {
                     Date = trip.Date,
@@ -55,9 +58,12 @@ namespace Application.BillingStatements.Compose
                     ReceiptNumber = trip.ReceiptNumber,
                     DispatchNote = trip.DispatchNote,
                     Material = trip.Material,
-                    VolumeM3 = trip.VolumeM3,
-                    PricePerM3 = trip.PricePerM3,
-                    IsManualPrice = trip.IsManualPrice,
+                    Unit = trip.Unit,
+                    Quantity = trip.Quantity,
+                    Km = trip.Km,
+                    VolumeM3 = calculation.VolumeM3,
+                    PricePerM3 = calculation.PricePerM3,
+                    IsManualPrice = calculation.IsManualPrice,
                     CreatedDate = DateTime.UtcNow
                 });
             }

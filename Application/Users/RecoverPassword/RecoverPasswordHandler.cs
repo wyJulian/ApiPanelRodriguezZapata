@@ -36,12 +36,12 @@ namespace Application.Users.RecoverPassword
             var user = payload != null ? await _repository.GetUserByIdAsync(payload.UserId) : null;
             if (user == null || !user.IsActive || !user.EmailConfirmed || user.TokenVersion != payload!.TokenVersion || !string.Equals(user.Email, payload.Email, StringComparison.OrdinalIgnoreCase))
             {
-                throw new ValidationException([new ValidationFailure(nameof(request.Token), "The link is invalid or has expired.")]);
+                throw new ValidationException([new ValidationFailure(nameof(request.Token), "El enlace no es válido o ya venció.")]);
             }
 
             if (string.Equals(request.NewPassword, user.Email, StringComparison.OrdinalIgnoreCase))
             {
-                throw new ValidationException([new ValidationFailure(nameof(request.NewPassword), "The password cannot be the same as the email.")]);
+                throw new ValidationException([new ValidationFailure(nameof(request.NewPassword), "La contraseña no puede ser igual al correo.")]);
             }
 
             user.PasswordHash = _hasher.HashPassword(user, request.NewPassword);

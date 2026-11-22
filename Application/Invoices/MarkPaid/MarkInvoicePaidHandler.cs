@@ -38,7 +38,7 @@ namespace Application.Invoices.MarkPaid
                     InvoiceId = request.Id,
                     Date = request.Date,
                     Amount = balance,
-                    Note = "Marked as paid",
+                    Note = "Marcada como pagada",
                     RecordedBy = request.RecordedBy,
                     CreatedDate = DateTime.UtcNow
                 });

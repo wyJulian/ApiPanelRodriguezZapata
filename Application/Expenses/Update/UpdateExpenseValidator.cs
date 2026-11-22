@@ -15,11 +15,11 @@ namespace Application.Expenses.Update
             _truckRepository = truckRepository;
             _worksiteRepository = worksiteRepository;
 
-            RuleFor(x => x.Id).GreaterThan(0).WithMessage("Expense ID must be greater than 0.");
+            RuleFor(x => x.Id).GreaterThan(0).WithMessage("El código no es válido.");
 
             RuleFor(x => x.TruckId)
                 .MustAsync(async (id, ct) => await _truckRepository.GetTruckByIdAsync(id!.Value) != null)
-                .WithMessage(x => $"The Truck record {x.TruckId} does not exist.")
+                .WithMessage(x => $"No se encontró la volqueta (código {x.TruckId}).")
                 .When(x => x.TruckId.HasValue);
 
             RuleFor(x => x.Category)
@@ -37,7 +37,7 @@ namespace Application.Expenses.Update
 
             RuleFor(x => x.WorksiteId)
                 .MustAsync(async (id, ct) => await _worksiteRepository.GetWorksiteByIdAsync(id!.Value) != null)
-                .WithMessage(x => $"The Worksite record {x.WorksiteId} does not exist.")
+                .WithMessage(x => $"No se encontró la obra (código {x.WorksiteId}).")
                 .When(x => x.WorksiteId.HasValue);
         }
     }
