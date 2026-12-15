@@ -34,6 +34,8 @@ namespace Application.Worksites.Create
                 Status = request.Status,
                 ChargeType = request.ChargeType,
                 KmTariff = request.ChargeType == "km" ? request.KmTariff : null,
+                DefaultKm = request.ChargeType == "km" ? request.DefaultKm : null,
+                TripPrice = request.ChargeType == "trip" ? request.TripPrice : null,
                 CreatedDate = DateTime.UtcNow
             };
 
@@ -50,6 +52,8 @@ namespace Application.Worksites.Create
                 Status = created.Status,
                 ChargeType = created.ChargeType,
                 KmTariff = created.KmTariff,
+                DefaultKm = created.DefaultKm,
+                TripPrice = created.TripPrice,
                 CreatedDate = created.CreatedDate,
                 ModifiedDate = created.ModifiedDate
             };

@@ -37,6 +37,11 @@ namespace Application.BillingStatements.Merge
                     context.AddFailure("TargetId", "No se puede unir: la relación de destino ya tiene una factura.");
                 }
 
+                if (target.PdfPath != null)
+                {
+                    context.AddFailure("TargetId", PdfMessage(target.Number));
+                }
+
                 foreach (var id in command.SourceIds)
                 {
                     var source = await _repository.GetBillingStatementByIdAsync(id);
@@ -55,8 +60,16 @@ namespace Application.BillingStatements.Merge
                     {
                         context.AddFailure("SourceIds", $"No se puede unir: la relación {id} ya tiene una factura.");
                     }
+
+                    if (source.PdfPath != null)
+                    {
+                        context.AddFailure("SourceIds", PdfMessage(source.Number));
+                    }
                 }
             });
         }
+
+        private static string PdfMessage(int number) =>
+            $"No se puede unir: la relación n.º {number} tiene un PDF adjunto. Quita los PDF de las relaciones a unir y adjunta uno nuevo a la relación unida.";
     }
 }

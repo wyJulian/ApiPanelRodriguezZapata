@@ -15,7 +15,7 @@ namespace Application.Trips
             _materialRepository = materialRepository;
         }
 
-        public async Task<TripCalculation> CalculateAsync(int worksiteId, string material, string unit, decimal quantity, decimal? km, decimal pricePerM3)
+        public async Task<TripCalculation> CalculateAsync(int worksiteId, string material, string unit, decimal quantity, decimal? km, decimal pricePerM3, decimal? tripValue)
         {
             var worksite = await _worksiteRepository.GetWorksiteByIdAsync(worksiteId);
             if (worksite == null)
@@ -45,6 +45,17 @@ namespace Application.Trips
             if (volume <= 0)
             {
                 return Fail("El volumen en m³ debe ser mayor que cero.");
+            }
+
+            if (worksite.ChargeType == "trip")
+            {
+                var value = tripValue is > 0 ? tripValue : worksite.TripPrice;
+                if (value is not > 0)
+                {
+                    return Fail("El valor del viaje es obligatorio: la obra no tiene valor por viaje.");
+                }
+
+                return new TripCalculation(volume, 0, value != worksite.TripPrice, null, value);
             }
 
             decimal? defaultPrice;

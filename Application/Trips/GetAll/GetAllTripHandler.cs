@@ -48,6 +48,7 @@ namespace Application.Trips.GetAll
                 Km = x.Km,
                 VolumeM3 = x.VolumeM3,
                 PricePerM3 = x.PricePerM3,
+                TripValue = x.TripValue,
                 IsManualPrice = x.IsManualPrice,
                 Total = x.Total,
                 CreatedDate = x.CreatedDate,

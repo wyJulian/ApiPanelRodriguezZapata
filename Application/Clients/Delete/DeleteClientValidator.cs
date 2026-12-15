@@ -28,7 +28,7 @@ namespace Application.Clients.Delete
                 var total = await _worksiteRepository.CountByClientIdAsync(id);
                 if (total > 0)
                 {
-                    context.AddFailure(new ValidationFailure("Id", $"Tiene registros relacionados (obras: {total}). Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
+                    context.AddFailure(new ValidationFailure("Id", $"Tiene obras: {total}. Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
                 }
             });
 
@@ -37,7 +37,7 @@ namespace Application.Clients.Delete
                 var total = await _tripRepository.CountByClientIdAsync(id);
                 if (total > 0)
                 {
-                    context.AddFailure(new ValidationFailure("Id", $"Tiene registros relacionados (viajes: {total}). Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
+                    context.AddFailure(new ValidationFailure("Id", $"Tiene viajes: {total}. Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
                 }
             });
 
@@ -46,7 +46,7 @@ namespace Application.Clients.Delete
                 var total = await _billingStatementRepository.CountByClientIdAsync(id);
                 if (total > 0)
                 {
-                    context.AddFailure(new ValidationFailure("Id", $"Tiene registros relacionados (relaciones: {total}). Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
+                    context.AddFailure(new ValidationFailure("Id", $"Tiene relaciones: {total}. Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
                 }
             });
 
@@ -55,7 +55,7 @@ namespace Application.Clients.Delete
                 var total = await _invoiceRepository.CountByClientIdAsync(id);
                 if (total > 0)
                 {
-                    context.AddFailure(new ValidationFailure("Id", $"Tiene registros relacionados (facturas: {total}). Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
+                    context.AddFailure(new ValidationFailure("Id", $"Tiene facturas: {total}. Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
                 }
             });
         }

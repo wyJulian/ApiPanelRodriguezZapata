@@ -74,9 +74,12 @@ namespace Application.BillingStatements.Compose
                 trip.RuleFor(t => t.PricePerM3)
                     .GreaterThanOrEqualTo(0);
 
+                trip.RuleFor(t => t.TripValue)
+                    .GreaterThanOrEqualTo(0);
+
                 trip.RuleFor(t => t).CustomAsync(async (t, context, ct) =>
                 {
-                    var calculation = await _calculator.CalculateAsync(t.WorksiteId!.Value, t.Material, t.Unit, t.Quantity, t.Km, t.PricePerM3);
+                    var calculation = await _calculator.CalculateAsync(t.WorksiteId!.Value, t.Material, t.Unit, t.Quantity, t.Km, t.PricePerM3, t.TripValue);
                     if (calculation.Error != null)
                     {
                         context.AddFailure(calculation.Error);

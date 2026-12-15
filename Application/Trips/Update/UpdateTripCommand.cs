@@ -20,5 +20,6 @@ namespace Application.Trips.Update
         public decimal Quantity { get; set; }
         public decimal? Km { get; set; }
         public decimal PricePerM3 { get; set; }
+        public decimal? TripValue { get; set; }
     }
 }

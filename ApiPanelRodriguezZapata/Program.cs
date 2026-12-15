@@ -93,7 +93,7 @@ var fieldLabels = new Dictionary<string, string>
     ["Route"] = "Ruta", ["TermDays"] = "Plazo en días", ["BedCapacityM3"] = "Capacidad en m³",
     ["DensityTonsPerM3"] = "Densidad", ["KmTariff"] = "Tarifa por km", ["Location"] = "Ubicación",
     ["Contact"] = "Contacto", ["ReceiptNumber"] = "N.º de recibo", ["DispatchNote"] = "N.º de remisión",
-    ["ChargeType"] = "Formato de cobro", ["Unit"] = "Unidad", ["Id"] = "Código"
+    ["ChargeType"] = "Formato de cobro", ["DefaultKm"] = "Km del trayecto", ["TripPrice"] = "Valor del viaje", ["TripValue"] = "Valor del viaje", ["PaymentMethod"] = "Forma de pago", ["Subtotal"] = "Subtotal", ["Tax"] = "IVA", ["Withholding"] = "Retención", ["CreditNote"] = "Nota crédito", ["Unit"] = "Unidad", ["Id"] = "Código"
 };
 ValidatorOptions.Global.DisplayNameResolver = (_, member, _) => member != null && fieldLabels.TryGetValue(member.Name, out var label) ? label : member?.Name;
 builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(AssemblyReference).Assembly));
@@ -105,6 +105,11 @@ builder.Services.AddScoped<IRolePermissionRepository, RolePermissionRepository>(
 builder.Services.AddScoped<IUserRoleRepository, UserRoleRepository>();
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddScoped<ITokenService, TokenService>();
+if (builder.Environment.IsDevelopment() && string.IsNullOrWhiteSpace(builder.Configuration["Pdfs:RootPath"]))
+{
+    builder.Configuration["Pdfs:RootPath"] = Path.Combine(builder.Environment.ContentRootPath, "App_Data", "pdfs");
+}
+
 builder.Services.Configure<PdfSetting>(builder.Configuration.GetSection("Pdfs"));
 
 var pdfRoot = builder.Configuration.GetSection("Pdfs").Get<PdfSetting>()?.RootPath;
@@ -151,13 +156,13 @@ builder.Services.AddScoped<IEmailService, EmailService>();
 builder.Services.Configure<FrontendSetting>(builder.Configuration.GetSection("Frontend"));
 
 var frontend = builder.Configuration.GetSection("Frontend").Get<FrontendSetting>() ?? new FrontendSetting();
-if (!Uri.TryCreate(frontend.BaseUrl, UriKind.Absolute, out var frontendUrl) || (frontendUrl.Scheme != Uri.UriSchemeHttps && !builder.Environment.IsDevelopment()))
+if (!Uri.TryCreate(frontend.BaseUrl, UriKind.Absolute, out var frontendUrl) || (frontendUrl.Scheme != Uri.UriSchemeHttps && !frontendUrl.IsLoopback && !builder.Environment.IsDevelopment()))
 {
-    throw new InvalidOperationException("Frontend:BaseUrl must be an absolute URL (https outside development). Set it in appsettings or an environment variable.");
+    throw new InvalidOperationException("Frontend:BaseUrl must be an absolute URL (https outside development, except localhost). Set it in appsettings or an environment variable.");
 }
 
 var corsOrigins = builder.Configuration.GetSection("Cors:Origins").Get<string[]>() ?? [];
-if (!builder.Environment.IsDevelopment() && !corsOrigins.Any(x => x.StartsWith("https://", StringComparison.OrdinalIgnoreCase)))
+if (!builder.Environment.IsDevelopment() && !frontendUrl.IsLoopback && !corsOrigins.Any(x => x.StartsWith("https://", StringComparison.OrdinalIgnoreCase)))
 {
     throw new InvalidOperationException("Cors:Origins needs at least one https origin (the address of the front). Set Cors__Origins__0 in an environment variable.");
 }
@@ -302,6 +307,9 @@ if (!app.Environment.IsDevelopment())
     app.UseHttpsRedirection();
 }
 
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.UseCors();
 
 app.Use(async (context, next) =>
@@ -363,5 +371,7 @@ app.MapGet("/health", async (ApplicationDbContext db, CancellationToken ct) =>
     .AllowAnonymous();
 
 app.MapControllers();
+app.Map("/api/{**path}", () => Results.NotFound());
+app.MapFallbackToFile("index.html");
 
 app.Run();

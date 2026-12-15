@@ -174,9 +174,9 @@ namespace Application.BillingStatements.Export
                         }
                         sheet.Cell(row, 9).Value = trip.VolumeM3;
                         sheet.Cell(row, 9).Style.NumberFormat.Format = "0.00";
-                        sheet.Cell(row, 10).Value = trip.PricePerM3;
+                        sheet.Cell(row, 10).Value = trip.TripValue ?? trip.PricePerM3;
                         sheet.Cell(row, 10).Style.NumberFormat.Format = MoneyFormat;
-                        sheet.Cell(row, 11).FormulaA1 = $"I{row}*J{row}";
+                        sheet.Cell(row, 11).FormulaA1 = trip.TripValue.HasValue ? $"J{row}" : $"I{row}*J{row}";
                         sheet.Cell(row, 11).Style.NumberFormat.Format = MoneyFormat;
                         Box(sheet.Range(row, 1, row, LastColumn));
                         row++;

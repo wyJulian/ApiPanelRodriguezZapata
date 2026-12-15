@@ -25,7 +25,7 @@ namespace Application.Trips.Create
                 throw new ValidationException(validationResult.Errors);
             }
 
-            var calculation = await _calculator.CalculateAsync(request.WorksiteId!.Value, request.Material, request.Unit, request.Quantity, request.Km, request.PricePerM3);
+            var calculation = await _calculator.CalculateAsync(request.WorksiteId!.Value, request.Material, request.Unit, request.Quantity, request.Km, request.PricePerM3, request.TripValue);
 
             var entity = new Trip
             {
@@ -44,6 +44,7 @@ namespace Application.Trips.Create
                 Km = request.Km,
                 VolumeM3 = calculation.VolumeM3,
                 PricePerM3 = calculation.PricePerM3,
+                TripValue = calculation.TripValue,
                 IsManualPrice = calculation.IsManualPrice,
                 CreatedDate = DateTime.UtcNow
             };
@@ -67,6 +68,7 @@ namespace Application.Trips.Create
                 Km = created.Km,
                 VolumeM3 = created.VolumeM3,
                 PricePerM3 = created.PricePerM3,
+                TripValue = created.TripValue,
                 IsManualPrice = created.IsManualPrice,
                 Total = created.Total,
                 CreatedDate = created.CreatedDate,

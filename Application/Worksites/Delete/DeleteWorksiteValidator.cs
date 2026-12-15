@@ -30,7 +30,7 @@ namespace Application.Worksites.Delete
                 var total = await _tripRepository.CountByWorksiteIdAsync(id);
                 if (total > 0)
                 {
-                    context.AddFailure(new ValidationFailure("Id", $"Tiene registros relacionados (viajes: {total}). Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
+                    context.AddFailure(new ValidationFailure("Id", $"Tiene viajes: {total}. Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
                 }
             });
 
@@ -39,7 +39,7 @@ namespace Application.Worksites.Delete
                 var total = await _billingStatementWorksiteRepository.CountByWorksiteIdAsync(id);
                 if (total > 0)
                 {
-                    context.AddFailure(new ValidationFailure("Id", $"Tiene registros relacionados (obras ligadas a relaciones: {total}). Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
+                    context.AddFailure(new ValidationFailure("Id", $"Tiene obras ligadas a relaciones: {total}. Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
                 }
             });
 
@@ -48,7 +48,7 @@ namespace Application.Worksites.Delete
                 var total = await _expenseRepository.CountByWorksiteIdAsync(id);
                 if (total > 0)
                 {
-                    context.AddFailure(new ValidationFailure("Id", $"Tiene registros relacionados (gastos: {total}). Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
+                    context.AddFailure(new ValidationFailure("Id", $"Tiene gastos: {total}. Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
                 }
             });
 
@@ -57,7 +57,7 @@ namespace Application.Worksites.Delete
                 var total = await _accountPayableRepository.CountByWorksiteIdAsync(id);
                 if (total > 0)
                 {
-                    context.AddFailure(new ValidationFailure("Id", $"Tiene registros relacionados (cuentas por pagar: {total}). Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
+                    context.AddFailure(new ValidationFailure("Id", $"Tiene cuentas por pagar: {total}. Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
                 }
             });
         }

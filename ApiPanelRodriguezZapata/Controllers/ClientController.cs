@@ -1,3 +1,5 @@
+using Domain.Reports;
+using Application.DeleteBlocks.Get;
 using Application.Clients.Create;
 using Application.Clients.Delete;
 using Application.Clients.GetAll;
@@ -120,6 +122,14 @@ namespace ApiPanelRodriguezZapata.Controllers
             {
                 return BadRequest(ex.Errors.Select(e => new { e.PropertyName, e.ErrorMessage, e.ErrorCode }));
             }
+        }
+
+        [HttpGet("delete-blocks", Name = "GetClientDeleteBlocksAsync")]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<ActionResult<List<DeleteBlockDTO>>> GetClientDeleteBlocksAsync()
+        {
+            return Ok(await _sender.Send(new GetDeleteBlocksQuery { Entity = "client" }));
         }
     }
 }

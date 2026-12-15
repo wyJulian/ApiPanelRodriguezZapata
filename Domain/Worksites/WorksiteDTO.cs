@@ -12,6 +12,8 @@ namespace Domain.Worksites
         public required string Status { get; set; }
         public string ChargeType { get; set; } = "material";
         public decimal? KmTariff { get; set; }
+        public decimal? DefaultKm { get; set; }
+        public decimal? TripPrice { get; set; }
         public DateTime CreatedDate { get; set; }
         public DateTime? ModifiedDate { get; set; }
     }

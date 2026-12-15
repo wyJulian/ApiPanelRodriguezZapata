@@ -34,6 +34,12 @@ namespace Application.Expenses.Update
             entity.Category = request.Category;
             entity.Description = request.Description;
             entity.Supplier = request.Supplier;
+            entity.ReceiptNumber = request.ReceiptNumber;
+            entity.PaymentMethod = request.PaymentMethod;
+            entity.Subtotal = request.Subtotal;
+            entity.Tax = request.Tax;
+            entity.Withholding = request.Withholding;
+            entity.CreditNote = request.CreditNote;
             entity.Amount = request.Amount;
             entity.WorksiteId = request.WorksiteId;
             entity.ModifiedDate = DateTime.UtcNow;
@@ -47,6 +53,12 @@ namespace Application.Expenses.Update
                 Category = updated.Category,
                 Description = updated.Description,
                 Supplier = updated.Supplier,
+                ReceiptNumber = updated.ReceiptNumber,
+                PaymentMethod = updated.PaymentMethod,
+                Subtotal = updated.Subtotal,
+                Tax = updated.Tax,
+                Withholding = updated.Withholding,
+                CreditNote = updated.CreditNote,
                 Amount = updated.Amount,
                 WorksiteId = updated.WorksiteId,
                 CreatedDate = updated.CreatedDate,

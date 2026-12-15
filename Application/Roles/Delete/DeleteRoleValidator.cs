@@ -23,7 +23,7 @@ namespace Application.Roles.Delete
                 var total = await userRoleRepository.CountByRoleIdAsync(id);
                 if (total > 0)
                 {
-                    context.AddFailure(new ValidationFailure("Id", $"Tiene registros relacionados (cuentas con este rol: {total}). Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
+                    context.AddFailure(new ValidationFailure("Id", $"Tiene cuentas con este rol: {total}. Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
                 }
             });
         }

@@ -28,7 +28,7 @@ namespace Application.Materials.Delete
                 var total = await _tripRepository.CountByWorksiteIdAndMaterialAsync(material.WorksiteId, material.Name);
                 if (total > 0)
                 {
-                    context.AddFailure(new ValidationFailure("Id", $"Tiene registros relacionados (viajes: {total}). Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
+                    context.AddFailure(new ValidationFailure("Id", $"Tiene viajes: {total}. Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
                 }
             });
         }

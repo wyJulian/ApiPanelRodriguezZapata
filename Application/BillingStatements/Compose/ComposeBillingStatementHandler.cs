@@ -46,7 +46,7 @@ namespace Application.BillingStatements.Compose
 
             foreach (var trip in request.Trips)
             {
-                var calculation = await _calculator.CalculateAsync(trip.WorksiteId!.Value, trip.Material, trip.Unit, trip.Quantity, trip.Km, trip.PricePerM3);
+                var calculation = await _calculator.CalculateAsync(trip.WorksiteId!.Value, trip.Material, trip.Unit, trip.Quantity, trip.Km, trip.PricePerM3, trip.TripValue);
                 await _tripRepository.AddTripAsync(new Trip
                 {
                     Date = trip.Date,
@@ -63,6 +63,7 @@ namespace Application.BillingStatements.Compose
                     Km = trip.Km,
                     VolumeM3 = calculation.VolumeM3,
                     PricePerM3 = calculation.PricePerM3,
+                    TripValue = calculation.TripValue,
                     IsManualPrice = calculation.IsManualPrice,
                     CreatedDate = DateTime.UtcNow
                 });

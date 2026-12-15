@@ -50,7 +50,7 @@ namespace Application.BillingStatements.Recompose
 
             foreach (var trip in request.Trips)
             {
-                var calculation = await _calculator.CalculateAsync(trip.WorksiteId!.Value, trip.Material, trip.Unit, trip.Quantity, trip.Km, trip.PricePerM3);
+                var calculation = await _calculator.CalculateAsync(trip.WorksiteId!.Value, trip.Material, trip.Unit, trip.Quantity, trip.Km, trip.PricePerM3, trip.TripValue);
                 var existing = trip.Id.HasValue ? current.First(t => t.Id == trip.Id.Value) : null;
                 var target = existing ?? new Trip
                 {
@@ -73,6 +73,7 @@ namespace Application.BillingStatements.Recompose
                 target.Km = trip.Km;
                 target.VolumeM3 = calculation.VolumeM3;
                 target.PricePerM3 = calculation.PricePerM3;
+                target.TripValue = calculation.TripValue;
                 target.IsManualPrice = calculation.IsManualPrice;
 
                 if (existing == null)

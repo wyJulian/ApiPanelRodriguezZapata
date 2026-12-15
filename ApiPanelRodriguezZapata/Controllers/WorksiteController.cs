@@ -1,3 +1,5 @@
+using Domain.Reports;
+using Application.DeleteBlocks.Get;
 using Application.Worksites.Create;
 using Application.Worksites.Delete;
 using Application.Worksites.GetAll;
@@ -120,6 +122,14 @@ namespace ApiPanelRodriguezZapata.Controllers
             {
                 return BadRequest(ex.Errors.Select(e => new { e.PropertyName, e.ErrorMessage, e.ErrorCode }));
             }
+        }
+
+        [HttpGet("delete-blocks", Name = "GetWorksiteDeleteBlocksAsync")]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<ActionResult<List<DeleteBlockDTO>>> GetWorksiteDeleteBlocksAsync()
+        {
+            return Ok(await _sender.Send(new GetDeleteBlocksQuery { Entity = "worksite" }));
         }
     }
 }

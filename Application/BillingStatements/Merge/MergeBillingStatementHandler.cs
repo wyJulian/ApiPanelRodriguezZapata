@@ -1,4 +1,3 @@
-using Application.IServices;
 using Domain.BillingStatements;
 using Domain.BillingStatementWorksites;
 using Domain.Trips;
@@ -13,15 +12,13 @@ namespace Application.BillingStatements.Merge
         private readonly IBillingStatementRepository _repository;
         private readonly ITripRepository _tripRepository;
         private readonly IBillingStatementWorksiteRepository _billingStatementWorksiteRepository;
-        private readonly IPdfStorage _pdfStorage;
         private readonly IValidator<MergeBillingStatementCommand> _validator;
 
-        public MergeBillingStatementHandler(IBillingStatementRepository repository, ITripRepository tripRepository, IBillingStatementWorksiteRepository billingStatementWorksiteRepository, IPdfStorage pdfStorage, IValidator<MergeBillingStatementCommand> validator)
+        public MergeBillingStatementHandler(IBillingStatementRepository repository, ITripRepository tripRepository, IBillingStatementWorksiteRepository billingStatementWorksiteRepository, IValidator<MergeBillingStatementCommand> validator)
         {
             _repository = repository;
             _tripRepository = tripRepository;
             _billingStatementWorksiteRepository = billingStatementWorksiteRepository;
-            _pdfStorage = pdfStorage;
             _validator = validator;
         }
 
@@ -39,14 +36,10 @@ namespace Application.BillingStatements.Merge
                 return null;
             }
 
-            var removedPdfs = new List<string>();
-
             using var scope = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled);
 
             foreach (var sourceId in request.SourceIds)
             {
-                var source = (await _repository.GetBillingStatementByIdAsync(sourceId))!;
-
                 foreach (var trip in await _tripRepository.GetAllTripsAsync(billingStatementId: sourceId))
                 {
                     var tracked = (await _tripRepository.GetTripByIdAsync(trip.Id))!;
@@ -57,11 +50,6 @@ namespace Application.BillingStatements.Merge
 
                 await _billingStatementWorksiteRepository.DeleteByBillingStatementIdAsync(sourceId);
                 await _repository.DeleteBillingStatementAsync(sourceId);
-
-                if (source.PdfPath != null)
-                {
-                    removedPdfs.Add(source.PdfPath);
-                }
             }
 
             await _billingStatementWorksiteRepository.DeleteByBillingStatementIdAsync(target.Id);
@@ -80,11 +68,6 @@ namespace Application.BillingStatements.Merge
             var updated = await _repository.UpdateBillingStatementAsync(target);
 
             scope.Complete();
-
-            foreach (var path in removedPdfs)
-            {
-                _pdfStorage.Delete(path);
-            }
 
             return new BillingStatementDTO
             {

@@ -38,6 +38,8 @@ namespace Application.Worksites.Update
             entity.Status = request.Status;
             entity.ChargeType = request.ChargeType;
             entity.KmTariff = request.ChargeType == "km" ? request.KmTariff : null;
+            entity.DefaultKm = request.ChargeType == "km" ? request.DefaultKm : null;
+            entity.TripPrice = request.ChargeType == "trip" ? request.TripPrice : null;
             entity.ModifiedDate = DateTime.UtcNow;
 
             var updated = await _repository.UpdateWorksiteAsync(entity);
@@ -53,6 +55,8 @@ namespace Application.Worksites.Update
                 Status = updated.Status,
                 ChargeType = updated.ChargeType,
                 KmTariff = updated.KmTariff,
+                DefaultKm = updated.DefaultKm,
+                TripPrice = updated.TripPrice,
                 CreatedDate = updated.CreatedDate,
                 ModifiedDate = updated.ModifiedDate
             };

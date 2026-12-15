@@ -47,6 +47,7 @@ namespace Application.Trips.GetById
                 Km = entity.Km,
                 VolumeM3 = entity.VolumeM3,
                 PricePerM3 = entity.PricePerM3,
+                TripValue = entity.TripValue,
                 IsManualPrice = entity.IsManualPrice,
                 Total = entity.Total,
                 CreatedDate = entity.CreatedDate,

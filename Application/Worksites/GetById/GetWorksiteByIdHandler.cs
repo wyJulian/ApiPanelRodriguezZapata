@@ -41,6 +41,8 @@ namespace Application.Worksites.GetById
                 Status = entity.Status,
                 ChargeType = entity.ChargeType,
                 KmTariff = entity.KmTariff,
+                DefaultKm = entity.DefaultKm,
+                TripPrice = entity.TripPrice,
                 CreatedDate = entity.CreatedDate,
                 ModifiedDate = entity.ModifiedDate
             };

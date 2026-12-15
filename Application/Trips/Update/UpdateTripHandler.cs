@@ -31,7 +31,7 @@ namespace Application.Trips.Update
                 return null;
             }
 
-            var calculation = await _calculator.CalculateAsync(request.WorksiteId!.Value, request.Material, request.Unit, request.Quantity, request.Km, request.PricePerM3);
+            var calculation = await _calculator.CalculateAsync(request.WorksiteId!.Value, request.Material, request.Unit, request.Quantity, request.Km, request.PricePerM3, request.TripValue);
 
             entity.Date = request.Date;
             entity.TruckId = request.TruckId;
@@ -48,6 +48,7 @@ namespace Application.Trips.Update
             entity.Km = request.Km;
             entity.VolumeM3 = calculation.VolumeM3;
             entity.PricePerM3 = calculation.PricePerM3;
+            entity.TripValue = calculation.TripValue;
             entity.IsManualPrice = calculation.IsManualPrice;
             entity.ModifiedDate = DateTime.UtcNow;
 
@@ -70,6 +71,7 @@ namespace Application.Trips.Update
                 Km = updated.Km,
                 VolumeM3 = updated.VolumeM3,
                 PricePerM3 = updated.PricePerM3,
+                TripValue = updated.TripValue,
                 IsManualPrice = updated.IsManualPrice,
                 Total = updated.Total,
                 CreatedDate = updated.CreatedDate,

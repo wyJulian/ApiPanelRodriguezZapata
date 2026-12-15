@@ -87,9 +87,12 @@ namespace Application.Trips.Create
             RuleFor(x => x.PricePerM3)
                 .GreaterThanOrEqualTo(0);
 
+            RuleFor(x => x.TripValue)
+                .GreaterThanOrEqualTo(0);
+
             RuleFor(x => x).CustomAsync(async (x, context, ct) =>
             {
-                var calculation = await _calculator.CalculateAsync(x.WorksiteId!.Value, x.Material, x.Unit, x.Quantity, x.Km, x.PricePerM3);
+                var calculation = await _calculator.CalculateAsync(x.WorksiteId!.Value, x.Material, x.Unit, x.Quantity, x.Km, x.PricePerM3, x.TripValue);
                 if (calculation.Error != null)
                 {
                     context.AddFailure(calculation.Error);

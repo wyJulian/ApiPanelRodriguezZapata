@@ -35,6 +35,12 @@ namespace DAL.Configuration
             builder.Property(x => x.KmTariff)
                 .HasPrecision(18, 2);
 
+            builder.Property(x => x.DefaultKm)
+                .HasPrecision(9, 2);
+
+            builder.Property(x => x.TripPrice)
+                .HasPrecision(18, 2);
+
             builder.Property(x => x.Status)
                 .HasMaxLength(20)
                 .IsRequired();

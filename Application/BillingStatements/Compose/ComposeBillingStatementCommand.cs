@@ -23,5 +23,6 @@ namespace Application.BillingStatements.Compose
         public decimal Quantity { get; set; }
         public decimal? Km { get; set; }
         public decimal PricePerM3 { get; set; }
+        public decimal? TripValue { get; set; }
     }
 }

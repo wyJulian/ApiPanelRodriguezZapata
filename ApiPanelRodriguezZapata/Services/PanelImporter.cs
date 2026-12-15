@@ -203,6 +203,12 @@ namespace ApiPanelRodriguezZapata.Services
                         continue;
                     }
 
+                    if (Str(d.Data, "cobro") is { } chargeType && chargeType is not ("material" or "m3" or "m3km"))
+                    {
+                        warnings.Add($"obras/{d.Id}: unknown charge type '{chargeType}', imported as 'material'.");
+                    }
+
+                    var byKm = Str(d.Data, "cobro") == "m3km" && Dec(d.Data, "tarifa") > 0;
                     var worksite = new Worksite
                     {
                         ClientId = clientId,
@@ -211,6 +217,9 @@ namespace ApiPanelRodriguezZapata.Services
                         Contact = Str(d.Data, "contacto"),
                         Phone = Str(d.Data, "telefono"),
                         Email = Str(d.Data, "correo"),
+                        ChargeType = byKm ? "km" : "material",
+                        KmTariff = byKm ? Dec(d.Data, "tarifa") : null,
+                        DefaultKm = byKm && Dec(d.Data, "km") is > 0 and var distance ? distance : null,
                         Status = Str(d.Data, "estado") == "terminada" ? "finished" : "active",
                         LegacyId = Legacy(d.Id),
                         CreatedDate = now
@@ -232,6 +241,34 @@ namespace ApiPanelRodriguezZapata.Services
                         }
                         await context.SaveChangesAsync();
                     }
+                }
+
+                var fixedByWorksite = Of("obras").Where(d => Str(d.Data, "cobro") == "m3" && worksiteByLegacy.ContainsKey(d.Id) && Dec(d.Data, "tarifa") > 0)
+                    .ToDictionary(d => worksiteByLegacy[d.Id], d => Dec(d.Data, "tarifa"));
+                var materials = await context.Material.ToListAsync();
+                foreach (var d in Of("viajes"))
+                {
+                    if (Str(d.Data, "material") is not { } materialName || Str(d.Data, "obraId") is not { } legacyWorksite || !worksiteByLegacy.TryGetValue(legacyWorksite, out var worksiteId))
+                    {
+                        continue;
+                    }
+
+                    var material = materials.FirstOrDefault(x => x.WorksiteId == worksiteId && string.Equals(x.Name, materialName, StringComparison.OrdinalIgnoreCase));
+                    if (material == null)
+                    {
+                        material = new Material { WorksiteId = worksiteId, Name = materialName, CreatedDate = now };
+                        context.Material.Add(material);
+                        materials.Add(material);
+                        Created("materiales de viajes");
+                    }
+
+                    material.PricePerM3 ??= fixedByWorksite.GetValueOrDefault(worksiteId);
+                    material.DensityTonsPerM3 ??= Dec(d.Data, "densidad") is > 0 and var density ? density : null;
+                }
+                await context.SaveChangesAsync();
+                foreach (var pair in fixedByWorksite.Where(p => !materials.Any(m => m.WorksiteId == p.Key)))
+                {
+                    warnings.Add($"obras: worksite {pair.Key} has a fixed price of {pair.Value} per m3 and no materials to hold it.");
                 }
 
                 var truckByPlate = (await context.Truck.AsNoTracking().ToListAsync()).ToDictionary(x => Plate(x.LicensePlate), x => x.Id);
@@ -366,10 +403,22 @@ namespace ApiPanelRodriguezZapata.Services
                         continue;
                     }
 
-                    if (date == null || clientName == null || !truckByPlate.TryGetValue(Plate(Str(d.Data, "placa")), out var truckId))
+                    var tripPlate = Plate(Str(d.Data, "placa"));
+                    if (date == null || clientName == null || tripPlate == "")
                     {
-                        warnings.Add($"viajes/{d.Id}: skipped, missing date, client or unknown truck.");
+                        warnings.Add($"viajes/{d.Id}: skipped, missing date, client or plate.");
                         continue;
+                    }
+
+                    if (!truckByPlate.TryGetValue(tripPlate, out var truckId))
+                    {
+                        var truck = new Truck { LicensePlate = tripPlate, IsActive = false, CreatedDate = now };
+                        context.Truck.Add(truck);
+                        await context.SaveChangesAsync();
+                        truckId = truck.Id;
+                        truckByPlate[tripPlate] = truckId;
+                        warnings.Add($"volquetas: '{tripPlate}' did not exist and was created as inactive from its trips.");
+                        Created("volquetas");
                     }
 
                     if (!clientByName.TryGetValue(clientName.ToLowerInvariant(), out var clientId))
@@ -394,8 +443,9 @@ namespace ApiPanelRodriguezZapata.Services
                         ReceiptNumber = Str(d.Data, "recibo"),
                         DispatchNote = Str(d.Data, "remision"),
                         Material = Str(d.Data, "material") ?? "",
-                        Unit = "m3",
-                        Quantity = Dec(d.Data, "m3") ?? 0,
+                        Unit = Str(d.Data, "unidad") == "t" ? "ton" : "m3",
+                        Quantity = Dec(d.Data, "cantidad") ?? Dec(d.Data, "m3") ?? 0,
+                        Km = Dec(d.Data, "km") is > 0 and var km ? km : null,
                         VolumeM3 = Dec(d.Data, "m3") ?? 0,
                         PricePerM3 = Dec(d.Data, "valorM3") ?? 0,
                         IsManualPrice = Flag(d.Data, "precioManual", false),

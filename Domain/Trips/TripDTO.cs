@@ -20,6 +20,7 @@ namespace Domain.Trips
         public decimal? Km { get; set; }
         public decimal VolumeM3 { get; set; }
         public decimal PricePerM3 { get; set; }
+        public decimal? TripValue { get; set; }
         public bool IsManualPrice { get; set; }
         public decimal Total { get; set; }
         public DateTime CreatedDate { get; set; }

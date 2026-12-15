@@ -42,9 +42,12 @@ namespace DAL.Configuration
             builder.Property(x => x.PricePerM3)
                 .HasPrecision(18, 2);
 
+            builder.Property(x => x.TripValue)
+                .HasPrecision(18, 2);
+
             builder.Property(x => x.Total)
                 .HasPrecision(18, 2)
-                .HasComputedColumnSql("CAST(ROUND([VolumeM3] * [PricePerM3], 0) AS decimal(18,2))", stored: true);
+                .HasComputedColumnSql("CAST(ISNULL([TripValue], ROUND([VolumeM3] * [PricePerM3], 0)) AS decimal(18,2))", stored: true);
 
             builder.Property(x => x.LegacyId)
                 .HasMaxLength(20);

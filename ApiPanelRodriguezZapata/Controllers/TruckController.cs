@@ -1,3 +1,5 @@
+using Domain.Reports;
+using Application.DeleteBlocks.Get;
 using Application.Trucks.Create;
 using Application.Trucks.Delete;
 using Application.Trucks.GetAll;
@@ -120,6 +122,14 @@ namespace ApiPanelRodriguezZapata.Controllers
             {
                 return BadRequest(ex.Errors.Select(e => new { e.PropertyName, e.ErrorMessage, e.ErrorCode }));
             }
+        }
+
+        [HttpGet("delete-blocks", Name = "GetTruckDeleteBlocksAsync")]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<ActionResult<List<DeleteBlockDTO>>> GetTruckDeleteBlocksAsync()
+        {
+            return Ok(await _sender.Send(new GetDeleteBlocksQuery { Entity = "truck" }));
         }
     }
 }

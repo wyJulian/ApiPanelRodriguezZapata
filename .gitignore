@@ -367,3 +367,7 @@ FodyWeavers.xsd
 .swarm/
 graphify-out/
 CLAUDE.md
+tools/
+
+# PDFs locales de desarrollo
+ApiPanelRodriguezZapata/App_Data/

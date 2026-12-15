@@ -27,6 +27,8 @@ namespace Application.Worksites.GetAll
                 Status = x.Status,
                 ChargeType = x.ChargeType,
                 KmTariff = x.KmTariff,
+                DefaultKm = x.DefaultKm,
+                TripPrice = x.TripPrice,
                 CreatedDate = x.CreatedDate,
                 ModifiedDate = x.ModifiedDate
             }).ToList();

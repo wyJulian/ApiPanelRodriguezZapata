@@ -15,7 +15,7 @@ namespace Application.Pages.Delete
                 var total = await rolePermissionRepository.CountByPageIdAsync(id);
                 if (total > 0)
                 {
-                    context.AddFailure(new ValidationFailure("Id", $"Tiene registros relacionados (roles con acceso a la página: {total}). Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
+                    context.AddFailure(new ValidationFailure("Id", $"Tiene roles con acceso a la página: {total}. Elimínalos o desvincúlalos primero.") { ErrorCode = "RELATED_RECORDS" });
                 }
             });
         }

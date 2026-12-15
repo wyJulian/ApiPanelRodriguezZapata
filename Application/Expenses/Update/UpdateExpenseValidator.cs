@@ -32,6 +32,25 @@ namespace Application.Expenses.Update
             RuleFor(x => x.Supplier)
                 .MaximumLength(150);
 
+            RuleFor(x => x.ReceiptNumber)
+                .MaximumLength(50)
+                .WithName("Número de comprobante");
+
+            RuleFor(x => x.PaymentMethod)
+                .MaximumLength(50);
+
+            RuleFor(x => x.Subtotal)
+                .GreaterThanOrEqualTo(0);
+
+            RuleFor(x => x.Tax)
+                .GreaterThanOrEqualTo(0);
+
+            RuleFor(x => x.Withholding)
+                .GreaterThanOrEqualTo(0);
+
+            RuleFor(x => x.CreditNote)
+                .GreaterThanOrEqualTo(0);
+
             RuleFor(x => x.Amount)
                 .GreaterThan(0);
 

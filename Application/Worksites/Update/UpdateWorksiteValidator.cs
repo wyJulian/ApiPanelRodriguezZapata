@@ -38,14 +38,24 @@ namespace Application.Worksites.Update
                 .When(x => !string.IsNullOrWhiteSpace(x.Email));
 
             RuleFor(x => x.ChargeType)
-                .Must(v => new[] { "material", "km" }.Contains(v))
-                .WithMessage("El formato de cobro debe ser por material o por km.");
+                .Must(v => new[] { "material", "km", "trip" }.Contains(v))
+                .WithMessage("El formato de cobro debe ser por material, por km o por viaje.");
 
             RuleFor(x => x.KmTariff)
                 .NotNull()
                 .GreaterThan(0)
                 .When(x => x.ChargeType == "km")
                 .WithMessage("La tarifa por km debe ser mayor que cero cuando la obra se cobra por km.");
+
+            RuleFor(x => x.DefaultKm)
+                .GreaterThan(0)
+                .When(x => x.DefaultKm.HasValue);
+
+            RuleFor(x => x.TripPrice)
+                .NotNull()
+                .GreaterThan(0)
+                .When(x => x.ChargeType == "trip")
+                .WithMessage("El valor del viaje debe ser mayor que cero cuando la obra se cobra por viaje.");
 
             RuleFor(x => x.Status)
                 .NotEmpty()

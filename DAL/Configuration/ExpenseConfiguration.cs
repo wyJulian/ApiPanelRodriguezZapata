@@ -22,6 +22,24 @@ namespace DAL.Configuration
             builder.Property(x => x.Supplier)
                 .HasMaxLength(150);
 
+            builder.Property(x => x.ReceiptNumber)
+                .HasMaxLength(50);
+
+            builder.Property(x => x.PaymentMethod)
+                .HasMaxLength(50);
+
+            builder.Property(x => x.Subtotal)
+                .HasPrecision(18, 2);
+
+            builder.Property(x => x.Tax)
+                .HasPrecision(18, 2);
+
+            builder.Property(x => x.Withholding)
+                .HasPrecision(18, 2);
+
+            builder.Property(x => x.CreditNote)
+                .HasPrecision(18, 2);
+
             builder.Property(x => x.Amount)
                 .HasPrecision(18, 2);
 
