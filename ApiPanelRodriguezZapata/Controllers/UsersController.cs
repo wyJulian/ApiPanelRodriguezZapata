@@ -62,6 +62,8 @@ namespace ApiPanelRodriguezZapata.Controllers
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<ActionResult<UserDTO>> CreateUserAsync([FromBody] CreateUserCommand command)
         {
+            command.CurrentUserId = CurrentUserId;
+
             try
             {
                 var created = await _sender.Send(command);

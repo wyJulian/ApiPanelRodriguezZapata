@@ -1,12 +1,10 @@
 using Application.BillingStatements.Compose;
-using Application.BillingStatements.Create;
 using Application.BillingStatements.Delete;
 using Application.BillingStatements.Export;
 using Application.BillingStatements.GetAll;
 using Application.BillingStatements.GetById;
 using Application.BillingStatements.Merge;
 using Application.BillingStatements.Recompose;
-using Application.BillingStatements.Update;
 using Domain.BillingStatements;
 using FluentValidation;
 using MediatR;
@@ -54,23 +52,6 @@ namespace ApiPanelRodriguezZapata.Controllers
                 }
 
                 return Ok(item);
-            }
-            catch (ValidationException ex)
-            {
-                return BadRequest(ex.Errors.Select(e => new { e.PropertyName, e.ErrorMessage, e.ErrorCode }));
-            }
-        }
-
-        [HttpPost(Name = "CreateBillingStatementAsync")]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        [ProducesResponseType(StatusCodes.Status201Created)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<ActionResult<BillingStatementDTO>> CreateBillingStatementAsync([FromBody] CreateBillingStatementCommand command)
-        {
-            try
-            {
-                var created = await _sender.Send(command);
-                return CreatedAtRoute("GetBillingStatementAsync", new { id = created.Id }, created);
             }
             catch (ValidationException ex)
             {
@@ -147,31 +128,6 @@ namespace ApiPanelRodriguezZapata.Controllers
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult<BillingStatementDTO>> RecomposeBillingStatementAsync([FromBody] RecomposeBillingStatementCommand command, int id)
-        {
-            command.Id = id;
-
-            try
-            {
-                var updated = await _sender.Send(command);
-                if (updated == null)
-                {
-                    return NotFound();
-                }
-
-                return Ok(updated);
-            }
-            catch (ValidationException ex)
-            {
-                return BadRequest(ex.Errors.Select(e => new { e.PropertyName, e.ErrorMessage, e.ErrorCode }));
-            }
-        }
-
-        [HttpPut("{id:int}", Name = "UpdateBillingStatementAsync")]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<BillingStatementDTO>> UpdateBillingStatementAsync([FromBody] UpdateBillingStatementCommand command, int id)
         {
             command.Id = id;
 

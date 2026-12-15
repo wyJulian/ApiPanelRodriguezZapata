@@ -1,5 +1,6 @@
 using Domain.Users;
 using MediatR;
+using System.Text.Json.Serialization;
 
 namespace Application.Users.Create
 {
@@ -13,5 +14,8 @@ namespace Application.Users.Create
         public string? PhoneNumber { get; set; }
         public List<int> RoleIds { get; set; } = new();
         public required string Password { get; set; }
+
+        [JsonIgnore]
+        public int CurrentUserId { get; set; }
     }
 }

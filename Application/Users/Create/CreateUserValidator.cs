@@ -1,13 +1,28 @@
 using Domain.Users;
 using FluentValidation;
 using Domain.Roles;
+using Domain.UserRoles;
 
 namespace Application.Users.Create
 {
     public class CreateUserValidator : AbstractValidator<CreateUserCommand>
     {
-        public CreateUserValidator(IUserRepository repository, IRoleRepository roleRepository)
+        public CreateUserValidator(IUserRepository repository, IRoleRepository roleRepository, IUserRoleRepository userRoleRepository)
         {
+            RuleFor(x => x).CustomAsync(async (cmd, context, ct) =>
+            {
+                var roles = await roleRepository.GetAllRolesAsync();
+                if (!roles.Any(x => x.IsSystem && cmd.RoleIds.Contains(x.Id)))
+                {
+                    return;
+                }
+
+                if (!(await userRoleRepository.GetAccessByUserIdAsync(cmd.CurrentUserId)).IsAdmin)
+                {
+                    context.AddFailure(nameof(cmd.RoleIds), "Solo un administrador puede asignar el rol Administrador.");
+                }
+            });
+
             RuleFor(x => x.Email)
                 .NotEmpty()
                 .MaximumLength(150)

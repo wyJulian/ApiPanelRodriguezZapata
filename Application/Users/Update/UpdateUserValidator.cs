@@ -26,6 +26,20 @@ namespace Application.Users.Update
             RuleFor(x => x.IsActive).Equal(true).When(x => x.Id == x.CurrentUserId).WithMessage("No puedes desactivar tu propia cuenta.");
             RuleFor(x => x).CustomAsync(async (cmd, context, ct) =>
             {
+                if ((await userRoleRepository.GetAccessByUserIdAsync(cmd.CurrentUserId)).IsAdmin)
+                {
+                    return;
+                }
+
+                var roles = await roleRepository.GetAllRolesAsync();
+                var current = await userRoleRepository.GetAllUserRolesAsync(cmd.Id);
+                if (roles.Any(x => x.IsSystem && cmd.RoleIds.Contains(x.Id)) || current.Any(x => x.IsSystem))
+                {
+                    context.AddFailure(nameof(cmd.RoleIds), "Solo un administrador puede asignar o quitar el rol Administrador.");
+                }
+            });
+            RuleFor(x => x).CustomAsync(async (cmd, context, ct) =>
+            {
                 if (cmd.Id != cmd.CurrentUserId)
                 {
                     return;

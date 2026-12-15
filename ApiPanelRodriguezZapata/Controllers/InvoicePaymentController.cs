@@ -1,8 +1,6 @@
-using Application.Invoices.Create;
 using Application.Invoices.Delete;
 using Application.Invoices.GetAll;
 using Application.Invoices.GetById;
-using Application.Invoices.Update;
 using Domain.Invoices;
 using FluentValidation;
 using MediatR;
@@ -12,7 +10,6 @@ using Application.InvoicePayments.Create;
 using Application.InvoicePayments.Delete;
 using Application.InvoicePayments.GetAll;
 using Application.InvoicePayments.GetById;
-using Application.InvoicePayments.Update;
 using Domain.InvoicePayments;
 using ApiPanelRodriguezZapata.Authorization;
 
@@ -74,31 +71,6 @@ namespace ApiPanelRodriguezZapata.Controllers
                 command.RecordedBy = User.FindFirst("name")?.Value;
                 var created = await _sender.Send(command);
                 return CreatedAtRoute("GetInvoicePaymentAsync", new { id = created.Id }, created);
-            }
-            catch (ValidationException ex)
-            {
-                return BadRequest(ex.Errors.Select(e => new { e.PropertyName, e.ErrorMessage, e.ErrorCode }));
-            }
-        }
-
-        [HttpPut("{id:int}", Name = "UpdateInvoicePaymentAsync")]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<ActionResult<InvoicePaymentDTO>> UpdateInvoicePaymentAsync([FromBody] UpdateInvoicePaymentCommand command, int id)
-        {
-            command.Id = id;
-
-            try
-            {
-                var updated = await _sender.Send(command);
-                if (updated == null)
-                {
-                    return NotFound();
-                }
-
-                return Ok(updated);
             }
             catch (ValidationException ex)
             {

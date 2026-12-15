@@ -1,6 +1,4 @@
-using Domain.BillingStatements;
 using Domain.Clients;
-using Domain.Invoices;
 using Domain.Trips;
 using Domain.Trucks;
 using Domain.Worksites;
@@ -14,17 +12,13 @@ namespace Application.Trips.Create
         private readonly ITripCalculator _calculator;
         private readonly IClientRepository _clientRepository;
         private readonly IWorksiteRepository _worksiteRepository;
-        private readonly IBillingStatementRepository _billingStatementRepository;
-        private readonly IInvoiceRepository _invoiceRepository;
 
-        public CreateTripValidator(ITruckRepository truckRepository, IClientRepository clientRepository, IWorksiteRepository worksiteRepository, IBillingStatementRepository billingStatementRepository, IInvoiceRepository invoiceRepository, ITripCalculator calculator)
+        public CreateTripValidator(ITruckRepository truckRepository, IClientRepository clientRepository, IWorksiteRepository worksiteRepository, ITripCalculator calculator)
         {
             _truckRepository = truckRepository;
             _calculator = calculator;
             _clientRepository = clientRepository;
             _worksiteRepository = worksiteRepository;
-            _billingStatementRepository = billingStatementRepository;
-            _invoiceRepository = invoiceRepository;
 
             RuleFor(x => x.TruckId)
                 .GreaterThan(0)
@@ -46,14 +40,12 @@ namespace Application.Trips.Create
                 .When(x => x.WorksiteId.HasValue);
 
             RuleFor(x => x.BillingStatementId)
-                .MustAsync(async (id, ct) => await _billingStatementRepository.GetBillingStatementByIdAsync(id!.Value) != null)
-                .WithMessage(x => $"No se encontró la relación (código {x.BillingStatementId}).")
-                .When(x => x.BillingStatementId.HasValue);
+                .Null()
+                .WithMessage("El viaje se liga a una relación desde la relación.");
 
             RuleFor(x => x.InvoiceId)
-                .MustAsync(async (id, ct) => await _invoiceRepository.GetInvoiceByIdAsync(id!.Value) != null)
-                .WithMessage(x => $"No se encontró la factura (código {x.InvoiceId}).")
-                .When(x => x.InvoiceId.HasValue);
+                .Null()
+                .WithMessage("El viaje se liga a una factura desde Cartera.");
 
             RuleFor(x => x.Type)
                 .NotEmpty()
