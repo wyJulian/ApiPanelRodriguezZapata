@@ -369,5 +369,9 @@ graphify-out/
 CLAUDE.md
 tools/
 
+# Salida de publicación y compilación
+publish/
+dist/
+
 # PDFs locales de desarrollo
 ApiPanelRodriguezZapata/App_Data/
