@@ -375,3 +375,10 @@ dist/
 
 # PDFs locales de desarrollo
 ApiPanelRodriguezZapata/App_Data/
+
+# Variables de entorno con claves (Docker)
+*.env
+
+# Notas internas y reglas de trabajo (no van al repositorio público)
+.ai-style-rules.md
+docs/
